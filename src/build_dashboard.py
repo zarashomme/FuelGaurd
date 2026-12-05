@@ -14,7 +14,7 @@ from calibrate import BASIS
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 RES = os.path.join(ROOT, "results")
-DASH = os.path.join(ROOT, "dashboard")
+DASH = os.path.join(ROOT, "dashboard", "phase1")
 
 KEEP = ["avg_profit_unhedged", "avg_profit_hedged", "worst_month_unhedged", "worst_month_hedged",
         "worst_week_unhedged", "worst_week_hedged", "cvar95_unhedged", "cvar95_hedged", "tail_relief",

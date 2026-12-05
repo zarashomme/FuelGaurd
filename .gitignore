@@ -11,3 +11,6 @@ data/raw/
 dashboard/Untitled-*.py
 .vscode/
 .DS_Store
+paper/*.log
+paper/*.aux
+paper/*.out

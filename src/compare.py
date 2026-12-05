@@ -1,19 +1,23 @@
-"""Equal-budget comparison of hedging strategies for one owner-operator without a fuel surcharge.
+"""The FuelGuard study: one budget, every way of spending it, 31 years.
 
-Question  Which way of spending the same fuel-protection budget actually protects this trucker,
-          and why?
+Question  With the same monthly budget, what is the best way for an owner-operator who cannot pass
+          fuel costs on to buy diesel protection? Does a smarter way of buying Kalshi's own contracts
+          beat buying them the way Kalshi lists them, and beat simply saving the money?
 Trucker   the no-surcharge owner-operator in clients.py (308 gal/week, 2025 costs and income).
-Budget    5% of 2025 take-home (~$269 a month). Every Kalshi strategy spends exactly this much
-          a year; savings puts the same amount aside. Futures and the surcharge cost nothing up
-          front and are shown as benchmarks.
-Years     every calendar year 1996-2026. Each year is replayed on today's trucker: the whole
-          price history is rescaled so that January of that year sits at the 2025 average diesel
-          price ($3.66). The year's price *moves* are real; only the level moves. (Without this,
-          the trucker's 2025 pay makes every year before 2022 look harmless.)
-Tuning    FuelGuard's one setting (how far above January the strikes start) is picked each year
-          from earlier years only (walk-forward), so results are reported for 2001-2026.
-Prices    the fair-value model (fitted on 2005-2021 only) plus the markup measured on real Kalshi
-          quotes, and Kalshi's fee formula.
+Budget    5% of 2025 take-home, ~$269 a month. Every contract strategy spends exactly this much each
+          year, paid in equal weekly installments; savings puts the same amount aside each week.
+          Futures and an on-time surcharge cost nothing up front and are benchmarks only.
+Years     every calendar year 1996-2026. Each year is replayed on today's trucker: the whole price
+          history is rescaled so that January of that year sits at the 2025 average diesel price
+          ($3.66). The year's price moves are real; only the level moves. (Without this, the
+          trucker's 2025 pay makes every year before 2022 look harmless.)
+Tuning    FuelGuard has one setting, how far above January's price its strikes start. Each year it
+          is picked from earlier years only (walk-forward), by the headline measure (share of bad
+          months, ties broken by the worst 5% of months). 1996-2000 are training only; results are
+          reported for 2001-2026.
+Prices    the fair-value model (fitted on 2005-2021 only), plus the markup measured on real Kalshi
+          quotes, plus Kalshi's fee formula.
+Scoring   a bad month is take-home 15/20/25/30% below a normal 2025 month; the headline uses 25%.
 
 Writes results/compare.json.
 """
@@ -31,281 +35,364 @@ import data
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 YEARS = list(range(1996, 2027))
-EVAL_FROM = 2001                      # first year with 5 earlier years for walk-forward
+EVAL_FROM = 2001
+EVAL = list(range(EVAL_FROM, 2027))
+HALVES = {"2001-2010": list(range(2001, 2011)), "2011-2026": list(range(2011, 2027))}
 P_TODAY = C.P_2025
-NORMAL = C.TAKEHOME_2025_WK * 52 / 12
-BUDGET_YR = 0.05 * C.TAKEHOME_2025_WK * 52
-BARS = (0.30, 0.25, 0.20, 0.15)       # a "bad month" is take-home this far below a normal month
-STRIKES = (0.25, 0.50, 0.75, 1.00, 1.25, 1.50, 2.00, 2.50)   # FuelGuard: strikes start at Jan + d
+BUDGET_SHARE = 0.05
+BARS = (0.30, 0.25, 0.20, 0.15)
+HEAD_BAR = 0.25
+STRIKES = (0.25, 0.50, 0.75, 1.00, 1.25, 1.50, 2.00, 2.50)
 BUY_MONTHS = (1, 3, 5, 7, 9, 11)
+FUND_YEARS = (0.5, 1, 1.5, 2, 3, 4, 5, 6, 8)
 T = C.TRUCKERS["trucker"]
 
+NAMES = {
+    "none": "No hedge",
+    "weekly": "Weekly Kalshi contracts, renewed weekly",
+    "monthly": "Monthly Kalshi contracts, renewed monthly",
+    "sept": "Yearly contract bought in September (when Kalshi listed it)",
+    "jan_lump": "Yearly contract bought in January, paid as lump sums",
+    "fuelguard": "FuelGuard: yearly contract bought in January, paid through the capped card",
+    "save_yearly": "Savings, spent or cashed out each year",
+    "save_reserve": "Savings reserve kept since 1996",
+    "futures": "Futures price lock, right-sized, no margin calls (benchmark)",
+    "futures_margin": "Futures price lock, right-sized, daily margin (benchmark)",
+    "surcharge": "On-time fuel surcharge (reference)",
+}
 
-# ---------------------------------------------------------------- building blocks
+
+def normal_month(c):
+    return C.TAKEHOME_2025_WK * 52 / 12 * c["gal_wk"] / C.GAL_WK
+
+
+def budget_year(c):
+    return BUDGET_SHARE * C.TAKEHOME_2025_WK * 52 * c["gal_wk"] / C.GAL_WK
+
+
+# ---------------------------------------------------------------- strategies (one year each)
 
 def year_frame(raw, Y):
     """Full history rescaled so that January of year Y is at today's price."""
-    jan = raw.diesel_us[raw.index.year == Y].iloc[0]
-    return raw * (P_TODAY / jan)
+    return raw * (P_TODAY / raw.diesel_us[raw.index.year == Y].iloc[0])
 
 
-def at_budget(o):
-    """Scale a lump-payout strategy (premiums and payouts linear in contract count) to the budget."""
+def at_budget(o, bud):
+    """Scale a lump-payout strategy to the budget (premiums and payouts are linear in contracts)."""
     spend = float((o.premium + o.fees).sum())
     if spend <= 0:
         return o
-    f = BUDGET_YR / spend
     o = o.copy()
     for col in ("premium", "fees", "fair", "payout"):
-        o[col] *= f
+        o[col] *= bud / spend
     o["hedged"] = o.unhedged - o.premium - o.fees + o.payout
     return o
 
 
-def yearly_lump(df, pr, Y, t0, d, width=V.WIDTH):
-    """Yearly 'how high' cover bought at t0 with strikes from January + d, paid as lump sums."""
+def yearly_lump(df, pr, c, Y, t0, d):
+    """Yearly 'how high' contracts bought at t0, strikes from January's price + d, lump-sum payouts."""
     wk = df.index[df.index.year == Y]
-    base = V.run_cover(df, pr, T, rule=None, start_year=Y, end=f"{Y}-12-31")
+    o = V.run_cover(df, pr, c, rule=None, start_year=Y, end=f"{Y}-12-31").copy()
     S = df.diesel_us
-    qt = V.quote(df, pr, t0, d, T["gal_wk"], width=width, ref=S.loc[wk[0]])
-    o = base.copy()
-    n = len(wk)                     # paid from the year's budget in equal weekly installments
-    o["premium"] = qt["cost"] / n
-    o["fees"] = qt["fee"] / n
-    o["fair"] = qt["fair"] / n
+    qt = V.quote(df, pr, t0, d, c["gal_wk"], ref=S.loc[wk[0]])
+    o["premium"], o["fees"], o["fair"] = qt["cost"] / len(wk), qt["fee"] / len(wk), qt["fair"] / len(wk)
     path = S.loc[t0:wk[-1]]
     for K in qt["strikes"]:
         hit = path[path > K]
         if len(hit):
             o.loc[hit.index[0], "payout"] += qt["q"]
     o["hedged"] = o.unhedged - o.premium - o.fees + o.payout
-    return at_budget(o)
+    return at_budget(o, budget_year(c))
 
 
-def fuelguard(df, pr, Y, d):
-    """FuelGuard: yearly cover bought in January, strikes from January + d, paid through the
-    price-cap fuel card; contract count set so the year's spend equals the budget."""
+def fuelguard(df, pr, c, Y, d):
+    """Yearly contracts bought in January, strikes from January + d, paid through the price-cap
+    fuel card (pays the pump price above January + d, anything left is cashed out in December)."""
     t0 = df.index[df.index.year == Y][0]
-    qt = V.quote(df, pr, t0, d, T["gal_wk"])
-    cov = BUDGET_YR / (qt["cost"] + qt["fee"])
-    o = V.run_cover(df, pr, T, rule=dict(kind="fixed", x=d), start_year=Y, end=f"{Y}-12-31", coverage=cov)
-    o["payout_lump"] = o.payout_raw
-    return o
+    qt = V.quote(df, pr, t0, d, c["gal_wk"])
+    cov = budget_year(c) / (qt["cost"] + qt["fee"])
+    return V.run_cover(df, pr, c, rule=dict(kind="fixed", x=d), start_year=Y, end=f"{Y}-12-31", coverage=cov)
 
 
-def ladder(df, pr, Y, market, width):
+def ladder(df, pr, c, Y, market, width):
     spec = dict(kind="ladder", market=market, deductible=0.0, width=width)
-    o = B.run_strategy(df, pr, T, T["index"], spec, start=f"{Y}-01-01", end=f"{Y}-12-31")
-    return at_budget(o)
+    return at_budget(B.run_strategy(df, pr, c, c["index"], spec, start=f"{Y}-01-01", end=f"{Y}-12-31"), budget_year(c))
 
 
-def futures(df, Y, margin):
-    """Right-sized January price lock on NY Harbor ULSD (spot stands in for the futures curve).
-    margin=False: each week's slice settles when that fuel is bought (best case).
-    margin=True: the whole remaining position is marked to market every week (what a broker does)."""
-    base = V.run_cover(df, None, T, rule=None, start_year=Y, end=f"{Y}-12-31")
-    wk = base.index
+def futures(df, c, Y, margin):
+    """Right-sized January price lock on NY Harbor ULSD; spot stands in for the futures curve."""
+    o = V.run_cover(df, None, c, rule=None, start_year=Y, end=f"{Y}-12-31").copy()
+    wk = o.index
     W = df.ulsd_nyh.loc[wk]
-    o = base.copy()
-    if margin:
-        remaining = T["gal_wk"] * np.arange(len(wk), 0, -1)
-        o["payout"] = remaining * W.diff().fillna(0).values
-    else:
-        o["payout"] = T["gal_wk"] * (W - W.iloc[0]).values
-    o["fees"] = 0.0
-    o.iloc[0, o.columns.get_loc("fees")] = T["gal_wk"] * len(wk) * B.FUT_COST_PER_GAL
+    if margin:     # whole remaining position marked to market weekly
+        o["payout"] = c["gal_wk"] * np.arange(len(wk), 0, -1) * W.diff().fillna(0).values
+    else:          # each week's slice settles when that week's fuel is bought
+        o["payout"] = c["gal_wk"] * (W - W.iloc[0]).values
     o["premium"] = 0.0
+    o["fees"] = 0.0
+    o.iloc[0, o.columns.get_loc("fees")] = c["gal_wk"] * len(wk) * B.FUT_COST_PER_GAL
     o["hedged"] = o.unhedged - o.fees + o.payout
     return o
 
 
-def savings(frames, start_year, carry):
-    """Put the budget aside weekly; draw it to pay fuel cost above January's price.
-    carry=False: cashed out each December. carry=True: a reserve kept from start_year on."""
-    x = pd.concat([f for y, f in frames.items() if y >= start_year])
-    dep = BUDGET_YR / 52
-    yr = pd.Series(x.index.year, index=x.index)
-    year_end = (yr != yr.shift(-1)).values
-    bal, pay = 0.0, np.zeros(len(x))
+def savings(base, c, start_year, carry=True, cap=None):
+    """Put the budget aside weekly and draw it to pay fuel cost above January's price.
+    carry=False: spent or cashed out each December. cap: stop saving once the fund holds this much."""
+    x = pd.concat([f for y, f in base.items() if y >= start_year])
+    dep = budget_year(c) / 52
+    yr = x.index.year.values
+    year_end = np.r_[yr[1:] != yr[:-1], True]
+    bal, pay, put_, bals = 0.0, np.zeros(len(x)), np.zeros(len(x)), np.zeros(len(x))
     for i, s in enumerate(x.shortfall.values):
-        bal += dep
+        put = dep if (cap is None or bal + dep <= cap) else max(0.0, cap - bal)
+        bal += put
         d = bal if (year_end[i] and not carry) else min(bal, s)
-        pay[i] = d
         bal -= d
+        pay[i], put_[i], bals[i] = d, put, bal
     o = x.copy()
-    o["premium"] = dep
-    o["fees"] = 0.0
-    o["payout"] = pay
-    o["hedged"] = o.unhedged - dep + pay
-    return o
+    o["premium"], o["fees"], o["payout"], o["balance"] = put_, 0.0, pay, bals
+    o["hedged"] = o.unhedged - put_ + pay
+    return {y: g for y, g in o.groupby(o.index.year)}
+
+
+def simulate(raw, c=T, price_mult=1.0, extras=True):
+    """Every strategy, every year, for trucker c. Returns {key: {year: weekly frame}}."""
+    R = {k: {} for k in ("none", "weekly", "monthly", "sept", "jan_lump", "futures", "futures_margin", "surcharge")}
+    R.update({f"fg{d:.2f}": {} for d in STRIKES})
+    timing = []
+    for Y in YEARS:
+        df = year_frame(raw, Y)
+        pr = B.Pricer(df)
+        if price_mult != 1.0:
+            ask = pr.ask
+            pr.ask = lambda g, f, a=ask: np.clip(a(g, f) * price_mult, 0.01, 0.99)
+        base = V.run_cover(df, pr, c, rule=None, start_year=Y, end=f"{Y}-12-31")
+        R["none"][Y] = base
+        for d in STRIKES:
+            R[f"fg{d:.2f}"][Y] = fuelguard(df, pr, c, Y, d)
+        if not extras:
+            continue
+        wk = base.index
+        R["weekly"][Y] = ladder(df, pr, c, Y, "diesel_weekly", 0.20)
+        R["monthly"][Y] = ladder(df, pr, c, Y, "diesel_monthly", 0.60)
+        R["sept"][Y] = yearly_lump(df, pr, c, Y, wk[wk.month >= 9][0], 0.75)
+        R["jan_lump"][Y] = yearly_lump(df, pr, c, Y, wk[0], 0.75)
+        R["futures"][Y] = futures(df, c, Y, margin=False)
+        R["futures_margin"][Y] = futures(df, c, Y, margin=True)
+        R["surcharge"][Y] = V.run_cover(df, pr, C.trucker(surcharge=True), rule=None, start_year=Y, end=f"{Y}-12-31")
+        for mth in BUY_MONTHS:      # the same yearly contract, bought later in the year
+            t0 = wk[wk.month >= mth][0]
+            qt = V.quote(df, pr, t0, 0.75, c["gal_wk"], ref=df.diesel_us.loc[wk[0]])
+            path = df.diesel_us.loc[t0:wk[-1]]
+            timing.append(dict(year=Y, buy_month=mth, cost=qt["cost"] + qt["fee"],
+                               payout=qt["q"] * sum(1 for K in qt["strikes"] if (path > K).any()),
+                               loss=float(base.shortfall.sum()), loss_after=float(base.shortfall.loc[t0:].sum())))
+    R = {k: v for k, v in R.items() if v}
+    R["save_yearly"] = savings(R["none"], c, YEARS[0], carry=False)
+    R["save_reserve"] = savings(R["none"], c, YEARS[0], carry=True)
+    return R, timing
 
 
 # ---------------------------------------------------------------- scoring
 
 def monthly(o):
-    cols = [c for c in ("unhedged", "hedged", "premium", "fees", "payout", "shortfall") if c in o]
+    cols = [k for k in ("unhedged", "hedged", "premium", "fees", "payout", "shortfall") if k in o]
     return o.groupby(o.index.to_period("M"))[cols].sum()
 
 
-def score(o, years=None):
-    if years is not None:
-        o = o[o.index.year.isin(years)]
+def cat(runs, years):
+    return pd.concat([runs[y] for y in years if y in runs])
+
+
+def score(o, normal):
     m = monthly(o)
     n = len(m)
     k = max(1, int(np.ceil(0.05 * n)))
     spend = float((m.premium + m.fees).sum())
     paid = float(m.payout.sum())
     r = dict(months=n, avg=float(m.hedged.mean()), worst=float(m.hedged.min()),
-             worst5=float(m.hedged.nsmallest(k).mean()),
-             spend_month=spend / n, net_cost_month=(spend - paid) / n,
-             back_per_dollar=paid / spend if spend > 0 else None)
+             worst5=float(m.hedged.nsmallest(k).mean()), spend_month=spend / n,
+             net_cost_month=(spend - paid) / n, back_per_dollar=paid / spend if spend > 0 else None)
     for b in BARS:
-        r[f"bad{int(round(b * 100))}"] = float((m.hedged < (1 - b) * NORMAL).mean())
+        r[f"bad{int(round(b * 100))}"] = float((m.hedged < (1 - b) * normal).mean())
     return r
 
 
-def rnd(d):
-    return {k: (round(v, 4) if isinstance(v, float) and abs(v) < 10 else round(v) if isinstance(v, float) else v)
-            for k, v in d.items()}
+def walk_forward(R, normal, years=EVAL):
+    """Each year, the strike setting with the fewest bad months (ties: best worst-5%) in earlier years."""
+    picks = {}
+    for Y in years:
+        tr = [y for y in YEARS if y < Y]
+        best = max(STRIKES, key=lambda d: (-round(score(cat(R[f"fg{d:.2f}"], tr), normal)[f"bad{int(HEAD_BAR * 100)}"], 6),
+                                           score(cat(R[f"fg{d:.2f}"], tr), normal)["worst5"]))
+        picks[Y] = best
+    return picks, {Y: R[f"fg{picks[Y]:.2f}"][Y] for Y in years}
+
+
+def spike_years(R, normal, years):
+    return [y for y in years if monthly(R["none"][y]).unhedged.min() < (1 - HEAD_BAR) * normal]
+
+
+def rnd(x):
+    if isinstance(x, dict):
+        return {k: rnd(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [rnd(v) for v in x]
+    if isinstance(x, (float, np.floating)):
+        return None if not np.isfinite(x) else (round(float(x), 4) if abs(x) < 10 else round(float(x)))
+    if isinstance(x, np.integer):
+        return int(x)
+    return x
 
 
 # ---------------------------------------------------------------- main
 
 def main():
-    t_start = time.time()
+    t0 = time.time()
     raw = data.weekly_long()
-    runs = {}                  # strategy -> {year: weekly frame}
-    fg = {d: {} for d in STRIKES}
-    timing = []
-    for Y in YEARS:
-        df = year_frame(raw, Y)
-        pr = B.Pricer(df)
-        base = V.run_cover(df, pr, T, rule=None, start_year=Y, end=f"{Y}-12-31")
-        runs.setdefault("No hedge", {})[Y] = base
-        runs.setdefault("Weekly Kalshi ladder", {})[Y] = ladder(df, pr, Y, "diesel_weekly", 0.20)
-        runs.setdefault("Monthly Kalshi ladder", {})[Y] = ladder(df, pr, Y, "diesel_monthly", 0.60)
-        wk = base.index
-        sep = wk[wk.month >= 9][0]
-        runs.setdefault("Yearly cover bought in September (when Kalshi listed it)", {})[Y] = yearly_lump(df, pr, Y, sep, 0.75)
-        runs.setdefault("Yearly cover bought in January, lump-sum payouts", {})[Y] = yearly_lump(df, pr, Y, wk[0], 0.75)
-        runs.setdefault("Futures price lock, settled at expiry (benchmark)", {})[Y] = futures(df, Y, margin=False)
-        runs.setdefault("Futures price lock, daily margin (benchmark)", {})[Y] = futures(df, Y, margin=True)
-        ts = C.trucker(surcharge=True)
-        runs.setdefault("On-time fuel surcharge (reference)", {})[Y] = V.run_cover(df, pr, ts, rule=None, start_year=Y,
-                                                                                  end=f"{Y}-12-31")
-        for d in STRIKES:
-            fg[d][Y] = fuelguard(df, pr, Y, d)
-        # timing curve: the same contract bought later in the year
-        for mth in BUY_MONTHS:
-            t0 = wk[wk.month >= mth][0]
-            qt = V.quote(df, pr, t0, 0.75, T["gal_wk"], ref=df.diesel_us.loc[wk[0]])
-            path = df.diesel_us.loc[t0:wk[-1]]
-            pay = qt["q"] * sum(1 for K in qt["strikes"] if (path > K).any())
-            timing.append(dict(year=Y, buy_month=mth, cost=qt["cost"] + qt["fee"], payout=pay,
-                               loss=float(base.shortfall.sum()), loss_after=float(base.shortfall.loc[t0:].sum())))
-        print(Y, round(time.time() - t_start), "s", flush=True)
+    R, timing = simulate(raw)
+    nm = normal_month(T)
+    picks, R["fuelguard"] = walk_forward(R, nm)
+    spikes = spike_years(R, nm, EVAL)
+    calm = [y for y in EVAL if y not in spikes]
+    print("simulated", round(time.time() - t0), "s; spike years", spikes, flush=True)
 
-    # FuelGuard walk-forward: each year, the strike start with the best worst-5% months in earlier years
-    picks, wf = {}, {}
-    for Y in YEARS:
-        if Y < EVAL_FROM:
-            continue
-        best, best_s = None, -np.inf
-        for d in STRIKES:
-            tr = pd.concat([fg[d][y] for y in YEARS if y < Y])
-            s = score(tr)["worst5"]
-            if s > best_s:
-                best, best_s = d, s
-        picks[Y] = best
-        wf[Y] = fg[best][Y]
-    runs["FuelGuard (January, strikes picked walk-forward, fuel card)"] = wf
+    order = ["none", "weekly", "monthly", "sept", "jan_lump", "fuelguard", "save_yearly", "save_reserve",
+             "futures", "futures_margin", "surcharge"]
+    table = {}
+    for k in order:
+        e = {lbl: score(cat(R[k], ys), nm) for lbl, ys in (("all", EVAL), ("spike", spikes), ("calm", calm))}
+        if k.startswith("futures"):
+            for v in e.values():
+                v.update(spend_month=None, back_per_dollar=None)
+        if k.startswith("save"):    # the money is still the trucker's: no cost, no payback ratio
+            for v in e.values():
+                v.update(net_cost_month=None, back_per_dollar=None)
+        table[k] = dict(name=NAMES[k], **e)
+
+    # strike setting: the one design choice, in each half and in spike years
+    strike_curve = []
     for d in STRIKES:
-        runs[f"FuelGuard, strikes fixed at January +{d:.2f}"] = fg[d]
-    runs["Savings, cashed out each December"] = {Y: f for Y, f in savings(runs["No hedge"], 1996, False).groupby(
-        lambda t: t.year)}
-    for sy in (1996, EVAL_FROM):     # with a 5-year head start, and starting with everything else
-        s = savings(runs["No hedge"], sy, True)
-        runs[f"Savings reserve kept since {sy}"] = {Y: f for Y, f in s.groupby(lambda t: t.year)}
+        row = dict(strike=d)
+        for lbl, ys in (("all", EVAL), ("spike", spikes), *HALVES.items()):
+            s = score(cat(R[f"fg{d:.2f}"], ys), nm)
+            row[lbl] = dict(bad25=s["bad25"], bad15=s["bad15"], worst5=s["worst5"], back_per_dollar=s["back_per_dollar"])
+        strike_curve.append(row)
 
-    ev = [y for y in YEARS if y >= EVAL_FROM]
-    frames = {k: pd.concat([v[y] for y in ev if y in v]) for k, v in runs.items()}
-    base_m = monthly(frames["No hedge"])
-    spike = sorted({y for y in ev if base_m[base_m.index.year == y].unhedged.min() < 0.75 * NORMAL})
-    table = {k: rnd(score(o)) for k, o in frames.items()}
-    for k in table:
-        if k.startswith("Futures"):     # no premium: spend and payback ratios do not apply
-            table[k].update(spend_month=None, back_per_dollar=None)
-            table[k]["note"] = ("NY Harbor spot stands in for the futures curve, so the cost of locking in "
-                                "January (contango) is ignored and average take-home is overstated")
-    for k in table:
-        sk = rnd(score(frames[k], spike))
-        if k.startswith("Futures"):
-            sk.update(spend_month=None, back_per_dollar=None)
-        table[k]["spike_years"] = sk
-        table[k]["calm_years"] = rnd(score(frames[k], [y for y in ev if y not in spike]))
-
-    # robustness: drop each spike year; resample whole years
-    head, rivals = "FuelGuard (January, strikes picked walk-forward, fuel card)", \
-        ["No hedge", f"Savings reserve kept since {EVAL_FROM}", "Savings reserve kept since 1996", "Monthly Kalshi ladder",
-         "Yearly cover bought in January, lump-sum payouts"]
-    drop = {}
-    for y in spike:
-        keep = [x for x in ev if x != y]
-        drop[str(y)] = {k: rnd({m: score(frames[k], keep)[m] for m in ("bad25", "worst5")}) for k in [head] + rivals}
-    rng = np.random.default_rng(0)
-    by_year = {k: {y: monthly(frames[k][frames[k].index.year == y]) for y in ev} for k in [head] + rivals}
-    wins = {r: {"bad25": 0, "worst5": 0} for r in rivals}
-    nb = 2000
-    for _ in range(nb):
-        ys = rng.choice(ev, len(ev))
-        sc = {}
-        for k in [head] + rivals:
-            m = pd.concat([by_year[k][y] for y in ys])
-            kk = max(1, int(np.ceil(0.05 * len(m))))
-            sc[k] = ((m.hedged < 0.75 * NORMAL).mean(), m.hedged.nsmallest(kk).mean())
-        for r in rivals:
-            wins[r]["bad25"] += sc[head][0] < sc[r][0]
-            wins[r]["worst5"] += sc[head][1] > sc[r][1]
-    boot = {r: {m: round(v / nb, 3) for m, v in w.items()} for r, w in wins.items()}
-
-    # each spike year on its own: FuelGuard vs a savings reserve started 0, 2 or 5 years before
-    # (a trucker with no head start, a short one, a long one); 1999 included as a spike from burn-in
-    per_spike = []
-    all_spikes = sorted(set(spike) | {y for y in YEARS if y < EVAL_FROM and
-                                       monthly(runs["No hedge"][y]).unhedged.min() < 0.75 * NORMAL})
-    for Y in all_spikes:
-        row = dict(year=Y)
-        def bw(o):
-            m = monthly(o)
-            return round(float((m.hedged < 0.75 * NORMAL).mean()), 3), round(float(m.hedged.min()))
-        row["no_hedge"] = bw(runs["No hedge"][Y])
-        for lead in (0, 2, 5):
-            if Y - lead >= YEARS[0]:
-                sv = savings({y: runs["No hedge"][y] for y in range(Y - lead, Y + 1)}, Y - lead, True)
-                row[f"savings_started_{lead}y_before"] = bw(sv[sv.index.year == Y])
+    # why the best setting shifts: in each spike year, when is the worst month and is the card empty by then
+    card_timing = []
+    for Y in spike_years(R, nm, YEARS):
+        row = dict(year=Y, no_hedge_worst_month=str(monthly(R["none"][Y]).unhedged.idxmin()))
         for d in (0.25, 0.50, 0.75):
-            row[f"fuelguard_jan+{d:.2f}"] = bw(fg[d][Y])
-        if Y in wf:
-            row["fuelguard_walk_forward"] = bw(wf[Y])
-        per_spike.append(row)
+            o = R[f"fg{d:.2f}"][Y]
+            m = monthly(o)
+            wm = m.hedged.idxmin()
+            before = o.card[o.index.to_period("M") < wm]
+            row[f"jan+{d:.2f}"] = dict(worst_month=str(wm), worst=float(m.hedged.min()),
+                                      card_left_at_start_of_worst_month=float(before.iloc[-1]) if len(before) else 0.0)
+        card_timing.append(row)
 
+    # timing curve
     tm = pd.DataFrame(timing)
     curve = []
     for mth in BUY_MONTHS:
-        for lbl, ys in (("spike", spike), ("calm", [y for y in ev if y not in spike])):
+        row = dict(buy_month=mth)
+        for lbl, ys in (("spike", spikes), ("calm", calm)):
             g = tm[(tm.buy_month == mth) & tm.year.isin(ys)]
-            curve.append(dict(buy_month=mth, years=lbl, cost=round(g.cost.mean()), payout=round(g.payout.mean()),
-                              share_of_loss_offset=round(float((g.payout - g.cost).sum() / g.loss.sum()), 3),
-                              loss_still_ahead=round(float(g.loss_after.sum() / g.loss.sum()), 3)))
+            row[lbl] = dict(cost=float(g.cost.mean()), payout=float(g.payout.mean()),
+                            share_of_loss_offset=float((g.payout - g.cost).sum() / g.loss.sum()),
+                            loss_still_ahead=float(g.loss_after.sum() / g.loss.sum()))
+        curve.append(row)
 
-    out = dict(meta=dict(generated=time.strftime("%Y-%m-%d"), years=[EVAL_FROM, YEARS[-1]], burn_in=[YEARS[0], EVAL_FROM - 1],
-                         budget_year=round(BUDGET_YR), budget_month=round(BUDGET_YR / 12), normal_month=round(NORMAL),
-                         price_level=P_TODAY, spike_years=spike, bars=BARS),
-               table=table, fuelguard_picks={str(k): v for k, v in picks.items()},
-               per_spike_year=per_spike, per_spike_key="each entry: [share of bad months (25% bar), worst month $]",
-               drop_one_spike_year=drop, bootstrap_share_fuelguard_better=boot, timing_curve=curve)
-    json.dump(out, open(os.path.join(ROOT, "results", "compare.json"), "w"), indent=1)
-    print("done", round(time.time() - t_start), "s")
+    # savings: how big a fund does it take to match FuelGuard; how the uncapped reserve behaves
+    fg_all = score(cat(R["fuelguard"], EVAL), nm)
+    fund = []
+    for fy in FUND_YEARS:
+        s = score(cat(savings(R["none"], T, YEARS[0], cap=fy * budget_year(T)), EVAL), nm)
+        fund.append(dict(years_of_budget=fy, dollars=fy * budget_year(T), bad25=s["bad25"], worst5=s["worst5"],
+                         matches_fuelguard=bool(s["bad25"] <= fg_all["bad25"] and s["worst5"] >= fg_all["worst5"])))
+    res = cat(R["save_reserve"], YEARS)
+    balance = {int(y): float(v) for y, v in res.balance.groupby(res.index.year).last().items()}
+    per_spike = []
+    for Y in spike_years(R, nm, YEARS):
+        def bw(o):
+            m = monthly(o)
+            return dict(bad25=float((m.hedged < 0.75 * nm).mean()), worst=float(m.hedged.min()))
+        row = dict(year=Y, no_hedge=bw(R["none"][Y]))
+        for lead in (0, 2, 5):
+            if Y - lead >= YEARS[0]:
+                row[f"savings_started_{lead}y_before"] = bw(savings(R["none"], T, Y - lead)[Y])
+        row["fuelguard"] = bw(R["fuelguard"][Y]) if Y in R["fuelguard"] else None
+        row["fuelguard_jan+0.50"] = bw(R["fg0.50"][Y])
+        per_spike.append(row)
+
+    # robustness
+    rob = {}
+    rng = np.random.default_rng(0)
+    rivals = ["none", "weekly", "monthly", "sept", "jan_lump", "save_yearly", "save_reserve"]
+    by = {k: {y: monthly(R[k][y]) for y in EVAL} for k in ["fuelguard"] + rivals}
+    wins = {r: [0, 0] for r in rivals}
+    NB = 2000
+    for _ in range(NB):
+        ys = rng.choice(EVAL, len(EVAL))
+        sc = {}
+        for k in ["fuelguard"] + rivals:
+            m = pd.concat([by[k][y] for y in ys])
+            sc[k] = ((m.hedged < 0.75 * nm).mean(), m.hedged.nsmallest(max(1, int(np.ceil(0.05 * len(m))))).mean())
+        for r in rivals:
+            wins[r][0] += sc["fuelguard"][0] < sc[r][0]
+            wins[r][1] += sc["fuelguard"][1] > sc[r][1]
+    rob["resampled_years_share_fuelguard_better"] = {r: dict(bad25=a / NB, worst5=b / NB) for r, (a, b) in wins.items()}
+    rob["drop_one_spike_year"] = {str(y): {k: {m: score(cat(R[k], [x for x in EVAL if x != y]), nm)[m] for m in ("bad25", "worst5")}
+                                           for k in ["fuelguard"] + rivals} for y in spikes}
+    # single split instead of walk-forward: tune on 1996-2010, test 2011-2026
+    tr, te = list(range(1996, 2011)), HALVES["2011-2026"]
+    d_split = max(STRIKES, key=lambda d: (-round(score(cat(R[f"fg{d:.2f}"], tr), nm)["bad25"], 6),
+                                         score(cat(R[f"fg{d:.2f}"], tr), nm)["worst5"]))
+    rob["train_test_split"] = dict(train=[1996, 2010], test=[2011, 2026], strike=d_split,
+                                   test_scores={k: score(cat(R[k], te), nm) for k in
+                                                ["none", "monthly", "sept", "jan_lump", "save_reserve", "fuelguard"]}
+                                   | {"fuelguard_split": score(cat(R[f"fg{d_split:.2f}"], te), nm)})
+    # pricing and trucker variations: re-run, re-tune, compare with no hedge and the reserve
+    var = {}
+    for lbl, kw in (("premiums x0.8", dict(price_mult=0.8)), ("premiums x1.3", dict(price_mult=1.3)),
+                    ("no fuel pass-through into rates", dict(c=C.trucker(catchup_share=0.0))),
+                    ("60% fuel pass-through", dict(c=C.trucker(catchup_share=0.6))),
+                    ("250 gal/week", dict(c=C.trucker(gal_wk=250))), ("400 gal/week", dict(c=C.trucker(gal_wk=400)))):
+        c = kw.get("c", T)
+        Rx, _ = simulate(raw, extras=lbl.startswith("premiums"), **kw)
+        n2 = normal_month(c)
+        _, Rx["fuelguard"] = walk_forward(Rx, n2)
+        keys = ["none", "fuelguard", "save_reserve"] + (["monthly", "jan_lump"] if "monthly" in Rx else [])
+        var[lbl] = {k: {m: score(cat(Rx[k], EVAL), n2)[m] for m in ("bad25", "bad15", "worst5")} for k in keys}
+        print("variation", lbl, round(time.time() - t0), "s", flush=True)
+    rob["variations"] = var
+
+    # monthly paths for the platform: every year, the main strategies, plus the price path
+    plat = {}
+    for k in ("none", "monthly", "sept", "fuelguard", "save_reserve", "surcharge"):
+        plat[k] = {str(y): [round(float(v)) for v in monthly(R[k][y]).hedged] for y in R[k]}
+    fgm = {str(y): dict(cost=round(float((R["fuelguard"][y].premium + R["fuelguard"][y].fees).sum())),
+                        payout=round(float(R["fuelguard"][y].payout_raw.sum())),
+                        card=[round(float(v)) for v in R["fuelguard"][y].card.groupby(R["fuelguard"][y].index.to_period("M")).last()])
+           for y in R["fuelguard"]}
+    price = {}
+    for y in YEARS:
+        p = year_frame(raw, y).diesel_us
+        p = p[p.index.year == y]
+        price[str(y)] = [round(float(v), 3) for v in p.groupby(p.index.month).mean()]
+
+    out = dict(meta=dict(generated=time.strftime("%Y-%m-%d"), results_years=[EVAL_FROM, 2026], training_only=[1996, EVAL_FROM - 1],
+                         budget_month=budget_year(T) / 12, budget_year=budget_year(T), normal_month=nm,
+                         price_level=P_TODAY, bars=BARS, headline_bar=HEAD_BAR, spike_years=spikes,
+                         spike_years_all=spike_years(R, nm, YEARS), gal_wk=T["gal_wk"], strikes=STRIKES,
+                         names=NAMES),
+               table=table, fuelguard_strike_by_year={str(k): v for k, v in picks.items()},
+               strike_curve=strike_curve, card_timing=card_timing, timing_curve=curve,
+               savings=dict(fund_size=fund, reserve_balance_end_of_year=balance, per_spike_year=per_spike),
+               robustness=rob, platform=dict(hedged=plat, fuelguard=fgm, price=price))
+    json.dump(rnd(out), open(os.path.join(ROOT, "results", "compare.json"), "w"), indent=1)
+    print("done", round(time.time() - t0), "s")
     return out
 
 

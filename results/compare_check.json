@@ -1,0 +1,1405 @@
+{
+ "budget_m": 260.0,
+ "train": [
+  "2006-01-01",
+  "2021-12-31"
+ ],
+ "test": [
+  "2022-01-01",
+  "2026-11-30"
+ ],
+ "contest": {
+  "No hedge": {
+   "params": {},
+   "tuning": [],
+   "test": {
+    "worst": 2634,
+    "worst_none": 2634,
+    "cvar": 3018,
+    "cvar_none": 3018,
+    "bad": 0.186,
+    "bad_none": 0.186,
+    "spend_m": 0.0,
+    "received": 0.0,
+    "covered": 0.0,
+    "net_cost_m": 0.0,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "train": {
+    "worst": 4185,
+    "worst_none": 4185,
+    "cvar": 4518,
+    "cvar_none": 4518,
+    "bad": 0.0,
+    "bad_none": 0.0,
+    "spend_m": 0.0,
+    "received": 0.0,
+    "covered": 0.0,
+    "net_cost_m": 0.0,
+    "end_balance": 0.0,
+    "months": 192
+   },
+   "full": {
+    "worst": 2634,
+    "worst_none": 2634,
+    "cvar": 3632,
+    "cvar_none": 3632,
+    "bad": 0.044,
+    "bad_none": 0.044,
+    "spend_m": 0.0,
+    "received": 0.0,
+    "covered": 0.0,
+    "net_cost_m": 0.0,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "drop": {
+    "2008": {
+     "worst": 2634,
+     "worst_none": 2634,
+     "cvar": 3586,
+     "cvar_none": 3586,
+     "bad": 0.046,
+     "bad_none": 0.046,
+     "spend_m": 0.0,
+     "received": 0.0,
+     "covered": 0.0,
+     "net_cost_m": 0.0,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2022": {
+     "worst": 2634,
+     "worst_none": 2634,
+     "cvar": 3875,
+     "cvar_none": 3875,
+     "bad": 0.021,
+     "bad_none": 0.021,
+     "spend_m": 0.0,
+     "received": 0.0,
+     "covered": 0.0,
+     "net_cost_m": 0.0,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2026": {
+     "worst": 3343,
+     "worst_none": 3343,
+     "cvar": 3975,
+     "cvar_none": 3975,
+     "bad": 0.025,
+     "bad_none": 0.025,
+     "spend_m": 0.0,
+     "received": 0.0,
+     "covered": 0.0,
+     "net_cost_m": 0.0,
+     "end_balance": 0.0,
+     "months": 240
+    }
+   }
+  },
+  "Savings ($260/mo reserve)": {
+   "params": {
+    "trigger": 0.6
+   },
+   "tuning": [
+    {
+     "params": {
+      "trigger": 0.0
+     },
+     "train_cvar": 4499,
+     "train_spend": 189,
+     "within": true
+    },
+    {
+     "params": {
+      "trigger": 0.3
+     },
+     "train_cvar": 4586,
+     "train_spend": 97,
+     "within": true
+    },
+    {
+     "params": {
+      "trigger": 0.6
+     },
+     "train_cvar": 4612,
+     "train_spend": 44,
+     "within": true
+    },
+    {
+     "params": {
+      "trigger": 1.0
+     },
+     "train_cvar": 4527,
+     "train_spend": 23,
+     "within": true
+    }
+   ],
+   "test": {
+    "worst": 2634,
+    "worst_none": 2634,
+    "cvar": 3018,
+    "cvar_none": 3018,
+    "bad": 0.169,
+    "bad_none": 0.186,
+    "spend_m": 144,
+    "received": 10658,
+    "covered": 0.328,
+    "net_cost_m": -36,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "train": {
+    "worst": 4540,
+    "worst_none": 4185,
+    "cvar": 4612,
+    "cvar_none": 4518,
+    "bad": 0.0,
+    "bad_none": 0.0,
+    "spend_m": 44,
+    "received": 6338,
+    "covered": 0.17,
+    "net_cost_m": 0.0,
+    "end_balance": 2138,
+    "months": 192
+   },
+   "full": {
+    "worst": 2634,
+    "worst_none": 2634,
+    "cvar": 3790,
+    "cvar_none": 3632,
+    "bad": 0.04,
+    "bad_none": 0.044,
+    "spend_m": 68,
+    "received": 16996,
+    "covered": 0.244,
+    "net_cost_m": 0.0,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "drop": {
+    "2008": {
+     "worst": 2634,
+     "worst_none": 2634,
+     "cvar": 3749,
+     "cvar_none": 3586,
+     "bad": 0.042,
+     "bad_none": 0.046,
+     "spend_m": 62,
+     "received": 13839,
+     "covered": 0.216,
+     "net_cost_m": 3.874,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2022": {
+     "worst": 2634,
+     "worst_none": 2634,
+     "cvar": 3983,
+     "cvar_none": 3875,
+     "bad": 0.025,
+     "bad_none": 0.021,
+     "spend_m": 58,
+     "received": 11738,
+     "covered": 0.209,
+     "net_cost_m": 8.946,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2026": {
+     "worst": 3343,
+     "worst_none": 3343,
+     "cvar": 4080,
+     "cvar_none": 3975,
+     "bad": 0.025,
+     "bad_none": 0.025,
+     "spend_m": 61,
+     "received": 11596,
+     "covered": 0.218,
+     "net_cost_m": 0.0,
+     "end_balance": 3120,
+     "months": 240
+    }
+   }
+  },
+  "Diesel futures (sized to truck)": {
+   "params": {
+    "ratio": 0.5
+   },
+   "tuning": [
+    {
+     "params": {
+      "ratio": 0.25
+     },
+     "train_cvar": 4671,
+     "train_spend": 1,
+     "within": true
+    },
+    {
+     "params": {
+      "ratio": 0.5
+     },
+     "train_cvar": 4714,
+     "train_spend": 3,
+     "within": true
+    },
+    {
+     "params": {
+      "ratio": 0.75
+     },
+     "train_cvar": 4671,
+     "train_spend": 4,
+     "within": true
+    },
+    {
+     "params": {
+      "ratio": 1.0
+     },
+     "train_cvar": 4581,
+     "train_spend": 5,
+     "within": true
+    }
+   ],
+   "test": {
+    "worst": 4099,
+    "worst_none": 2634,
+    "cvar": 4155,
+    "cvar_none": 3018,
+    "bad": 0.0,
+    "bad_none": 0.186,
+    "spend_m": 2.683,
+    "received": 18390,
+    "covered": 0.565,
+    "net_cost_m": -309,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "train": {
+    "worst": 4647,
+    "worst_none": 4185,
+    "cvar": 4714,
+    "cvar_none": 4518,
+    "bad": 0.0,
+    "bad_none": 0.0,
+    "spend_m": 2.602,
+    "received": 10178,
+    "covered": 0.273,
+    "net_cost_m": -50,
+    "end_balance": 0.0,
+    "months": 192
+   },
+   "full": {
+    "worst": 4099,
+    "worst_none": 2634,
+    "cvar": 4366,
+    "cvar_none": 3632,
+    "bad": 0.0,
+    "bad_none": 0.044,
+    "spend_m": 2.621,
+    "received": 28568,
+    "covered": 0.41,
+    "net_cost_m": -111,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "drop": {
+    "2008": {
+     "worst": 4099,
+     "worst_none": 2634,
+     "cvar": 4344,
+     "cvar_none": 3586,
+     "bad": 0.0,
+     "bad_none": 0.046,
+     "spend_m": 2.619,
+     "received": 25702,
+     "covered": 0.401,
+     "net_cost_m": -105,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2022": {
+     "worst": 4099,
+     "worst_none": 2634,
+     "cvar": 4381,
+     "cvar_none": 3875,
+     "bad": 0.0,
+     "bad_none": 0.021,
+     "spend_m": 2.619,
+     "received": 17748,
+     "covered": 0.316,
+     "net_cost_m": -72,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2026": {
+     "worst": 4099,
+     "worst_none": 3343,
+     "cvar": 4377,
+     "cvar_none": 3975,
+     "bad": 0.0,
+     "bad_none": 0.025,
+     "spend_m": 2.618,
+     "received": 16261,
+     "covered": 0.305,
+     "net_cost_m": -65,
+     "end_balance": 0.0,
+     "months": 240
+    }
+   },
+   "margin": [
+    {
+     "year": 2006,
+     "worst_call": 722.26
+    },
+    {
+     "year": 2007,
+     "worst_call": 1209.5160000000012
+    },
+    {
+     "year": 2008,
+     "worst_call": 940.9400000000004
+    },
+    {
+     "year": 2009,
+     "worst_call": 2889.81
+    },
+    {
+     "year": 2010,
+     "worst_call": 1867.4039999999984
+    },
+    {
+     "year": 2011,
+     "worst_call": -0.0
+    },
+    {
+     "year": 2012,
+     "worst_call": 1328.0959999999993
+    },
+    {
+     "year": 2013,
+     "worst_call": 1661.9679999999987
+    },
+    {
+     "year": 2014,
+     "worst_call": 828.3659999999998
+    },
+    {
+     "year": 2015,
+     "worst_call": 1126.51
+    },
+    {
+     "year": 2016,
+     "worst_call": 1409.0999999999997
+    },
+    {
+     "year": 2017,
+     "worst_call": 1384.1519999999998
+    },
+    {
+     "year": 2018,
+     "worst_call": 1614.0740000000005
+    },
+    {
+     "year": 2019,
+     "worst_call": 49.12599999999955
+    },
+    {
+     "year": 2020,
+     "worst_call": 7855.848000000002
+    },
+    {
+     "year": 2021,
+     "worst_call": -0.0
+    },
+    {
+     "year": 2022,
+     "worst_call": -0.0
+    },
+    {
+     "year": 2023,
+     "worst_call": 4985.750000000002
+    },
+    {
+     "year": 2024,
+     "worst_call": 1207.8220000000006
+    },
+    {
+     "year": 2025,
+     "worst_call": 2021.25
+    },
+    {
+     "year": 2026,
+     "worst_call": -0.0
+    }
+   ]
+  },
+  "Kalshi weekly/monthly (listed today)": {
+   "params": {
+    "market": "diesel_weekly",
+    "deductible": 0.05,
+    "width": 0.2,
+    "coverage": 5
+   },
+   "tuning": [
+    {
+     "params": {
+      "market": "diesel_weekly",
+      "deductible": 0.0,
+      "width": 0.2,
+      "coverage": 1
+     },
+     "train_cvar": 4530,
+     "train_spend": 25,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_weekly",
+      "deductible": 0.0,
+      "width": 0.2,
+      "coverage": 3
+     },
+     "train_cvar": 4546,
+     "train_spend": 73,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_weekly",
+      "deductible": 0.0,
+      "width": 0.2,
+      "coverage": 5
+     },
+     "train_cvar": 4561,
+     "train_spend": 126,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_weekly",
+      "deductible": 0.05,
+      "width": 0.2,
+      "coverage": 1
+     },
+     "train_cvar": 4530,
+     "train_spend": 6,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_weekly",
+      "deductible": 0.05,
+      "width": 0.2,
+      "coverage": 3
+     },
+     "train_cvar": 4550,
+     "train_spend": 18,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_weekly",
+      "deductible": 0.05,
+      "width": 0.2,
+      "coverage": 5
+     },
+     "train_cvar": 4568,
+     "train_spend": 31,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_monthly",
+      "deductible": 0.0,
+      "width": 0.6,
+      "coverage": 1
+     },
+     "train_cvar": 4525,
+     "train_spend": 94,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_monthly",
+      "deductible": 0.0,
+      "width": 0.6,
+      "coverage": 2
+     },
+     "train_cvar": 4465,
+     "train_spend": 187,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_monthly",
+      "deductible": 0.0,
+      "width": 1.0,
+      "coverage": 1
+     },
+     "train_cvar": 4519,
+     "train_spend": 100,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_monthly",
+      "deductible": 0.0,
+      "width": 1.0,
+      "coverage": 2
+     },
+     "train_cvar": 4454,
+     "train_spend": 199,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_monthly",
+      "deductible": 0.1,
+      "width": 0.6,
+      "coverage": 1
+     },
+     "train_cvar": 4523,
+     "train_spend": 36,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_monthly",
+      "deductible": 0.1,
+      "width": 0.6,
+      "coverage": 2
+     },
+     "train_cvar": 4471,
+     "train_spend": 71,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_monthly",
+      "deductible": 0.1,
+      "width": 1.0,
+      "coverage": 1
+     },
+     "train_cvar": 4517,
+     "train_spend": 41,
+     "within": true
+    },
+    {
+     "params": {
+      "market": "diesel_monthly",
+      "deductible": 0.1,
+      "width": 1.0,
+      "coverage": 2
+     },
+     "train_cvar": 4460,
+     "train_spend": 83,
+     "within": true
+    }
+   ],
+   "test": {
+    "worst": 2976,
+    "worst_none": 2634,
+    "cvar": 3105,
+    "cvar_none": 3018,
+    "bad": 0.169,
+    "bad_none": 0.186,
+    "spend_m": 139,
+    "received": 7750,
+    "covered": 0.238,
+    "net_cost_m": 7.321,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "train": {
+    "worst": 4183,
+    "worst_none": 4185,
+    "cvar": 4568,
+    "cvar_none": 4518,
+    "bad": 0.0,
+    "bad_none": 0.0,
+    "spend_m": 31,
+    "received": 5084,
+    "covered": 0.137,
+    "net_cost_m": 4.48,
+    "end_balance": 0.0,
+    "months": 192
+   },
+   "full": {
+    "worst": 2976,
+    "worst_none": 2634,
+    "cvar": 3627,
+    "cvar_none": 3632,
+    "bad": 0.04,
+    "bad_none": 0.044,
+    "spend_m": 56,
+    "received": 12834,
+    "covered": 0.184,
+    "net_cost_m": 5.148,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "drop": {
+    "2008": {
+     "worst": 2976,
+     "worst_none": 2634,
+     "cvar": 3581,
+     "cvar_none": 3586,
+     "bad": 0.042,
+     "bad_none": 0.046,
+     "spend_m": 55,
+     "received": 11377,
+     "covered": 0.178,
+     "net_cost_m": 7.564,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2022": {
+     "worst": 2976,
+     "worst_none": 2634,
+     "cvar": 3939,
+     "cvar_none": 3875,
+     "bad": 0.017,
+     "bad_none": 0.021,
+     "spend_m": 48,
+     "received": 10726,
+     "covered": 0.191,
+     "net_cost_m": 2.857,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2026": {
+     "worst": 3339,
+     "worst_none": 3343,
+     "cvar": 3939,
+     "cvar_none": 3975,
+     "bad": 0.025,
+     "bad_none": 0.025,
+     "spend_m": 45,
+     "received": 8866,
+     "covered": 0.167,
+     "net_cost_m": 8.14,
+     "end_balance": 0.0,
+     "months": 240
+    }
+   }
+  },
+  "Kalshi annual in January (proposed)": {
+   "params": {
+    "rule": "budget $3,120/yr"
+   },
+   "tuning": [],
+   "test": {
+    "worst": 3248,
+    "worst_none": 2634,
+    "cvar": 3737,
+    "cvar_none": 3018,
+    "bad": 0.068,
+    "bad_none": 0.186,
+    "spend_m": 253,
+    "received": 24030,
+    "covered": 0.739,
+    "net_cost_m": -154,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "train": {
+    "worst": 4319,
+    "worst_none": 4185,
+    "cvar": 4385,
+    "cvar_none": 4518,
+    "bad": 0.0,
+    "bad_none": 0.0,
+    "spend_m": 239,
+    "received": 12816,
+    "covered": 0.344,
+    "net_cost_m": 173,
+    "end_balance": 0.0,
+    "months": 192
+   },
+   "full": {
+    "worst": 3248,
+    "worst_none": 2634,
+    "cvar": 4151,
+    "cvar_none": 3632,
+    "bad": 0.016,
+    "bad_none": 0.044,
+    "spend_m": 243,
+    "received": 36846,
+    "covered": 0.528,
+    "net_cost_m": 96,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "drop": {
+    "2008": {
+     "worst": 3248,
+     "worst_none": 2634,
+     "cvar": 4133,
+     "cvar_none": 3586,
+     "bad": 0.017,
+     "bad_none": 0.046,
+     "spend_m": 243,
+     "received": 32040,
+     "covered": 0.5,
+     "net_cost_m": 109,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2022": {
+     "worst": 3248,
+     "worst_none": 2634,
+     "cvar": 4166,
+     "cvar_none": 3875,
+     "bad": 0.013,
+     "bad_none": 0.021,
+     "spend_m": 243,
+     "received": 25632,
+     "covered": 0.457,
+     "net_cost_m": 136,
+     "end_balance": 0.0,
+     "months": 239
+    },
+    "2026": {
+     "worst": 3976,
+     "worst_none": 3343,
+     "cvar": 4256,
+     "cvar_none": 3975,
+     "bad": 0.013,
+     "bad_none": 0.025,
+     "spend_m": 241,
+     "received": 24030,
+     "covered": 0.451,
+     "net_cost_m": 141,
+     "end_balance": 0.0,
+     "months": 240
+    }
+   }
+  }
+ },
+ "savings_variants": {
+  "cap 1 yr, start 2006": {
+   "worst": 2634,
+   "worst_none": 2634,
+   "cvar": 3018,
+   "cvar_none": 3018,
+   "bad": 0.169,
+   "bad_none": 0.186,
+   "spend_m": 144,
+   "received": 10658,
+   "covered": 0.328,
+   "net_cost_m": -36,
+   "end_balance": 0.0,
+   "months": 59
+  },
+  "cap 1 yr, start 2021": {
+   "worst": 2634,
+   "worst_none": 2634,
+   "cvar": 3018,
+   "cvar_none": 3018,
+   "bad": 0.169,
+   "bad_none": 0.186,
+   "spend_m": 144,
+   "received": 9401,
+   "covered": 0.289,
+   "net_cost_m": -15,
+   "end_balance": 0.0,
+   "months": 59
+  },
+  "cap 2 yr, start 2006": {
+   "worst": 2634,
+   "worst_none": 2634,
+   "cvar": 3176,
+   "cvar_none": 3018,
+   "bad": 0.102,
+   "bad_none": 0.186,
+   "spend_m": 197,
+   "received": 16898,
+   "covered": 0.519,
+   "net_cost_m": -89,
+   "end_balance": 0.0,
+   "months": 59
+  },
+  "cap 2 yr, start 2021": {
+   "worst": 2634,
+   "worst_none": 2634,
+   "cvar": 3018,
+   "cvar_none": 3018,
+   "bad": 0.136,
+   "bad_none": 0.186,
+   "spend_m": 197,
+   "received": 12521,
+   "covered": 0.385,
+   "net_cost_m": -15,
+   "end_balance": 0.0,
+   "months": 59
+  },
+  "cap 3 yr, start 2006": {
+   "worst": 3077,
+   "worst_none": 2634,
+   "cvar": 3577,
+   "cvar_none": 3018,
+   "bad": 0.085,
+   "bad_none": 0.186,
+   "spend_m": 250,
+   "received": 23138,
+   "covered": 0.711,
+   "net_cost_m": -142,
+   "end_balance": 0.0,
+   "months": 59
+  },
+  "cap 3 yr, start 2021": {
+   "worst": 3077,
+   "worst_none": 2634,
+   "cvar": 3392,
+   "cvar_none": 3018,
+   "bad": 0.136,
+   "bad_none": 0.186,
+   "spend_m": 250,
+   "received": 15641,
+   "covered": 0.481,
+   "net_cost_m": -15,
+   "end_balance": 0.0,
+   "months": 59
+  },
+  "cap none yr, start 2006": {
+   "worst": 3971,
+   "worst_none": 2634,
+   "cvar": 4062,
+   "cvar_none": 3018,
+   "bad": 0.034,
+   "bad_none": 0.186,
+   "spend_m": 261,
+   "received": 31282,
+   "covered": 0.961,
+   "net_cost_m": -742,
+   "end_balance": 27900,
+   "months": 59
+  },
+  "cap none yr, start 2021": {
+   "worst": 3077,
+   "worst_none": 2634,
+   "cvar": 3392,
+   "cvar_none": 3018,
+   "bad": 0.119,
+   "bad_none": 0.186,
+   "spend_m": 261,
+   "received": 16301,
+   "covered": 0.501,
+   "net_cost_m": -15,
+   "end_balance": 0.0,
+   "months": 59
+  }
+ },
+ "timing": {
+  "Dec (year before)": {
+   "test": {
+    "worst": 3921,
+    "worst_none": 2634,
+    "cvar": 3959,
+    "cvar_none": 3018,
+    "bad": 0.085,
+    "bad_none": 0.186,
+    "spend_m": 248,
+    "received": 24030,
+    "covered": 0.739,
+    "net_cost_m": -160,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "full": {
+    "worst": 3921,
+    "worst_none": 2634,
+    "cvar": 4157,
+    "cvar_none": 3632,
+    "bad": 0.02,
+    "bad_none": 0.044,
+    "spend_m": 240,
+    "received": 33642,
+    "covered": 0.482,
+    "net_cost_m": 106,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "spike_payouts": {
+    "2008": 3204,
+    "2022": 11214,
+    "2026": 12816
+   },
+   "spike_triggers": {
+    "2008": 0.8,
+    "2022": 0.8,
+    "2026": 1.1
+   }
+  },
+  "Jan": {
+   "test": {
+    "worst": 3248,
+    "worst_none": 2634,
+    "cvar": 3737,
+    "cvar_none": 3018,
+    "bad": 0.068,
+    "bad_none": 0.186,
+    "spend_m": 253,
+    "received": 24030,
+    "covered": 0.739,
+    "net_cost_m": -154,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "full": {
+    "worst": 3248,
+    "worst_none": 2634,
+    "cvar": 4151,
+    "cvar_none": 3632,
+    "bad": 0.016,
+    "bad_none": 0.044,
+    "spend_m": 243,
+    "received": 36846,
+    "covered": 0.528,
+    "net_cost_m": 96,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "spike_payouts": {
+    "2008": 4806,
+    "2022": 11214,
+    "2026": 12816
+   },
+   "spike_triggers": {
+    "2008": 0.7,
+    "2022": 0.8,
+    "2026": 0.6
+   }
+  },
+  "Feb": {
+   "test": {
+    "worst": 3256,
+    "worst_none": 2634,
+    "cvar": 3574,
+    "cvar_none": 3018,
+    "bad": 0.119,
+    "bad_none": 0.186,
+    "spend_m": 243,
+    "received": 19224,
+    "covered": 0.591,
+    "net_cost_m": -82,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "full": {
+    "worst": 3256,
+    "worst_none": 2634,
+    "cvar": 3998,
+    "cvar_none": 3632,
+    "bad": 0.028,
+    "bad_none": 0.044,
+    "spend_m": 241,
+    "received": 38448,
+    "covered": 0.551,
+    "net_cost_m": 88,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "spike_payouts": {
+    "2008": 6408,
+    "2022": 6408,
+    "2026": 12816
+   },
+   "spike_triggers": {
+    "2008": 0.6,
+    "2022": 1.1,
+    "2026": 0.8
+   }
+  },
+  "Mar": {
+   "test": {
+    "worst": 2967,
+    "worst_none": 2634,
+    "cvar": 3074,
+    "cvar_none": 3018,
+    "bad": 0.271,
+    "bad_none": 0.186,
+    "spend_m": 267,
+    "received": 8010,
+    "covered": 0.246,
+    "net_cost_m": 132,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "full": {
+    "worst": 2967,
+    "worst_none": 2634,
+    "cvar": 3460,
+    "cvar_none": 3632,
+    "bad": 0.072,
+    "bad_none": 0.044,
+    "spend_m": 243,
+    "received": 17622,
+    "covered": 0.253,
+    "net_cost_m": 173,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "spike_payouts": {
+    "2008": 0,
+    "2022": 0,
+    "2026": 8010
+   },
+   "spike_triggers": {
+    "2008": 1.0,
+    "2022": 2.5,
+    "2026": 1.6
+   }
+  },
+  "Apr": {
+   "test": {
+    "worst": 2286,
+    "worst_none": 2634,
+    "cvar": 2683,
+    "cvar_none": 3018,
+    "bad": 0.271,
+    "bad_none": 0.186,
+    "spend_m": 244,
+    "received": 0.0,
+    "covered": 0.0,
+    "net_cost_m": 244,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "full": {
+    "worst": 2286,
+    "worst_none": 2634,
+    "cvar": 3325,
+    "cvar_none": 3632,
+    "bad": 0.072,
+    "bad_none": 0.044,
+    "spend_m": 228,
+    "received": 6408,
+    "covered": 0.092,
+    "net_cost_m": 203,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "spike_payouts": {
+    "2008": 0,
+    "2022": 0,
+    "2026": 0
+   },
+   "spike_triggers": {
+    "2008": 0.9,
+    "2022": 1.5,
+    "2026": 2.4
+   }
+  },
+  "May": {
+   "test": {
+    "worst": 2259,
+    "worst_none": 2634,
+    "cvar": 2603,
+    "cvar_none": 3018,
+    "bad": 0.305,
+    "bad_none": 0.186,
+    "spend_m": 272,
+    "received": 3204,
+    "covered": 0.098,
+    "net_cost_m": 217,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "full": {
+    "worst": 2259,
+    "worst_none": 2634,
+    "cvar": 3289,
+    "cvar_none": 3632,
+    "bad": 0.08,
+    "bad_none": 0.044,
+    "spend_m": 232,
+    "received": 11214,
+    "covered": 0.161,
+    "net_cost_m": 188,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "spike_payouts": {
+    "2008": 0,
+    "2022": 0,
+    "2026": 0
+   },
+   "spike_triggers": {
+    "2008": 0.7,
+    "2022": 2.5,
+    "2026": 2.0
+   }
+  },
+  "Jun": {
+   "test": {
+    "worst": 2183,
+    "worst_none": 2634,
+    "cvar": 2580,
+    "cvar_none": 3018,
+    "bad": 0.22,
+    "bad_none": 0.186,
+    "spend_m": 242,
+    "received": 6408,
+    "covered": 0.197,
+    "net_cost_m": 133,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "full": {
+    "worst": 2183,
+    "worst_none": 2634,
+    "cvar": 3330,
+    "cvar_none": 3632,
+    "bad": 0.056,
+    "bad_none": 0.044,
+    "spend_m": 211,
+    "received": 9612,
+    "covered": 0.138,
+    "net_cost_m": 173,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "spike_payouts": {
+    "2008": 0,
+    "2022": 0,
+    "2026": 0
+   },
+   "spike_triggers": {
+    "2008": 0.5,
+    "2022": 1.5,
+    "2026": 1.1
+   }
+  },
+  "Jul": {
+   "test": {
+    "worst": 3131,
+    "worst_none": 2634,
+    "cvar": 3258,
+    "cvar_none": 3018,
+    "bad": 0.22,
+    "bad_none": 0.186,
+    "spend_m": 238,
+    "received": 12816,
+    "covered": 0.394,
+    "net_cost_m": 20,
+    "end_balance": 0.0,
+    "months": 59
+   },
+   "full": {
+    "worst": 3131,
+    "worst_none": 2634,
+    "cvar": 3490,
+    "cvar_none": 3632,
+    "bad": 0.056,
+    "bad_none": 0.044,
+    "spend_m": 200,
+    "received": 19224,
+    "covered": 0.276,
+    "net_cost_m": 124,
+    "end_balance": 0.0,
+    "months": 251
+   },
+   "spike_payouts": {
+    "2008": 0,
+    "2022": 0,
+    "2026": 8010
+   },
+   "spike_triggers": {
+    "2008": 0.5,
+    "2022": 1.0,
+    "2026": 0.9
+   }
+  }
+ },
+ "expected_vs_paid": [
+  {
+   "year": 2006,
+   "expected": 2558,
+   "paid": 1602,
+   "cost": 2836,
+   "jan": 2.44
+  },
+  {
+   "year": 2007,
+   "expected": 2363,
+   "paid": 3204,
+   "cost": 2630,
+   "jan": 2.58
+  },
+  {
+   "year": 2008,
+   "expected": 2637,
+   "paid": 4806,
+   "cost": 2918,
+   "jan": 3.38
+  },
+  {
+   "year": 2009,
+   "expected": 2690,
+   "paid": 0,
+   "cost": 2972,
+   "jan": 2.29
+  },
+  {
+   "year": 2010,
+   "expected": 2759,
+   "paid": 0,
+   "cost": 3043,
+   "jan": 2.8
+  },
+  {
+   "year": 2011,
+   "expected": 2605,
+   "paid": 0,
+   "cost": 2885,
+   "jan": 3.33
+  },
+  {
+   "year": 2012,
+   "expected": 2661,
+   "paid": 0,
+   "cost": 2942,
+   "jan": 3.78
+  },
+  {
+   "year": 2013,
+   "expected": 2590,
+   "paid": 0,
+   "cost": 2871,
+   "jan": 3.91
+  },
+  {
+   "year": 2014,
+   "expected": 2781,
+   "paid": 0,
+   "cost": 3069,
+   "jan": 3.91
+  },
+  {
+   "year": 2015,
+   "expected": 2487,
+   "paid": 0,
+   "cost": 2764,
+   "jan": 3.14
+  },
+  {
+   "year": 2016,
+   "expected": 2326,
+   "paid": 0,
+   "cost": 2593,
+   "jan": 2.21
+  },
+  {
+   "year": 2017,
+   "expected": 2725,
+   "paid": 0,
+   "cost": 3006,
+   "jan": 2.59
+  },
+  {
+   "year": 2018,
+   "expected": 2585,
+   "paid": 0,
+   "cost": 2862,
+   "jan": 2.97
+  },
+  {
+   "year": 2019,
+   "expected": 2595,
+   "paid": 0,
+   "cost": 2874,
+   "jan": 3.01
+  },
+  {
+   "year": 2020,
+   "expected": 2720,
+   "paid": 0,
+   "cost": 3003,
+   "jan": 3.08
+  },
+  {
+   "year": 2021,
+   "expected": 2404,
+   "paid": 3204,
+   "cost": 2677,
+   "jan": 2.64
+  },
+  {
+   "year": 2022,
+   "expected": 2478,
+   "paid": 11214,
+   "cost": 2756,
+   "jan": 3.61
+  },
+  {
+   "year": 2023,
+   "expected": 2759,
+   "paid": 0,
+   "cost": 3048,
+   "jan": 4.58
+  },
+  {
+   "year": 2024,
+   "expected": 2693,
+   "paid": 0,
+   "cost": 2976,
+   "jan": 3.88
+  },
+  {
+   "year": 2025,
+   "expected": 2764,
+   "paid": 0,
+   "cost": 3051,
+   "jan": 3.56
+  },
+  {
+   "year": 2026,
+   "expected": 2827,
+   "paid": 12816,
+   "cost": 3116,
+   "jan": 3.48
+  }
+ ],
+ "bootstrap": {
+  "draws": 2000,
+  "summary": {
+   "No hedge": {
+    "worst_median": 2634,
+    "worst_p10": 2634,
+    "bad_median": 0.044,
+    "mean_month": 5592
+   },
+   "Diesel futures (sized to truck)": {
+    "worst_median": 4099,
+    "worst_p10": 4099,
+    "bad_median": 0.0,
+    "mean_month": 5702
+   },
+   "Kalshi weekly/monthly (listed today)": {
+    "worst_median": 2976,
+    "worst_p10": 2976,
+    "bad_median": 0.04,
+    "mean_month": 5587
+   },
+   "Kalshi annual in January (proposed)": {
+    "worst_median": 3248,
+    "worst_p10": 3248,
+    "bad_median": 0.016,
+    "mean_month": 5497
+   },
+   "Savings ($260/mo reserve)": {
+    "worst_median": 2634,
+    "worst_p10": 2634,
+    "bad_median": 0.032,
+    "mean_month": 5582
+   }
+  },
+  "annual_beats_savings": {
+   "worst": 0.898,
+   "bad": 0.794
+  }
+ }
+}

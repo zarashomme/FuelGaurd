@@ -1,0 +1,791 @@
+{
+ "multiplicative": {
+  "spikes": [
+   2004,
+   2005,
+   2007,
+   2008,
+   2021,
+   2022,
+   2026
+  ],
+  "picks": [
+   0.25,
+   0.5
+  ],
+  "table": {
+   "none": {
+    "all": {
+     "bad25": 0.0643,
+     "bad15": 0.1929,
+     "worst5": 3505,
+     "worst": 2368,
+     "net_cost_month": 0.0
+    },
+    "spike": {
+     "bad25": 0.241,
+     "bad15": 0.506,
+     "worst5": 2998,
+     "worst": 2368,
+     "net_cost_month": 0.0
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0789,
+     "worst5": 4403,
+     "worst": 4223,
+     "net_cost_month": 0.0
+    }
+   },
+   "weekly": {
+    "all": {
+     "bad25": 0.0611,
+     "bad15": 0.2026,
+     "worst5": 3508,
+     "worst": 2551,
+     "net_cost_month": 36
+    },
+    "spike": {
+     "bad25": 0.2289,
+     "bad15": 0.506,
+     "worst5": 3026,
+     "worst": 2551,
+     "net_cost_month": -4.9807
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0921,
+     "worst5": 4389,
+     "worst": 4147,
+     "net_cost_month": 52
+    }
+   },
+   "monthly": {
+    "all": {
+     "bad25": 0.0611,
+     "bad15": 0.2219,
+     "worst5": 3295,
+     "worst": 2659,
+     "net_cost_month": 87
+    },
+    "spike": {
+     "bad25": 0.2169,
+     "bad15": 0.4699,
+     "worst5": 2827,
+     "worst": 2659,
+     "net_cost_month": 18
+    },
+    "calm": {
+     "bad25": 0.0044,
+     "bad15": 0.1316,
+     "worst5": 4208,
+     "worst": 3836,
+     "net_cost_month": 112
+    }
+   },
+   "sept": {
+    "all": {
+     "bad25": 0.0643,
+     "bad15": 0.3023,
+     "worst5": 3427,
+     "worst": 2566,
+     "net_cost_month": 183
+    },
+    "spike": {
+     "bad25": 0.2289,
+     "bad15": 0.5542,
+     "worst5": 2928,
+     "worst": 2566,
+     "net_cost_month": -32
+    },
+    "calm": {
+     "bad25": 0.0044,
+     "bad15": 0.2105,
+     "worst5": 4181,
+     "worst": 3981,
+     "net_cost_month": 261
+    }
+   },
+   "jan_lump": {
+    "all": {
+     "bad25": 0.0482,
+     "bad15": 0.2894,
+     "worst5": 3633,
+     "worst": 2566,
+     "net_cost_month": 12
+    },
+    "spike": {
+     "bad25": 0.1687,
+     "bad15": 0.506,
+     "worst5": 3218,
+     "worst": 2566,
+     "net_cost_month": -676
+    },
+    "calm": {
+     "bad25": 0.0044,
+     "bad15": 0.2105,
+     "worst5": 4181,
+     "worst": 3981,
+     "net_cost_month": 262
+    }
+   },
+   "fuelguard": {
+    "all": {
+     "bad25": 0.0129,
+     "bad15": 0.1383,
+     "worst5": 4112,
+     "worst": 2566,
+     "net_cost_month": -26
+    },
+    "spike": {
+     "bad25": 0.0482,
+     "bad15": 0.1928,
+     "worst5": 3613,
+     "worst": 2566,
+     "net_cost_month": -546
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.1184,
+     "worst5": 4412,
+     "worst": 4130,
+     "net_cost_month": 163
+    }
+   },
+   "save_yearly": {
+    "all": {
+     "bad25": 0.0643,
+     "bad15": 0.1608,
+     "worst5": 3507,
+     "worst": 2368,
+     "net_cost_month": 0.0
+    },
+    "spike": {
+     "bad25": 0.241,
+     "bad15": 0.4578,
+     "worst5": 2998,
+     "worst": 2368,
+     "net_cost_month": -0.0
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0526,
+     "worst5": 4438,
+     "worst": 4223,
+     "net_cost_month": 0.0
+    }
+   },
+   "save_reserve": {
+    "all": {
+     "bad25": 0.0193,
+     "bad15": 0.0707,
+     "worst5": 4030,
+     "worst": 2834,
+     "net_cost_month": -4.0382
+    },
+    "spike": {
+     "bad25": 0.0723,
+     "bad15": 0.1807,
+     "worst5": 3473,
+     "worst": 2834,
+     "net_cost_month": -363
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0307,
+     "worst5": 4531,
+     "worst": 4229,
+     "net_cost_month": 127
+    }
+   },
+   "futures": {
+    "all": {
+     "bad25": 0.0064,
+     "bad15": 0.0354,
+     "worst5": 4429,
+     "worst": 3958,
+     "net_cost_month": -290
+    },
+    "spike": {
+     "bad25": 0.0,
+     "bad15": 0.0,
+     "worst5": 4769,
+     "worst": 4571,
+     "net_cost_month": -1201
+    },
+    "calm": {
+     "bad25": 0.0088,
+     "bad15": 0.0482,
+     "worst5": 4372,
+     "worst": 3958,
+     "net_cost_month": 42
+    }
+   },
+   "futures_margin": {
+    "all": {
+     "bad25": 0.2315,
+     "bad15": 0.3215,
+     "worst5": -786,
+     "worst": -5047,
+     "net_cost_month": -290
+    },
+    "spike": {
+     "bad25": 0.2892,
+     "bad15": 0.3735,
+     "worst5": -999,
+     "worst": -2286,
+     "net_cost_month": -1201
+    },
+    "calm": {
+     "bad25": 0.2105,
+     "bad15": 0.3026,
+     "worst5": -449,
+     "worst": -5047,
+     "net_cost_month": 42
+    }
+   },
+   "surcharge": {
+    "all": {
+     "bad25": 0.0032,
+     "bad15": 0.0322,
+     "worst5": 4505,
+     "worst": 4020,
+     "net_cost_month": 0.0
+    },
+    "spike": {
+     "bad25": 0.012,
+     "bad15": 0.1205,
+     "worst5": 4303,
+     "worst": 4020,
+     "net_cost_month": 0.0
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0,
+     "worst5": 4748,
+     "worst": 4624,
+     "net_cost_month": 0.0
+    }
+   }
+  }
+ },
+ "additive": {
+  "spikes": [
+   2008,
+   2022,
+   2026
+  ],
+  "picks": [
+   0.25,
+   0.5
+  ],
+  "table": {
+   "none": {
+    "all": {
+     "bad25": 0.0418,
+     "bad15": 0.1093,
+     "worst5": 3648,
+     "worst": 2499,
+     "net_cost_month": 0.0
+    },
+    "spike": {
+     "bad25": 0.3714,
+     "bad15": 0.6,
+     "worst5": 2720,
+     "worst": 2499,
+     "net_cost_month": 0.0
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0471,
+     "worst5": 4380,
+     "worst": 4142,
+     "net_cost_month": 0.0
+    }
+   },
+   "weekly": {
+    "all": {
+     "bad25": 0.0386,
+     "bad15": 0.1447,
+     "worst5": 3627,
+     "worst": 2699,
+     "net_cost_month": 51
+    },
+    "spike": {
+     "bad25": 0.3429,
+     "bad15": 0.6286,
+     "worst5": 2800,
+     "worst": 2699,
+     "net_cost_month": -5.6008
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0833,
+     "worst5": 4396,
+     "worst": 4246,
+     "net_cost_month": 58
+    }
+   },
+   "monthly": {
+    "all": {
+     "bad25": 0.0514,
+     "bad15": 0.1801,
+     "worst5": 3460,
+     "worst": 2667,
+     "net_cost_month": 99
+    },
+    "spike": {
+     "bad25": 0.3714,
+     "bad15": 0.5429,
+     "worst5": 2784,
+     "worst": 2667,
+     "net_cost_month": -37
+    },
+    "calm": {
+     "bad25": 0.0109,
+     "bad15": 0.1341,
+     "worst5": 4165,
+     "worst": 3647,
+     "net_cost_month": 116
+    }
+   },
+   "sept": {
+    "all": {
+     "bad25": 0.0547,
+     "bad15": 0.2637,
+     "worst5": 3499,
+     "worst": 2672,
+     "net_cost_month": 234
+    },
+    "spike": {
+     "bad25": 0.4286,
+     "bad15": 0.5714,
+     "worst5": 2860,
+     "worst": 2672,
+     "net_cost_month": 109
+    },
+    "calm": {
+     "bad25": 0.0072,
+     "bad15": 0.2246,
+     "worst5": 4194,
+     "worst": 3972,
+     "net_cost_month": 249
+    }
+   },
+   "jan_lump": {
+    "all": {
+     "bad25": 0.0386,
+     "bad15": 0.2508,
+     "worst5": 3723,
+     "worst": 2672,
+     "net_cost_month": 77
+    },
+    "spike": {
+     "bad25": 0.2857,
+     "bad15": 0.4571,
+     "worst5": 2880,
+     "worst": 2672,
+     "net_cost_month": -1080
+    },
+    "calm": {
+     "bad25": 0.0072,
+     "bad15": 0.2246,
+     "worst5": 4194,
+     "worst": 3972,
+     "net_cost_month": 224
+    }
+   },
+   "fuelguard": {
+    "all": {
+     "bad25": 0.0096,
+     "bad15": 0.1447,
+     "worst5": 4286,
+     "worst": 3536,
+     "net_cost_month": 29
+    },
+    "spike": {
+     "bad25": 0.0857,
+     "bad15": 0.2286,
+     "worst5": 3618,
+     "worst": 3536,
+     "net_cost_month": -718
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.1341,
+     "worst5": 4470,
+     "worst": 4430,
+     "net_cost_month": 124
+    }
+   },
+   "save_yearly": {
+    "all": {
+     "bad25": 0.0418,
+     "bad15": 0.0932,
+     "worst5": 3651,
+     "worst": 2499,
+     "net_cost_month": 0.0
+    },
+    "spike": {
+     "bad25": 0.3714,
+     "bad15": 0.5714,
+     "worst5": 2720,
+     "worst": 2499,
+     "net_cost_month": 0.0
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0326,
+     "worst5": 4459,
+     "worst": 4142,
+     "net_cost_month": 0.0
+    }
+   },
+   "save_reserve": {
+    "all": {
+     "bad25": 0.0,
+     "bad15": 0.0,
+     "worst5": 4718,
+     "worst": 4640,
+     "net_cost_month": 13
+    },
+    "spike": {
+     "bad25": 0.0,
+     "bad15": 0.0,
+     "worst5": 4725,
+     "worst": 4725,
+     "net_cost_month": -756
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0,
+     "worst5": 4717,
+     "worst": 4640,
+     "net_cost_month": 111
+    }
+   },
+   "futures": {
+    "all": {
+     "bad25": 0.0,
+     "bad15": 0.0289,
+     "worst5": 4523,
+     "worst": 4119,
+     "net_cost_month": -215
+    },
+    "spike": {
+     "bad25": 0.0,
+     "bad15": 0.0,
+     "worst5": 4818,
+     "worst": 4760,
+     "net_cost_month": -1480
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0326,
+     "worst5": 4498,
+     "worst": 4119,
+     "net_cost_month": -55
+    }
+   },
+   "futures_margin": {
+    "all": {
+     "bad25": 0.1768,
+     "bad15": 0.2862,
+     "worst5": 345,
+     "worst": -1923,
+     "net_cost_month": -215
+    },
+    "spike": {
+     "bad25": 0.4286,
+     "bad15": 0.4857,
+     "worst5": -1875,
+     "worst": -1923,
+     "net_cost_month": -1480
+    },
+    "calm": {
+     "bad25": 0.1449,
+     "bad15": 0.2609,
+     "worst5": 1130,
+     "worst": -1067,
+     "net_cost_month": -55
+    }
+   },
+   "surcharge": {
+    "all": {
+     "bad25": 0.0,
+     "bad15": 0.0193,
+     "worst5": 4582,
+     "worst": 4068,
+     "net_cost_month": 0.0
+    },
+    "spike": {
+     "bad25": 0.0,
+     "bad15": 0.1714,
+     "worst5": 4109,
+     "worst": 4068,
+     "net_cost_month": 0.0
+    },
+    "calm": {
+     "bad25": 0.0,
+     "bad15": 0.0,
+     "worst5": 4768,
+     "worst": 4655,
+     "net_cost_month": 0.0
+    }
+   }
+  }
+ },
+ "bootstrap_90pct": {
+  "none": {
+   "bad25": [
+    0.0224,
+    0.0611,
+    0.1129
+   ],
+   "worst5": [
+    3062,
+    3554,
+    4049
+   ]
+  },
+  "fuelguard": {
+   "bad25": [
+    0.0,
+    0.0129,
+    0.0259
+   ],
+   "worst5": [
+    3801,
+    4137,
+    4385
+   ]
+  },
+  "save_reserve": {
+   "bad25": [
+    0.0064,
+    0.0193,
+    0.0387
+   ],
+   "worst5": [
+    3656,
+    4065,
+    4424
+   ]
+  },
+  "monthly": {
+   "bad25": [
+    0.0224,
+    0.0579,
+    0.11
+   ],
+   "worst5": [
+    2891,
+    3340,
+    3921
+   ]
+  },
+  "sept": {
+   "bad25": [
+    0.0192,
+    0.0611,
+    0.1169
+   ],
+   "worst5": [
+    3082,
+    3464,
+    4036
+   ]
+  },
+  "differences": {
+   "vs_none_bad": [
+    0.016,
+    0.0482,
+    0.0939
+   ],
+   "vs_reserve_bad": [
+    -0.0128,
+    0.0064,
+    0.0257
+   ],
+   "vs_none_w5": [
+    266,
+    581,
+    775
+   ],
+   "vs_reserve_w5": [
+    -234,
+    73,
+    326
+   ]
+  },
+  "note": "5th, 50th, 95th percentile over 4,000 resampled 26-year histories"
+ },
+ "severity": {
+  "none": {
+   "bad15": 0.1929,
+   "bad20": 0.0997,
+   "bad25": 0.0643,
+   "bad30": 0.0289,
+   "avg_month": 5170
+  },
+  "fuelguard": {
+   "bad15": 0.1383,
+   "bad20": 0.0257,
+   "bad25": 0.0129,
+   "bad30": 0.0096,
+   "avg_month": 5196
+  },
+  "save_reserve": {
+   "bad15": 0.0707,
+   "bad20": 0.0289,
+   "bad25": 0.0193,
+   "bad30": 0.0096,
+   "avg_month": 5174
+  },
+  "monthly": {
+   "bad15": 0.2219,
+   "bad20": 0.1125,
+   "bad25": 0.0611,
+   "bad30": 0.045,
+   "avg_month": 5083
+  },
+  "sept": {
+   "bad15": 0.3023,
+   "bad20": 0.1447,
+   "bad25": 0.0643,
+   "bad30": 0.0482,
+   "avg_month": 4987
+  },
+  "jan_lump": {
+   "bad15": 0.2894,
+   "bad20": 0.1318,
+   "bad25": 0.0482,
+   "bad30": 0.0354,
+   "avg_month": 5158
+  }
+ },
+ "fuelguard_worst_months": [
+  {
+   "year": 2026,
+   "month": "2026-10",
+   "fuelguard": 2566,
+   "none": 2368,
+   "card_left_before": 0.0,
+   "paid": 13864
+  },
+  {
+   "year": 2021,
+   "month": "2021-12",
+   "fuelguard": 3758,
+   "none": 3821,
+   "card_left_before": 0.0,
+   "paid": 6654
+  },
+  {
+   "year": 2022,
+   "month": "2022-11",
+   "fuelguard": 4058,
+   "none": 3287,
+   "card_left_before": 538,
+   "paid": 13352
+  },
+  {
+   "year": 2011,
+   "month": "2011-11",
+   "fuelguard": 4130,
+   "none": 4291,
+   "card_left_before": 0.0,
+   "paid": 3819
+  },
+  {
+   "year": 2009,
+   "month": "2009-12",
+   "fuelguard": 4362,
+   "none": 4472,
+   "card_left_before": 138,
+   "paid": 2643
+  },
+  {
+   "year": 2017,
+   "month": "2017-09",
+   "fuelguard": 4384,
+   "none": 4556,
+   "card_left_before": 0.0,
+   "paid": 1165
+  }
+ ],
+ "futures_margin_cash": {
+  "top": [
+   {
+    "year": 2020,
+    "peak_cash_posted": 22171,
+    "worst_week": 5888
+   },
+   {
+    "year": 2023,
+    "peak_cash_posted": 10030,
+    "worst_week": 5667
+   },
+   {
+    "year": 2009,
+    "peak_cash_posted": 9866,
+    "worst_week": 3188
+   },
+   {
+    "year": 2001,
+    "peak_cash_posted": 8540,
+    "worst_week": 2620
+   },
+   {
+    "year": 2017,
+    "peak_cash_posted": 5515,
+    "worst_week": 2090
+   },
+   {
+    "year": 2010,
+    "peak_cash_posted": 5109,
+    "worst_week": 2905
+   }
+  ],
+  "years_needing_over_5k": 6,
+  "years": 26
+ },
+ "predictability": {
+  "1": {
+   "cost_spike_years": 2287,
+   "cost_calm_years": 2555,
+   "payout_spike_years": 7781,
+   "payout_calm_years": 84
+  },
+  "3": {
+   "cost_spike_years": 4735,
+   "cost_calm_years": 2292,
+   "payout_spike_years": 7781,
+   "payout_calm_years": 84
+  },
+  "5": {
+   "cost_spike_years": 5995,
+   "cost_calm_years": 1914,
+   "payout_spike_years": 7781,
+   "payout_calm_years": 84
+  },
+  "7": {
+   "cost_spike_years": 6123,
+   "cost_calm_years": 1376,
+   "payout_spike_years": 7552,
+   "payout_calm_years": 84
+  },
+  "9": {
+   "cost_spike_years": 6326,
+   "cost_calm_years": 1026,
+   "payout_spike_years": 6637,
+   "payout_calm_years": 84
+  },
+  "11": {
+   "cost_spike_years": 7607,
+   "cost_calm_years": 626,
+   "payout_spike_years": 5721,
+   "payout_calm_years": 84
+  }
+ }
+}

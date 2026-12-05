@@ -42,6 +42,23 @@ All runs use the same prices, the same trucker and the same trading costs. The b
 | **+ card paying above the cap = FuelGuard** | **$3,248** | **5%** | **79%** | **Kept: the money lasts through the spike, and no hindsight is needed** |
 | Same, trigger picked with hindsight | $3,796 | 5% | 69% | Upper bound we do not claim |
 
+## Baseline 2: save the premium instead
+
+The same $260 a month goes into a fuel savings account that pays the cost above January's price (`results/study.json` → `savings`).
+
+| Savings account | Balance, Jan 2022 | Worst month | Worst 5% of months | Bad months |
+|---|---|---|---|---|
+| Cashed out each December | – | $2,634 | $3,018 | 19% |
+| Reserve started 2022 | $0 | $2,634 | $3,018 | 14% |
+| Reserve started 2019 | $1,000 | $2,634 | $3,018 | 12% |
+| Reserve started 2016 | $4,700 | $2,634 | $3,155 | 9% |
+| Reserve started 2006 | $13,400 | $3,077 | $3,733 | 2% |
+| **FuelGuard** | – | **$3,248** | **$3,737** | **5%** |
+
+A reserve only matches FuelGuard if the trucker started saving more than ten years before the spike, and that reserve is empty by November 2026. FuelGuard gives the same protection from the first year. Its price: over 21 years a reserve keeps all its money, while FuelGuard costs a net $87 a month.
+
+The headline rule (5% budget) is not picked with hindsight: a walk-forward over all 15 rules, using only earlier years, picks it in every year 2022–2026 (`rules.walk_forward_all`).
+
 ## Reference point: a surcharge paid on time
 
 A trucker whose surcharge is paid on time does better than FuelGuard: worst month $4,098, 0% bad months, and no premium. Our client cannot get one, so we report it next to the headline numbers as a **reference, not a rival**. FuelGuard closes 42% of the gap to it in the worst month, 58% in the worst 5% of months and 73% in bad months. Truckers who already have an on-time surcharge are told not to buy, because cover would pay 2.5× their losses.

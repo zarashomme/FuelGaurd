@@ -113,6 +113,31 @@ def walk_forward(df, pr, client, rules, budget_share, years=range(2022, 2027)):
     return picks, pd.concat(parts), runs
 
 
+def savings_account(o, reset=True):
+    """Baseline: no contracts. Each week the trucker puts the same amount FuelGuard would charge
+    (premium + fees) into a fuel savings account, and draws it down to pay the fuel cost above
+    January's price. reset=True: like the card, the balance is paid out in cash each December.
+    reset=False: the balance carries over from year to year (a reserve built since 2006)."""
+    s = o.copy()
+    dep = (o.premium + o.fees).values
+    due = o.shortfall.values
+    yr = pd.Series(o.index.year, index=o.index)
+    year_end = (yr != yr.shift(-1)).values & (o.index.month == 12)
+    bal, pay, bals = 0.0, np.zeros(len(o)), np.zeros(len(o))
+    for i in range(len(o)):
+        bal += dep[i]
+        d = bal if (reset and year_end[i]) else min(bal, due[i])
+        pay[i] = d
+        bal -= d
+        bals[i] = bal
+    s["balance"] = bals
+    s["payout"] = pay
+    s["payout_raw"] = 0.0
+    s["fair"] = 0.0
+    s["hedged"] = s.unhedged - s.premium - s.fees + s.payout
+    return s
+
+
 def main():
     t0 = time.time()
     df = data.weekly()
@@ -191,6 +216,28 @@ def main():
     hf = head[(head.index >= FULL[0]) & (head.index <= FULL[1])]
     R["final"]["actuarial"] = dict(premium=rnd(float((hf.premium + hf.fees).sum())), fair=rnd(float(hf.fair.sum())),
                                    payout=rnd(float(hf.payout_raw.sum())), years=len(set(hf.index.year)))
+    # baseline: put the same money into a fuel savings account instead of buying contracts
+    sav = savings_account(head)
+    R["savings"] = dict(eval=tidy(V.metrics(sav, *EVAL)), calm=tidy(V.metrics(sav, *CALM)),
+                        full=tidy(V.metrics(sav, *FULL)), s=monthly_series(sav),
+                        crises={n: tidy(V.metrics(sav, a, b)) for n, (a, b) in CRISES.items()})
+    res = savings_account(head, reset=False)
+    R["savings"]["reserve"] = dict(eval=tidy(V.metrics(res, *EVAL)), calm=tidy(V.metrics(res, *CALM)),
+                                   s=monthly_series(res),
+                                   balance_jan2022=rnd(float(res.balance[res.index < EVAL[0]].iloc[-1])),
+                                   balance_end=rnd(float(res.balance.iloc[-1])),
+                                   crises={n: tidy(V.metrics(res, a, b)) for n, (a, b) in CRISES.items()})
+    # how long the trucker has been saving matters: a reserve started in year y
+    R["savings"]["by_start"] = {}
+    for y in (2006, 2012, 2016, 2019, 2022):
+        r = savings_account(head[head.index >= f"{y}-01-01"], reset=False)
+        R["savings"]["by_start"][str(y)] = dict(m=tidy(V.metrics(r, *EVAL)),
+                                                balance_jan2022=rnd(float(r.balance[r.index < EVAL[0]].iloc[-1]))
+                                                if y < 2022 else 0.0)
+    # walk-forward over all 15 rules, budget rules included (past data only)
+    picks_all, wf_all, _ = walk_forward(df, pr, T, RULES, BUDGET)
+    R["rules"]["walk_forward_all"] = dict(picks={str(k): v for k, v in picks_all.items()},
+                                          m=tidy(V.metrics(wf_all, *EVAL)), s=monthly_series(wf_all))
     D["Annual cover, budget rule (final)"] = dict(iteration="5-6 Final design", m=R["final"]["eval"],
                                                   s=R["final"]["s"])
 

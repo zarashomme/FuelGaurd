@@ -1,7 +1,7 @@
 """Build the FuelGuard platform: precompute every profile the app offers, embed it with
 results/study.json, and write dashboard/index.html (and docs/index.html for GitHub Pages).
 
-Profiles: 4 pump regions x 5 surcharge situations x 3 budgets = 60 runs, monthly 2006-2026.
+Profiles: 4 pump regions x 2 surcharge situations x 3 budgets = 24 runs, monthly 2006-2026.
 Money scales in proportion to gallons, so the app rescales from the 308 gal/week base.
 """
 import json
@@ -18,7 +18,7 @@ import data
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 REGIONS = {"us": ("National average", "diesel_us"), "ca": ("California", "diesel_ca"),
            "gulf": ("Gulf Coast", "diesel_gulf"), "east": ("East Coast", "diesel_east")}
-SURCHARGE = {"none": None, "ontime": 0, "30": 4, "60": 9, "90": 13}   # payment delay in weeks
+SURCHARGE = {"none": None, "ontime": 0}   # late-paid surcharges are future work (see study.json surcharge.by_delay)
 BUDGETS = {"3": 0.03, "5": 0.05, "8": 0.08}
 START, END = "2006-01-01", "2026-11-30"
 

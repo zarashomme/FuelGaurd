@@ -77,6 +77,18 @@ tr.win td{font-weight:800}
 .row .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--ink2)}
 .grp{font-weight:800;margin-top:10px}
 .hl{font-weight:800}
+.refbox{border:1.5px solid var(--ink);border-radius:10px;padding:12px 16px;margin:16px 0 8px;max-width:86ch;font-size:15px}
+.pipe{display:grid;gap:5px;margin:12px 0 20px}
+.prow{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) minmax(0,250px);gap:12px;align-items:center;font-size:14.5px}
+.prow.final{font-weight:800}
+.ptrack{position:relative;height:26px}
+.ptrack s{position:absolute;left:0;top:2px;bottom:2px;border-radius:0 4px 4px 0;text-decoration:none}
+.ptrack em{position:absolute;top:4px;font-style:normal;font-weight:700;font-size:13.5px;white-space:nowrap}
+.ptrack .ref{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--ink)}
+.ptrack .base{position:absolute;top:-3px;bottom:-3px;border-left:1.5px solid var(--grey)}
+.prow .st{font-size:13.5px;color:var(--ink2)}.prow.final .st{color:var(--ink)}
+.prow.head .ptrack{height:20px}.prow.head em{font-weight:600;color:var(--ink);top:0}
+@media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:6px}.prow.head span:first-child,.prow.head .st{display:none}}
 details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700}
 ul.clean{padding-left:1.1em}ul.clean li{margin:.3em 0;max-width:75ch}
 a{color:var(--blue)}
@@ -98,7 +110,7 @@ a{color:var(--blue)}
    <div class="small muted" id="galnote"></div>
    <label for="region">Where you fill up</label>
    <select id="region"></select>
-   <span class="lab" id="l-sur">Fuel surcharge from your customers</span>
+   <span class="lab" id="l-sur">Do your customers pay you a fuel surcharge?</span>
    <div class="seg" id="sur" role="group" aria-labelledby="l-sur"></div>
    <span class="lab" id="l-bud">Yearly budget for cover</span>
    <div class="seg" id="bud" role="group" aria-labelledby="l-bud"></div>
@@ -117,20 +129,23 @@ a{color:var(--blue)}
 </div>
 </div></header>
 
-<nav class="scroll" aria-label="Sections"><a href="#platform">The platform</a><a href="#evidence">The finding</a><a href="#path">What we tried</a><a href="#robust">Does it hold up?</a><a href="#surcharge">Against a real surcharge</a><a href="#market">Real prices and market size</a><a href="#method">Method and sources</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#platform">The platform</a><a href="#evidence">The finding</a><a href="#path">What we tried</a><a href="#robust">Does it hold up?</a><a href="#market">Real prices and market size</a><a href="#method">Method, next steps, sources</a></nav>
 
 <section class="band" id="evidence"><div class="wrap">
 <h2 id="finding"></h2>
 <p id="findp"></p>
 <div class="figs big3" id="big3"></div>
+<div class="refbox"><b>Reference point, stated plainly.</b> <span id="refp"></span></div>
 <p class="small muted">Out of sample, Jan 2022 – Nov 2026. The pricing model was fitted on 2005–2021 only. Paper: <a href="https://github.com/zarashomme/FuelGaurd/blob/main/paper/fuelguard.pdf">fuelguard.pdf</a> · code and data: <a href="https://github.com/zarashomme/FuelGaurd">github.com/zarashomme/FuelGaurd</a></p>
 </div></section>
 
 <section class="band alt" id="path"><div class="wrap">
-<h2>Only annual cover with a price-cap card protects; every short-term design failed</h2>
-<p>Each design was run on the same weekly EIA prices, the same calibrated trucker and the same trading costs (model fair value + the markup measured on real Kalshi quotes + Kalshi's fee, whole contracts on Kalshi's strike grids).</p>
+<h2>What we tried, and what each change fixed</h2>
+<p>Each design ran on the same weekly EIA prices, the same calibrated trucker and the same trading costs: model fair value, plus the markup measured on real Kalshi quotes, plus Kalshi's fee, in whole contracts on Kalshi's strike grids. The baseline is the same trucker with no cover.</p>
+<div class="legend"><span><i class="sq" style="background:#cfcfcf"></i>dropped</span><span><i class="sq" style="background:#a9c9ef"></i>annual cover, before the card was right</span><span><i class="sq" style="background:var(--blue)"></i>FuelGuard</span><span><i class="sq" style="border:1.5px dashed var(--blue)"></i>best trigger with hindsight (not claimed)</span><span><i style="background:var(--ink)"></i>reference: on-time surcharge</span></div>
+<div class="pipe" id="pipe"></div>
 <div class="scroll"><table class="stack" id="t-path"></table></div>
-<p class="small muted">HE = hedge effectiveness, 1 − Var(hedged)/Var(unhedged) of monthly take-home. Bad month = take-home 25% or more below a normal 2025 month.</p>
+<p class="small muted">Bad month = take-home 25% or more below a normal 2025 month. HE = hedge effectiveness, 1 − Var(with cover)/Var(no cover) of monthly take-home.</p>
 </div></section>
 
 <section class="band" id="robust"><div class="wrap">
@@ -146,12 +161,6 @@ a{color:var(--blue)}
 </div>
 </div></section>
 
-<section class="band alt" id="surcharge"><div class="wrap">
-<h2>A surcharge paid late is no better than none, and FuelGuard covers the gap</h2>
-<p>The benchmark is the same trucker with a DOE-style surcharge ((index − $1.25) ÷ 6 mpg per loaded mile, two-week lag). The AP reports that spot carriers often wait 30–90 days to be paid.</p>
-<div class="scroll"><table class="stack" id="t-sur"></table></div>
-<p id="restore" class="small"></p>
-</div></section>
 
 <section class="band" id="market"><div class="wrap">
 <div class="cols">
@@ -166,9 +175,10 @@ a{color:var(--blue)}
 </div></section>
 
 <section class="band alt" id="method"><div class="wrap">
-<h2>Method, limits and sources</h2>
+<h2>Method, next step, limits and sources</h2>
 <div class="cols">
 <div><h3>How the trucker is built</h3><ul class="clean" id="srcs"></ul>
+<h3>Next step: surcharges paid late</h3><p id="nextp"></p>
 <h3>Limits</h3><ul class="clean">
 <li>Kalshi settles on AAA; we use EIA weekly prices, which miss touches between Mondays, so payouts are understated.</li>
 <li>Revenue is calibrated to 2025 averages, not to individual truckers. The 40% pass-through of fuel into spot rates is an assumption; 0–60% is tested.</li>
@@ -191,7 +201,7 @@ const D=/*__DATA__*/{};
 const S=D.study, $=id=>document.getElementById(id);
 const M=D.months, NM=M.length;
 const st={gal:308,region:'us',sur:'none',bud:'5',win:'2026',upto:null};
-const SUR=[['none','None'],['ontime','Yes, paid on time'],['30','Paid in 30 days'],['60','Paid in 60 days'],['90','Paid in 90 days']];
+const SUR=[['none','No'],['ontime','Yes, paid on time']];
 const BUD=[['3','3%'],['5','5%'],['8','8%']];
 const WIN=[['2026','2026 Iran war','2026-01','2026-11'],['2022','2022 Ukraine','2022-01','2022-12'],['2008','2008 oil spike','2008-01','2008-12'],['eval','2022–26','2022-01','2026-11'],['all','2006–26','2006-01','2026-11']];
 const usd=(x,d=0)=>(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -201,6 +211,7 @@ const seg=(el,items,key)=>{el.innerHTML=items.map(([k,l])=>`<button type="button
 $('region').innerHTML=Object.entries(D.regions).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 seg($('sur'),SUR,'sur');seg($('bud'),BUD,'bud');seg($('win'),WIN.map(w=>[w[0],w[1]]),'win');
 try{const sv=JSON.parse(localStorage.getItem('fg-profile')||'null');if(sv)Object.assign(st,sv,{upto:null});}catch(e){}
+if(!SUR.some(x=>x[0]===st.sur))st.sur='none';if(!BUD.some(x=>x[0]===st.bud))st.bud='5';if(!WIN.some(x=>x[0]===st.win))st.win='2026';if(!D.regions[st.region])st.region='us';
 const sync=()=>{$('gal').value=st.gal;$('galr').value=Math.min(600,Math.max(100,st.gal));$('region').value=st.region;
  ['sur','bud','win'].forEach(k=>$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st[k])));};
 $('gal').oninput=e=>{const v=+e.target.value;if(v>=50&&v<=1000){st.gal=v;$('galr').value=Math.min(600,Math.max(100,v));render();}};
@@ -215,7 +226,7 @@ function stats(i,j){const r=run(),s=k(),n=j-i+1,norm=D.normal*s;let wu=1e9,wh=1e
  const sf=sum(r.sf,i,j)*s;return{wu,wh,bu:bu/n,bh:bh/n,cost:sum(r.cost,i,j)*s,rec:sum(r.rec,i,j)*s,sf,pb:sf>0?sum(r.rec,i,j)*s/sf:0,n};}
 function plan(){const s=k(),P=S.plan_now.plans[{3:'0.03',5:'0.05',8:'0.08'}[st.bud]],ev=stats(M.indexOf('2022-01'),M.indexOf('2026-11'));
  const budget=+st.bud/100*D.normal*12*s,q=Math.max(1,Math.round(P.q*s)),cost=P.cost*s,served=0.10*S.capacity.median_strike_volume/q;
- if(st.sur==='ontime')return`<div class="verdict">Don't buy. Your surcharge already covers you.</div><p class="small">On 2022–26 prices, cover would have paid you ${pct(ev.pb)} of your fuel losses: more than you lost. A surcharge paid on time already passes about 87% of a fuel rise to your customers.</p><div class="note">If your customers start paying 60–90 days late, switch the surcharge setting: then cover pays for itself in a spike.</div>`;
+ if(st.sur==='ontime')return`<div class="verdict">Don't buy. Your surcharge already covers you.</div><p class="small">On 2022–26 prices, cover would have paid you ${pct(ev.pb)} of your fuel losses: more than you lost. A surcharge paid on time already passes about 87% of a fuel rise to your customers.</p><div class="note">Paid 60–90 days late? Then cover can still help. Late-paid surcharges are our next step; see Method.</div>`;
  return`<div class="verdict">Buy annual cover in January</div>
  <div class="small muted">Your capped price at today's diesel</div><div class="price">$${P.cap.toFixed(2)}<span class="small muted" style="font-size:14px;font-weight:600"> /gal</span></div>
  <div class="kv"><span>Diesel now (30 Nov 2026)</span><b>$${P.ref.toFixed(2)}</b><span>Cover starts above January's price by</span><b>${Math.round(P.trigger*100)}¢</b>
@@ -265,8 +276,21 @@ const F=S.final.eval,E=S.exposure.eval;
 $('finding').textContent=`For a trucker with no surcharge, FuelGuard cut bad months from ${pct(F.bad_unhedged)} to ${pct(F.bad_hedged)} and paid back ${pct(F.payback)} of fuel-spike losses`;
 $('findp').textContent=`Annual Kalshi "how high will diesel go" cover, bought each January within a 5% budget and paid out through a price-cap fuel card, lifted the worst month of take-home from ${usd(F.worst_unhedged)} to ${usd(F.worst_hedged)} over Jan 2022 – Nov 2026. The premium is ${usd(F.premium_month)} a month (${(F.premium_share*100).toFixed(1)}% of take-home), of which about ${usd(F.load_month)} is the expected cost. Over 21 years it cost the trucker ${usd(S.final.full.net_cost_month)} a month net. The limit is the market: today's annual diesel market can carry about one trucker.`;
 $('big3').innerHTML=[[`${pct(F.bad_unhedged)} → ${pct(F.bad_hedged)}`,'bad months'],[`${usd(F.worst_unhedged)} → ${usd(F.worst_hedged)}`,'worst month of take-home'],[pct(F.payback),'of fuel-spike losses paid back'],[`${usd(F.premium_month)}/mo`,`premium; ${usd(F.load_month)} expected cost`],[`≈ ${S.capacity.served['0.1'].toFixed(1)}`,'truckers today\'s market can serve']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-const DS=S.designs,dec={'No cover':'Baseline','1 diesel futures contract (42,000 gal)':'Dropped: 2.6 years of fuel; margin calls','Weekly ladder (Kalshi, renewed weekly)':'Dropped: resets weekly; losses come from prices staying high','Monthly ladder (Kalshi, renewed monthly)':'Dropped: same problem, monthly','Gas contracts in place of diesel':'Dropped: gas and diesel split apart in spikes','Annual cover, +100¢ trigger':'Works, but trigger picked with hindsight','Annual cover, budget rule (final)':'Kept: no hindsight; price-cap card'};
-$('t-path').innerHTML='<thead><tr><th class="l">Design</th><th>Worst month</th><th>Bad months</th><th>Paid back</th><th>Premium/mo</th><th>HE</th><th class="l">Decision</th></tr></thead><tbody>'+Object.entries(DS).map(([n,d])=>{const m=d.m;return`<tr class="${n.includes('final')?'win':''}"><td class="l">${n}</td><td>${usd(m.worst_hedged)}</td><td>${pct(m.bad_hedged)}</td><td>${n==='No cover'?'–':pct(m.payback)}</td><td>${m.premium_month?usd(m.premium_month):'–'}</td><td>${n==='No cover'?'–':m.he.toFixed(2)}</td><td class="l">${dec[n]||''}</td></tr>`;}).join('')+'</tbody>';
+const DS=S.designs,REL=S.stress.release,REF=S.surcharge.by_delay['0'].m;
+const PIPE=[['No cover',DS['No cover'].m,'base','Baseline'],
+['1 diesel futures contract (42,000 gal)',DS['1 diesel futures contract (42,000 gal)'].m,'drop','Dropped: 2.6 years of fuel; margin calls'],
+['Weekly Kalshi ladder',DS['Weekly ladder (Kalshi, renewed weekly)'].m,'drop','Dropped: resets weekly, but losses come from prices staying high'],
+['Monthly Kalshi ladder',DS['Monthly ladder (Kalshi, renewed monthly)'].m,'drop','Dropped: same problem, monthly'],
+['Gas contracts for diesel',DS['Gas contracts in place of diesel'].m,'drop','Dropped: gas and diesel split apart in spikes'],
+['Annual cover, payouts as lump sums',REL.lump,'step','Pays back 79%, but cash lands before the worst months'],
+["+ card paying above January's price",REL.card_from_january,'step','Halves bad months, but runs dry by summer'],
+['+ card paying above the cap = FuelGuard',REL.card,'final','Kept: money lasts through the spike; no hindsight'],
+['Same, trigger picked with hindsight',DS['Annual cover, +100¢ trigger'].m,'hind','Upper bound we do not claim']];
+const PMAX=5000,px=v=>Math.max(0,v)/PMAX*100,PCOL={base:'var(--grey)',drop:'#cfcfcf',step:'#a9c9ef',final:'var(--blue)',hind:'transparent'};
+$('pipe').innerHTML=`<div class="prow head"><span></span><span class="ptrack"><em style="right:${100-px(REF.worst_unhedged)}%;padding-right:6px">reference: on-time surcharge ${usd(REF.worst_unhedged)} →</em></span><span class="st"></span></div>`+PIPE.map(([n,m,kd])=>{const v=m.worst_hedged,dark=kd==='base'||kd==='final';
+ const bar=v<0?`<em style="left:0">${usd(v)}: margin calls (off scale)</em>`:`<s style="width:${px(v)}%;background:${PCOL[kd]};${kd==='hind'?'border:1.5px dashed var(--blue);':''}"></s><em style="right:${100-px(v)}%;padding-right:8px;color:${dark?'#fff':'var(--ink)'}">${usd(v)}</em>`;
+ return`<div class="prow ${kd}"><span>${n}</span><span class="ptrack"><span class="base" style="left:${px(DS['No cover'].m.worst_hedged)}%"></span><span class="ref" style="left:${px(REF.worst_unhedged)}%"></span>${bar}</span><span class="st">${pct(m.bad_hedged)} bad months${kd==='base'?'':' · '+pct(m.payback)+' paid back'}</span></div>`;}).join('');
+$('t-path').innerHTML='<thead><tr><th class="l">Step</th><th>Worst month</th><th>Bad months</th><th>Paid back</th><th>Premium/mo</th><th>HE</th><th class="l">What it taught us</th></tr></thead><tbody>'+PIPE.map(([n,m,kd,d])=>`<tr class="${kd==='final'?'win':''}"><td class="l">${n}</td><td>${usd(m.worst_hedged)}</td><td>${pct(m.bad_hedged)}</td><td>${kd==='base'?'–':pct(m.payback)}</td><td>${m.premium_month?usd(m.premium_month):'–'}</td><td>${kd==='base'?'–':m.he.toFixed(2)}</td><td class="l">${d}</td></tr>`).join('')+'</tbody>';
 const R=[];Object.entries(S.rules.table).forEach(([n,v])=>R.push(['Trigger rules',n,v.eval.worst_hedged-v.eval.worst_unhedged]));
 R.push(['Trigger rules','Walk-forward pick (past data only)',S.rules.walk_forward.m.worst_hedged-S.rules.walk_forward.m.worst_unhedged]);
 const X=S.stress;Object.entries(X.regions).forEach(([n,m])=>R.push(['Pump location',n,m.worst_hedged-m.worst_unhedged]));
@@ -280,11 +304,9 @@ function drawIns(){const svg=$('f-ins').querySelector('svg'),Y=S.final.by_year,W
  const bw=(W-l-r)/Y.length,y=v=>t+(1-v/mx)*(H-t-b);let g=axisY(0,mx,4).map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">$${v/1000}k</text>`).join('');
  Y.forEach((d,n)=>{const x0=l+n*bw;g+=`<rect x="${x0+bw*.1}" y="${y(d.premium)}" width="${bw*.38}" height="${y(0)-y(d.premium)}" fill="${css('--grey')}" rx="2"/>`;if(d.payout)g+=`<rect x="${x0+bw*.52}" y="${y(d.payout)}" width="${bw*.38}" height="${y(0)-y(d.payout)}" fill="${css('--orange')}" rx="2"/>`;
   if(d.year%(W<520?5:4)===2)g+=`<text x="${x0+bw/2}" y="${H-6}" text-anchor="middle">${d.year}</text>`;});svg.innerHTML=g;}
-const SB=S.surcharge.by_delay,lab={0:'Surcharge paid on time',30:'Paid in 30 days',60:'Paid in 60 days',90:'Paid in 90 days'};
-$('t-sur').innerHTML='<thead><tr><th class="l">Trucker</th><th>Worst month</th><th>+ FuelGuard</th><th>Bad months</th><th>+ FuelGuard</th><th class="l">Advice</th></tr></thead><tbody>'+
- `<tr><td class="l">No surcharge</td><td>${usd(E.worst_unhedged)}</td><td>${usd(F.worst_hedged)}</td><td>${pct(E.bad_unhedged)}</td><td>${pct(F.bad_hedged)}</td><td class="l">Buy</td></tr>`+
- Object.entries(SB).map(([d,v])=>`<tr><td class="l">${lab[d]}</td><td>${usd(v.m.worst_unhedged)}</td><td>${usd(v.m_cover.worst_hedged)}</td><td>${pct(v.m.bad_unhedged)}</td><td>${pct(v.m_cover.bad_hedged)}</td><td class="l">${d==='0'?"Don't buy: cover pays "+v.m_cover.payback.toFixed(1)+'× losses':'Buy'}</td></tr>`).join('')+'</tbody>';
-const RS=S.surcharge.restore;$('restore').textContent=`Against a surcharge paid on time, FuelGuard restores ${pct(RS.worst)} of its worst-month gain, ${pct(RS.cvar)} of its gain in the worst 5% of months and ${pct((E.bad_unhedged-F.bad_hedged)/E.bad_unhedged)} of its cut in bad months.`;
+const RS=S.surcharge.restore,SB=S.surcharge.by_delay;
+$('refp').textContent=`A trucker whose surcharge is paid on time does better than FuelGuard: worst month ${usd(REF.worst_unhedged)}, ${pct(REF.bad_unhedged)} bad months, and no premium. Our client cannot get one, so we show it as a reference, not a rival. FuelGuard closes ${pct(RS.worst)} of the gap to it in the worst month, ${pct(RS.cvar)} in the worst 5% of months and ${pct((E.bad_unhedged-F.bad_hedged)/(E.bad_unhedged-REF.bad_unhedged))} in bad months. Truckers who have an on-time surcharge are told not to buy: cover would pay ${SB['0'].m_cover.payback.toFixed(1)}× their losses.`;
+$('nextp').textContent=`A surcharge only helps when it is paid, and spot carriers often wait 30–90 days (AP). In a first run, a 60-day delay drops a surcharge trucker's worst month to ${usd(SB['60'].m.worst_unhedged)}, no better than having none, and FuelGuard lifts it to ${usd(SB['60'].m_cover.worst_hedged)}; at 90 days, ${usd(SB['90'].m.worst_unhedged)} → ${usd(SB['90'].m_cover.worst_hedged)}. That second client is our next study.`;
 const RL=S.real;$('realp').textContent=`On ${RL.quotes.toLocaleString()} daily quotes for ${RL.markets} KXDIESELMAXY strikes (${RL.first} to ${RL.last}), the model's probability and the market's mid price correlate at ${RL.corr.toFixed(2)}. The median ask sits ${(RL.median_markup*100).toFixed(1)}¢ above the model, with a ${Math.round(RL.median_spread*100)}¢ spread. That markup is built into every premium in this study.`;
 function drawReal(){const svg=$('f-real').querySelector('svg'),W=svg.clientWidth,H=svg.clientHeight,l=44,r=10,t=10,b=34,x=v=>l+v*(W-l-r),y=v=>t+(1-v)*(H-t-b);
  let g='';[0,.25,.5,.75,1].forEach(v=>{g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${v*100}¢</text><text x="${x(v)}" y="${H-18}" text-anchor="middle">${v*100}¢</text>`;});

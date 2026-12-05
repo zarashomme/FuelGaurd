@@ -1,7 +1,7 @@
 """Paper figures, drawn from results/study.json (plus one weekly rerun for the 2026 replay).
 
 Colour roles (validated, dataviz reference palette): blue = with FuelGuard, orange = money paid
-out, grey = no cover, ink = surcharge benchmark. Orange is below 3:1 on white, so it is
+out, grey = no cover, ink (dashed) = on-time surcharge, a reference our client cannot get. Orange is below 3:1 on white, so it is
 always direct-labelled.
 """
 import json
@@ -57,7 +57,7 @@ def fig_takehome(R):
     normal = R["meta"]["takehome_wk"] * 52 / 12
     ax.axhline(0.75 * normal, color=AXIS, lw=0.8)
     ax.text(x[24], 0.75 * normal - 330, "bad month: 25% below a normal month", color=INK2, fontsize=7.5)
-    ax.plot(x, s["unhedged"], color=INK, lw=1.1, label="With a fuel surcharge (benchmark)")
+    ax.plot(x, s["unhedged"], color=INK, lw=1.0, ls=(0, (4, 2)), label="Reference: surcharge paid on time")
     ax.plot(x, f["unhedged"], color=GREY, lw=1.6, label="No surcharge, no cover")
     ax.plot(x, f["hedged"], color=BLUE, lw=2.0, label="No surcharge + FuelGuard")
     ax.yaxis.set_major_formatter(k)
@@ -160,6 +160,64 @@ def fig_design(R):
     save(fig, "fig4_designs")
 
 
+def pipeline_rows(R):
+    """The improvement pipeline: each step's worst month, bad months and payback, Jan 2022 - Nov 2026."""
+    D, X = R["designs"], R["stress"]["release"]
+    return [
+        ("No cover", D["No cover"]["m"], "base"),
+        ("1 diesel futures contract", D["1 diesel futures contract (42,000 gal)"]["m"], "drop"),
+        ("Weekly Kalshi ladder", D["Weekly ladder (Kalshi, renewed weekly)"]["m"], "drop"),
+        ("Monthly Kalshi ladder", D["Monthly ladder (Kalshi, renewed monthly)"]["m"], "drop"),
+        ("Gas contracts for diesel", D["Gas contracts in place of diesel"]["m"], "drop"),
+        ("Annual cover, payouts as lump sums", X["lump"], "step"),
+        ("+ card paying above January's price", X["card_from_january"], "step"),
+        ("+ card paying above the cap = FuelGuard", X["card"], "final"),
+        ("Same, trigger picked with hindsight", D["Annual cover, +100¢ trigger"]["m"], "hind"),
+    ]
+
+
+def fig_pipeline(R):
+    rows = pipeline_rows(R)
+    ref = R["surcharge"]["by_delay"]["0"]["m"]["worst_unhedged"]
+    base = rows[0][1]["worst_hedged"]
+    fig, ax = plt.subplots(figsize=(6.9, 2.75))
+    yy = np.arange(len(rows))[::-1]
+    for yi, (n, m, kind) in zip(yy, rows):
+        v = m["worst_hedged"]
+        col = {"base": GREY, "drop": "#cfcfcf", "step": "#a9c9ef", "final": BLUE, "hind": "white"}[kind]
+        ax.barh(yi, max(v, 0), height=0.62, color=col, edgecolor=BLUE if kind == "hind" else "none",
+                hatch="////" if kind == "hind" else None, lw=0.8)
+        if v < 0:
+            lab = f"{k(v)} (off chart): margin calls"
+            ax.text(60, yi, lab, va="center", fontsize=7.5, color=INK)
+            continue
+        extra = f"{m['bad_hedged']*100:.0f}% bad months"
+        if kind != "base":
+            extra += f" · {m['payback']*100:.0f}% of losses paid back"
+        light = kind in ("drop", "step", "hind")
+        ax.text(v - 70, yi, k(v), va="center", ha="right", fontsize=8, color=INK if light else "white",
+                fontweight="bold" if kind == "final" else None,
+                bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none") if kind == "hind" else None)
+        ax.text(4330, yi, extra, va="center", fontsize=7.5, color=INK if kind == "final" else INK2,
+                fontweight="bold" if kind == "final" else None)
+    ax.axvline(base, color=GREY, lw=0.9)
+    ax.axvline(ref, color=INK, lw=1.0, ls=(0, (4, 2)))
+    ax.text(ref + 60, len(rows) - 0.1, f"reference: surcharge paid on time ({k(ref)}), which our client cannot get",
+            fontsize=7.5, color=INK, va="center")
+    ax.set_ylim(-0.6, len(rows) + 0.2)
+    ax.set_yticks(yy, [r[0] for r in rows], fontsize=8)
+    for t, (_, _, kind) in zip(ax.get_yticklabels(), rows):
+        if kind == "final":
+            t.set_fontweight("bold")
+    ax.set_xlim(0, 7300)
+    ax.set_xticks([0, 1000, 2000, 3000, 4000])
+    ax.xaxis.set_major_formatter(k)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Worst month of take-home, Jan 2022 – Nov 2026 (higher is better)")
+    ax.set_title("What we tried, and what each change fixed")
+    save(fig, "fig4_pipeline")
+
+
 def fig_robust(R):
     """Worst-month improvement across every rule and stress test."""
     rows = []
@@ -175,33 +233,41 @@ def fig_robust(R):
     rows.append(("Costs and design", "Premiums +30%", S["premium_plus30"]["worst_hedged"] - S["premium_plus30"]["worst_unhedged"]))
     rows.append(("Costs and design", "Payouts as lump sums (no card)", S["release"]["lump"]["worst_hedged"] - S["release"]["lump"]["worst_unhedged"]))
     rows.append(("Costs and design", "Buy only after a spike starts", S["buy_timing"]["after_spike"]["worst_hedged"] - S["buy_timing"]["after_spike"]["worst_unhedged"]))
-    fig, ax = plt.subplots(figsize=(5.6, 4.3))
-    y = 0
-    ticks, labs = [], []
-    grp_prev = None
-    for g, n, v in rows:
-        if g != grp_prev:
-            y -= 0.7
-            ax.text(-2150, y + 0.05, g, fontsize=8, fontweight="bold", color=INK, va="center")
-            y -= 0.9
-            grp_prev = g
-        head = n == R["rules"]["headline"]
-        col = BLUE if v > 0 else GREY
-        ax.plot([0, v], [y, y], color=col, lw=1.2)
-        ax.scatter([v], [y], s=34 if head else 20, color=col, edgecolor="white", lw=1.2, zorder=3)
-        ax.text(v + (40 if v >= 0 else -40), y, f"{'+' if v >= 0 else '−'}${abs(v):,.0f}", va="center",
-                ha="left" if v >= 0 else "right", fontsize=7, color=INK)
-        ticks.append(y)
-        labs.append(n + ("  ← headline" if head else ""))
-        y -= 1
-    ax.set_yticks(ticks, labs, fontsize=7.5)
-    ax.axvline(0, color=INK2, lw=0.8)
-    ax.set_xlim(-800, 2200)
-    ax.set_ylim(y, 0.2)
-    ax.xaxis.set_major_formatter(k)
-    ax.grid(axis="y", visible=False)
-    ax.set_xlabel("Change in worst month of take-home vs no cover, Jan 2022 – Nov 2026")
-    ax.set_title("The result does not hang on one choice")
+    left = [r for r in rows if r[0] == "Trigger rules"]
+    right = [r for r in rows if r[0] != "Trigger rules"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw=dict(wspace=0.95))
+    for ax, part in zip(axes, (left, right)):
+        y = 0
+        ticks, labs = [], []
+        grp_prev = None
+        for g, n, v in part:
+            if g != grp_prev:
+                if grp_prev is not None:
+                    y -= 0.5
+                ticks.append(y); labs.append(g); y -= 1
+                grp_prev = g
+            head = n == R["rules"]["headline"]
+            col = BLUE if v > 0 else GREY
+            ax.plot([0, v], [y, y], color=col, lw=1.2)
+            ax.scatter([v], [y], s=30 if head else 16, color=col, edgecolor="white", lw=1.0, zorder=3)
+            ax.text(v + (40 if v >= 0 else -40), y, f"{'+' if v >= 0 else '−'}${abs(v):,.0f}", va="center",
+                    ha="left" if v >= 0 else "right", fontsize=6.8, color=INK)
+            ticks.append(y)
+            labs.append(n + (" (headline)" if head else ""))
+            y -= 1
+        ax.set_yticks(ticks, labs, fontsize=7)
+        for t in ax.get_yticklabels():
+            if t.get_text() in {r[0] for r in rows}:
+                t.set_fontweight("bold"); t.set_color(INK)
+        ax.tick_params(axis="y", length=0)
+        ax.axvline(0, color=INK2, lw=0.8)
+        ax.set_xlim(-950, 1900)
+        ax.set_ylim(y + 0.3, 0.7)
+        ax.xaxis.set_major_formatter(k)
+        ax.set_xticks([-500, 0, 500, 1000, 1500])
+        ax.grid(axis="y", visible=False)
+    fig.supxlabel("Change in worst month of take-home vs no cover, Jan 2022 – Nov 2026", fontsize=8, color=INK2, y=-0.02)
+    axes[0].set_title("The result does not hang on one choice", loc="left")
     save(fig, "fig5_robustness")
 
 
@@ -233,6 +299,7 @@ def main():
     fig_replay(df, pr)
     fig_insurance(R)
     fig_design(R)
+    fig_pipeline(R)
     fig_robust(R)
     fig_capacity(R)
     print("figures written to", OUT)

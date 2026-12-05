@@ -1,4 +1,4 @@
-# FuelGuard: prediction-market fuel cover for small truckers
+# FuelGuard: Prediction-Market Fuel Hedging for Small Truckers
 
 FuelGuard is for owner-operators who get no fuel surcharge and haul on the spot
 market. Each January it buys a ladder of Kalshi "how high will diesel get this year"

@@ -18,6 +18,7 @@ Forecast uncertainty is the training residual distribution for that horizon
 import numpy as np
 import pandas as pd
 
+TRAIN_START = "2005-01-01"  # older weeks (1994-2004) are used for replay only, never for fitting
 TRAIN_END = "2021-12-31"
 TAU = 8.0  # weeks; decay time of a volatility burst
 # P(max over the period > K) = KAPPA x P(price at period end > K). A pure random walk gives 2;
@@ -57,7 +58,7 @@ class FairValue:
         for h in HORIZONS:
             y = lr.shift(-h) - lr
             d = pd.concat([self.X[cols], self.X["volscale"], y.rename("y")], axis=1).dropna()
-            d = d[d.index <= TRAIN_END]
+            d = d[(d.index >= TRAIN_START) & (d.index <= TRAIN_END)]
             A = np.column_stack([np.ones(len(d)), d[cols].values])
             b, *_ = np.linalg.lstsq(A, d.y.values, rcond=None)
             res = d.y.values - A @ b

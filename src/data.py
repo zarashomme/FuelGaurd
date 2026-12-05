@@ -21,6 +21,7 @@ RETAIL = {
     "gas_ny": "EMM_EPMR_PTE_SNY_DPGw",
     "gas_fl": "EMM_EPMR_PTE_SFL_DPGw",
 }
+HEATING_OIL = "EER_EPD2F_PE1_Y35NY_DPGd"   # NYMEX No. 2 heating oil futures, 1980-2024
 WHOLESALE = {
     "ulsd_nyh": "EER_EPD2DXL0_PF4_Y35NY_DPGd",
     "gasoline_nyh": "EER_EPMRU_PF4_Y35NY_DPGd",
@@ -42,6 +43,17 @@ def weekly(start="2005-01-01"):
     w = pd.DataFrame({k: _read(v) for k, v in WHOLESALE.items()}).sort_index().ffill()
     w = w.reindex(r.index, method="ffill")
     return pd.concat([r, w], axis=1)
+
+
+def weekly_long():
+    """Weekly table from March 1994, when EIA's national diesel series starts. NY Harbor ULSD spot
+    only begins in June 2006; before that it is filled with NYMEX No. 2 heating oil futures, the
+    diesel benchmark of the time, scaled to ULSD by their ratio over the first six overlap months."""
+    df = weekly("1994-01-01").dropna(subset=["diesel_us"])
+    ho = _read(HEATING_OIL).sort_index().reindex(df.index, method="ffill")
+    k = (df.ulsd_nyh / ho).dropna().iloc[:26].mean()
+    df["ulsd_nyh"] = df.ulsd_nyh.fillna(ho * k)
+    return df
 
 
 def daily_wholesale():

@@ -1,0 +1,1423 @@
+{
+ "meta": {
+  "generated": "2026-12-05",
+  "years": [
+   2001,
+   2026
+  ],
+  "burn_in": [
+   1996,
+   2000
+  ],
+  "budget_year": 3226,
+  "budget_month": 269,
+  "normal_month": 5377,
+  "price_level": 3.66,
+  "spike_years": [
+   2004,
+   2005,
+   2007,
+   2008,
+   2021,
+   2022,
+   2026
+  ],
+  "bars": [
+   0.3,
+   0.25,
+   0.2,
+   0.15
+  ]
+ },
+ "table": {
+  "No hedge": {
+   "months": 311,
+   "avg": 5170,
+   "worst": 2368,
+   "worst5": 3505,
+   "spend_month": 0.0,
+   "net_cost_month": 0.0,
+   "back_per_dollar": null,
+   "bad30": 0.0289,
+   "bad25": 0.0643,
+   "bad20": 0.0997,
+   "bad15": 0.1929,
+   "spike_years": {
+    "months": 83,
+    "avg": 4619,
+    "worst": 2368,
+    "worst5": 2998,
+    "spend_month": 0.0,
+    "net_cost_month": 0.0,
+    "back_per_dollar": null,
+    "bad30": 0.1084,
+    "bad25": 0.241,
+    "bad20": 0.3373,
+    "bad15": 0.506
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5370,
+    "worst": 4223,
+    "worst5": 4403,
+    "spend_month": 0.0,
+    "net_cost_month": 0.0,
+    "back_per_dollar": null,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0132,
+    "bad15": 0.0789
+   }
+  },
+  "Weekly Kalshi ladder": {
+   "months": 311,
+   "avg": 5133,
+   "worst": 2551,
+   "worst5": 3508,
+   "spend_month": 270,
+   "net_cost_month": 36,
+   "back_per_dollar": 0.8649,
+   "bad30": 0.0354,
+   "bad25": 0.0611,
+   "bad20": 0.0932,
+   "bad15": 0.2026,
+   "spike_years": {
+    "months": 83,
+    "avg": 4623,
+    "worst": 2551,
+    "worst5": 3026,
+    "spend_month": 272,
+    "net_cost_month": -4.9807,
+    "back_per_dollar": 1.0183,
+    "bad30": 0.1325,
+    "bad25": 0.2289,
+    "bad20": 0.3253,
+    "bad15": 0.506
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5319,
+    "worst": 4147,
+    "worst5": 4389,
+    "spend_month": 269,
+    "net_cost_month": 52,
+    "back_per_dollar": 0.8084,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0088,
+    "bad15": 0.0921
+   }
+  },
+  "Monthly Kalshi ladder": {
+   "months": 311,
+   "avg": 5083,
+   "worst": 2659,
+   "worst5": 3295,
+   "spend_month": 270,
+   "net_cost_month": 87,
+   "back_per_dollar": 0.6777,
+   "bad30": 0.045,
+   "bad25": 0.0611,
+   "bad20": 0.1125,
+   "bad15": 0.2219,
+   "spike_years": {
+    "months": 83,
+    "avg": 4600,
+    "worst": 2659,
+    "worst5": 2827,
+    "spend_month": 272,
+    "net_cost_month": 18,
+    "back_per_dollar": 0.933,
+    "bad30": 0.1687,
+    "bad25": 0.2169,
+    "bad20": 0.3373,
+    "bad15": 0.4699
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5259,
+    "worst": 3836,
+    "worst5": 4208,
+    "spend_month": 269,
+    "net_cost_month": 112,
+    "back_per_dollar": 0.5836,
+    "bad30": 0.0,
+    "bad25": 0.0044,
+    "bad20": 0.0307,
+    "bad15": 0.1316
+   }
+  },
+  "Yearly cover bought in September (when Kalshi listed it)": {
+   "months": 311,
+   "avg": 4987,
+   "worst": 2566,
+   "worst5": 3427,
+   "spend_month": 270,
+   "net_cost_month": 183,
+   "back_per_dollar": 0.3222,
+   "bad30": 0.0482,
+   "bad25": 0.0643,
+   "bad20": 0.1447,
+   "bad15": 0.3023,
+   "spike_years": {
+    "months": 83,
+    "avg": 4651,
+    "worst": 2566,
+    "worst5": 2928,
+    "spend_month": 272,
+    "net_cost_month": -32,
+    "back_per_dollar": 1.1179,
+    "bad30": 0.1807,
+    "bad25": 0.2289,
+    "bad20": 0.3735,
+    "bad15": 0.5542
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5109,
+    "worst": 3981,
+    "worst5": 4181,
+    "spend_month": 269,
+    "net_cost_month": 261,
+    "back_per_dollar": 0.0291,
+    "bad30": 0.0,
+    "bad25": 0.0044,
+    "bad20": 0.0614,
+    "bad15": 0.2105
+   }
+  },
+  "Yearly cover bought in January, lump-sum payouts": {
+   "months": 311,
+   "avg": 5158,
+   "worst": 2566,
+   "worst5": 3633,
+   "spend_month": 270,
+   "net_cost_month": 12,
+   "back_per_dollar": 0.9564,
+   "bad30": 0.0354,
+   "bad25": 0.0482,
+   "bad20": 0.1318,
+   "bad15": 0.2894,
+   "spike_years": {
+    "months": 83,
+    "avg": 5294,
+    "worst": 2566,
+    "worst5": 3218,
+    "spend_month": 272,
+    "net_cost_month": -676,
+    "back_per_dollar": 3.4827,
+    "bad30": 0.1325,
+    "bad25": 0.1687,
+    "bad20": 0.3253,
+    "bad15": 0.506
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5108,
+    "worst": 3981,
+    "worst5": 4181,
+    "spend_month": 269,
+    "net_cost_month": 262,
+    "back_per_dollar": 0.0256,
+    "bad30": 0.0,
+    "bad25": 0.0044,
+    "bad20": 0.0614,
+    "bad15": 0.2105
+   }
+  },
+  "Futures price lock, settled at expiry (benchmark)": {
+   "months": 311,
+   "avg": 5459,
+   "worst": 3958,
+   "worst5": 4429,
+   "spend_month": null,
+   "net_cost_month": -290,
+   "back_per_dollar": null,
+   "bad30": 0.0,
+   "bad25": 0.0064,
+   "bad20": 0.0096,
+   "bad15": 0.0354,
+   "note": "NY Harbor spot stands in for the futures curve, so the cost of locking in January (contango) is ignored and average take-home is overstated",
+   "spike_years": {
+    "months": 83,
+    "avg": 5819,
+    "worst": 4571,
+    "worst5": 4769,
+    "spend_month": null,
+    "net_cost_month": -1201,
+    "back_per_dollar": null,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0,
+    "bad15": 0.0
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5328,
+    "worst": 3958,
+    "worst5": 4372,
+    "spend_month": 5.3603,
+    "net_cost_month": 42,
+    "back_per_dollar": -6.8532,
+    "bad30": 0.0,
+    "bad25": 0.0088,
+    "bad20": 0.0132,
+    "bad15": 0.0482
+   }
+  },
+  "Futures price lock, daily margin (benchmark)": {
+   "months": 311,
+   "avg": 5459,
+   "worst": -5047,
+   "worst5": -786,
+   "spend_month": null,
+   "net_cost_month": -290,
+   "back_per_dollar": null,
+   "bad30": 0.1929,
+   "bad25": 0.2315,
+   "bad20": 0.2765,
+   "bad15": 0.3215,
+   "note": "NY Harbor spot stands in for the futures curve, so the cost of locking in January (contango) is ignored and average take-home is overstated",
+   "spike_years": {
+    "months": 83,
+    "avg": 5819,
+    "worst": -2286,
+    "worst5": -999,
+    "spend_month": null,
+    "net_cost_month": -1201,
+    "back_per_dollar": null,
+    "bad30": 0.241,
+    "bad25": 0.2892,
+    "bad20": 0.3373,
+    "bad15": 0.3735
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5328,
+    "worst": -5047,
+    "worst5": -449,
+    "spend_month": 5.3603,
+    "net_cost_month": 42,
+    "back_per_dollar": -6.8532,
+    "bad30": 0.1754,
+    "bad25": 0.2105,
+    "bad20": 0.2544,
+    "bad15": 0.3026
+   }
+  },
+  "On-time fuel surcharge (reference)": {
+   "months": 311,
+   "avg": 5346,
+   "worst": 4020,
+   "worst5": 4505,
+   "spend_month": 0.0,
+   "net_cost_month": 0.0,
+   "back_per_dollar": null,
+   "bad30": 0.0,
+   "bad25": 0.0032,
+   "bad20": 0.0064,
+   "bad15": 0.0322,
+   "spike_years": {
+    "months": 83,
+    "avg": 5199,
+    "worst": 4020,
+    "worst5": 4303,
+    "spend_month": 0.0,
+    "net_cost_month": 0.0,
+    "back_per_dollar": null,
+    "bad30": 0.0,
+    "bad25": 0.012,
+    "bad20": 0.0241,
+    "bad15": 0.1205
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5400,
+    "worst": 4624,
+    "worst5": 4748,
+    "spend_month": 0.0,
+    "net_cost_month": 0.0,
+    "back_per_dollar": null,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0,
+    "bad15": 0.0
+   }
+  },
+  "FuelGuard (January, strikes picked walk-forward, fuel card)": {
+   "months": 311,
+   "avg": 5187,
+   "worst": 2566,
+   "worst5": 4038,
+   "spend_month": 270,
+   "net_cost_month": -18,
+   "back_per_dollar": 1.0657,
+   "bad30": 0.0161,
+   "bad25": 0.0193,
+   "bad20": 0.0289,
+   "bad15": 0.1415,
+   "spike_years": {
+    "months": 83,
+    "avg": 5132,
+    "worst": 2566,
+    "worst5": 3456,
+    "spend_month": 272,
+    "net_cost_month": -513,
+    "back_per_dollar": 2.8866,
+    "bad30": 0.0602,
+    "bad25": 0.0723,
+    "bad20": 0.0964,
+    "bad15": 0.2048
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5208,
+    "worst": 4130,
+    "worst5": 4412,
+    "spend_month": 269,
+    "net_cost_month": 163,
+    "back_per_dollar": 0.3949,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0044,
+    "bad15": 0.1184
+   }
+  },
+  "FuelGuard, strikes fixed at January +0.25": {
+   "months": 311,
+   "avg": 5178,
+   "worst": 2100,
+   "worst5": 3876,
+   "spend_month": 270,
+   "net_cost_month": -8.4524,
+   "back_per_dollar": 1.0313,
+   "bad30": 0.0193,
+   "bad25": 0.0225,
+   "bad20": 0.0354,
+   "bad15": 0.1479,
+   "spike_years": {
+    "months": 83,
+    "avg": 5097,
+    "worst": 2100,
+    "worst5": 3124,
+    "spend_month": 272,
+    "net_cost_month": -478,
+    "back_per_dollar": 2.759,
+    "bad30": 0.0723,
+    "bad25": 0.0843,
+    "bad20": 0.1205,
+    "bad15": 0.2289
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5208,
+    "worst": 4130,
+    "worst5": 4412,
+    "spend_month": 269,
+    "net_cost_month": 163,
+    "back_per_dollar": 0.3949,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0044,
+    "bad15": 0.1184
+   }
+  },
+  "FuelGuard, strikes fixed at January +0.50": {
+   "months": 311,
+   "avg": 5177,
+   "worst": 2566,
+   "worst5": 4134,
+   "spend_month": 270,
+   "net_cost_month": -7.689,
+   "back_per_dollar": 1.0285,
+   "bad30": 0.0064,
+   "bad25": 0.0064,
+   "bad20": 0.0257,
+   "bad15": 0.2379,
+   "spike_years": {
+    "months": 83,
+    "avg": 5198,
+    "worst": 2566,
+    "worst5": 3751,
+    "spend_month": 272,
+    "net_cost_month": -580,
+    "back_per_dollar": 3.1307,
+    "bad30": 0.0241,
+    "bad25": 0.0241,
+    "bad20": 0.0723,
+    "bad15": 0.3735
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5170,
+    "worst": 4246,
+    "worst5": 4348,
+    "spend_month": 269,
+    "net_cost_month": 201,
+    "back_per_dollar": 0.254,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0088,
+    "bad15": 0.1886
+   }
+  },
+  "FuelGuard, strikes fixed at January +0.75": {
+   "months": 311,
+   "avg": 5150,
+   "worst": 3981,
+   "worst5": 4107,
+   "spend_month": 270,
+   "net_cost_month": 20,
+   "back_per_dollar": 0.9274,
+   "bad30": 0.0,
+   "bad25": 0.0096,
+   "bad20": 0.1029,
+   "bad15": 0.2701,
+   "spike_years": {
+    "months": 83,
+    "avg": 5265,
+    "worst": 4010,
+    "worst5": 4062,
+    "spend_month": 272,
+    "net_cost_month": -646,
+    "back_per_dollar": 3.3753,
+    "bad30": 0.0,
+    "bad25": 0.0241,
+    "bad20": 0.2048,
+    "bad15": 0.4217
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5109,
+    "worst": 3981,
+    "worst5": 4169,
+    "spend_month": 269,
+    "net_cost_month": 262,
+    "back_per_dollar": 0.0256,
+    "bad30": 0.0,
+    "bad25": 0.0044,
+    "bad20": 0.0658,
+    "bad15": 0.2149
+   }
+  },
+  "FuelGuard, strikes fixed at January +1.00": {
+   "months": 311,
+   "avg": 5117,
+   "worst": 3702,
+   "worst5": 3976,
+   "spend_month": 270,
+   "net_cost_month": 53,
+   "back_per_dollar": 0.8034,
+   "bad30": 0.0032,
+   "bad25": 0.0386,
+   "bad20": 0.1254,
+   "bad15": 0.2926,
+   "spike_years": {
+    "months": 83,
+    "avg": 5158,
+    "worst": 3702,
+    "worst5": 3871,
+    "spend_month": 272,
+    "net_cost_month": -540,
+    "back_per_dollar": 2.9842,
+    "bad30": 0.012,
+    "bad25": 0.1205,
+    "bad20": 0.2892,
+    "bad15": 0.506
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5102,
+    "worst": 3975,
+    "worst5": 4155,
+    "spend_month": 269,
+    "net_cost_month": 269,
+    "back_per_dollar": 0.0,
+    "bad30": 0.0,
+    "bad25": 0.0088,
+    "bad20": 0.0658,
+    "bad15": 0.2149
+   }
+  },
+  "FuelGuard, strikes fixed at January +1.25": {
+   "months": 311,
+   "avg": 5077,
+   "worst": 3393,
+   "worst5": 3831,
+   "spend_month": 270,
+   "net_cost_month": 93,
+   "back_per_dollar": 0.6542,
+   "bad30": 0.0161,
+   "bad25": 0.0547,
+   "bad20": 0.1447,
+   "bad15": 0.2958,
+   "spike_years": {
+    "months": 83,
+    "avg": 5007,
+    "worst": 3393,
+    "worst5": 3625,
+    "spend_month": 272,
+    "net_cost_month": -389,
+    "back_per_dollar": 2.43,
+    "bad30": 0.0602,
+    "bad25": 0.1807,
+    "bad20": 0.3614,
+    "bad15": 0.5181
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5102,
+    "worst": 3975,
+    "worst5": 4155,
+    "spend_month": 269,
+    "net_cost_month": 269,
+    "back_per_dollar": 0.0,
+    "bad30": 0.0,
+    "bad25": 0.0088,
+    "bad20": 0.0658,
+    "bad15": 0.2149
+   }
+  },
+  "FuelGuard, strikes fixed at January +1.50": {
+   "months": 311,
+   "avg": 5033,
+   "worst": 3162,
+   "worst5": 3659,
+   "spend_month": 270,
+   "net_cost_month": 136,
+   "back_per_dollar": 0.4944,
+   "bad30": 0.0418,
+   "bad25": 0.074,
+   "bad20": 0.1511,
+   "bad15": 0.3151,
+   "spike_years": {
+    "months": 83,
+    "avg": 4846,
+    "worst": 3162,
+    "worst5": 3447,
+    "spend_month": 272,
+    "net_cost_month": -228,
+    "back_per_dollar": 1.8365,
+    "bad30": 0.1566,
+    "bad25": 0.253,
+    "bad20": 0.3855,
+    "bad15": 0.5904
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5102,
+    "worst": 3975,
+    "worst5": 4155,
+    "spend_month": 269,
+    "net_cost_month": 269,
+    "back_per_dollar": 0.0,
+    "bad30": 0.0,
+    "bad25": 0.0088,
+    "bad20": 0.0658,
+    "bad15": 0.2149
+   }
+  },
+  "FuelGuard, strikes fixed at January +2.00": {
+   "months": 311,
+   "avg": 4947,
+   "worst": 3073,
+   "worst5": 3434,
+   "spend_month": 270,
+   "net_cost_month": 222,
+   "back_per_dollar": 0.1755,
+   "bad30": 0.0611,
+   "bad25": 0.0932,
+   "bad20": 0.1704,
+   "bad15": 0.328,
+   "spike_years": {
+    "months": 83,
+    "avg": 4524,
+    "worst": 3073,
+    "worst5": 3186,
+    "spend_month": 272,
+    "net_cost_month": 95,
+    "back_per_dollar": 0.6517,
+    "bad30": 0.2289,
+    "bad25": 0.3253,
+    "bad20": 0.4578,
+    "bad15": 0.6386
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5102,
+    "worst": 3975,
+    "worst5": 4155,
+    "spend_month": 269,
+    "net_cost_month": 269,
+    "back_per_dollar": 0.0,
+    "bad30": 0.0,
+    "bad25": 0.0088,
+    "bad20": 0.0658,
+    "bad15": 0.2149
+   }
+  },
+  "FuelGuard, strikes fixed at January +2.50": {
+   "months": 311,
+   "avg": 4904,
+   "worst": 2669,
+   "worst5": 3318,
+   "spend_month": 270,
+   "net_cost_month": 265,
+   "back_per_dollar": 0.0161,
+   "bad30": 0.0675,
+   "bad25": 0.0965,
+   "bad20": 0.1801,
+   "bad15": 0.3376,
+   "spike_years": {
+    "months": 83,
+    "avg": 4363,
+    "worst": 2669,
+    "worst5": 2948,
+    "spend_month": 272,
+    "net_cost_month": 256,
+    "back_per_dollar": 0.0596,
+    "bad30": 0.253,
+    "bad25": 0.3373,
+    "bad20": 0.494,
+    "bad15": 0.6747
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5102,
+    "worst": 3975,
+    "worst5": 4155,
+    "spend_month": 269,
+    "net_cost_month": 269,
+    "back_per_dollar": 0.0,
+    "bad30": 0.0,
+    "bad25": 0.0088,
+    "bad20": 0.0658,
+    "bad15": 0.2149
+   }
+  },
+  "Savings, cashed out each December": {
+   "months": 311,
+   "avg": 5170,
+   "worst": 2368,
+   "worst5": 3507,
+   "spend_month": 270,
+   "net_cost_month": 0.0,
+   "back_per_dollar": 1.0,
+   "bad30": 0.0289,
+   "bad25": 0.0643,
+   "bad20": 0.0997,
+   "bad15": 0.1608,
+   "spike_years": {
+    "months": 83,
+    "avg": 4619,
+    "worst": 2368,
+    "worst5": 2998,
+    "spend_month": 270,
+    "net_cost_month": -0.0,
+    "back_per_dollar": 1.0,
+    "bad30": 0.1084,
+    "bad25": 0.241,
+    "bad20": 0.3373,
+    "bad15": 0.4578
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5370,
+    "worst": 4223,
+    "worst5": 4438,
+    "spend_month": 270,
+    "net_cost_month": 0.0,
+    "back_per_dollar": 1.0,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0132,
+    "bad15": 0.0526
+   }
+  },
+  "Savings reserve kept since 1996": {
+   "months": 311,
+   "avg": 5174,
+   "worst": 2834,
+   "worst5": 4030,
+   "spend_month": 270,
+   "net_cost_month": -4.0382,
+   "back_per_dollar": 1.015,
+   "bad30": 0.0096,
+   "bad25": 0.0193,
+   "bad20": 0.0289,
+   "bad15": 0.0707,
+   "spike_years": {
+    "months": 83,
+    "avg": 4981,
+    "worst": 2834,
+    "worst5": 3473,
+    "spend_month": 270,
+    "net_cost_month": -363,
+    "back_per_dollar": 2.3451,
+    "bad30": 0.0361,
+    "bad25": 0.0723,
+    "bad20": 0.0964,
+    "bad15": 0.1807
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5244,
+    "worst": 4229,
+    "worst5": 4531,
+    "spend_month": 270,
+    "net_cost_month": 127,
+    "back_per_dollar": 0.5309,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0044,
+    "bad15": 0.0307
+   }
+  },
+  "Savings reserve kept since 2001": {
+   "months": 311,
+   "avg": 5170,
+   "worst": 2834,
+   "worst5": 4021,
+   "spend_month": 270,
+   "net_cost_month": 0.0,
+   "back_per_dollar": 1.0,
+   "bad30": 0.0096,
+   "bad25": 0.0193,
+   "bad20": 0.0322,
+   "bad15": 0.0707,
+   "spike_years": {
+    "months": 83,
+    "avg": 4966,
+    "worst": 2834,
+    "worst5": 3473,
+    "spend_month": 270,
+    "net_cost_month": -348,
+    "back_per_dollar": 2.289,
+    "bad30": 0.0361,
+    "bad25": 0.0723,
+    "bad20": 0.1084,
+    "bad15": 0.1807
+   },
+   "calm_years": {
+    "months": 228,
+    "avg": 5244,
+    "worst": 4229,
+    "worst5": 4531,
+    "spend_month": 270,
+    "net_cost_month": 127,
+    "back_per_dollar": 0.5309,
+    "bad30": 0.0,
+    "bad25": 0.0,
+    "bad20": 0.0044,
+    "bad15": 0.0307
+   }
+  }
+ },
+ "fuelguard_picks": {
+  "2001": 0.25,
+  "2002": 0.25,
+  "2003": 0.25,
+  "2004": 0.25,
+  "2005": 0.25,
+  "2006": 0.25,
+  "2007": 0.25,
+  "2008": 0.25,
+  "2009": 0.25,
+  "2010": 0.25,
+  "2011": 0.25,
+  "2012": 0.25,
+  "2013": 0.25,
+  "2014": 0.25,
+  "2015": 0.25,
+  "2016": 0.25,
+  "2017": 0.25,
+  "2018": 0.25,
+  "2019": 0.25,
+  "2020": 0.25,
+  "2021": 0.25,
+  "2022": 0.25,
+  "2023": 0.5,
+  "2024": 0.5,
+  "2025": 0.5,
+  "2026": 0.5
+ },
+ "per_spike_year": [
+  {
+   "year": 1999,
+   "no_hedge": [
+    0.083,
+    4020
+   ],
+   "savings_started_0y_before": [
+    0.083,
+    4020
+   ],
+   "savings_started_2y_before": [
+    0.0,
+    4725
+   ],
+   "fuelguard_jan+0.25": [
+    0.0,
+    4254
+   ],
+   "fuelguard_jan+0.50": [
+    0.0,
+    4269
+   ],
+   "fuelguard_jan+0.75": [
+    0.0,
+    4105
+   ]
+  },
+  {
+   "year": 2004,
+   "no_hedge": [
+    0.083,
+    3576
+   ],
+   "savings_started_0y_before": [
+    0.083,
+    3576
+   ],
+   "savings_started_2y_before": [
+    0.0,
+    4173
+   ],
+   "savings_started_5y_before": [
+    0.0,
+    4209
+   ],
+   "fuelguard_jan+0.25": [
+    0.0,
+    4457
+   ],
+   "fuelguard_jan+0.50": [
+    0.0,
+    4312
+   ],
+   "fuelguard_jan+0.75": [
+    0.0,
+    4122
+   ],
+   "fuelguard_walk_forward": [
+    0.0,
+    4457
+   ]
+  },
+  {
+   "year": 2005,
+   "no_hedge": [
+    0.167,
+    3523
+   ],
+   "savings_started_0y_before": [
+    0.167,
+    3523
+   ],
+   "savings_started_2y_before": [
+    0.167,
+    3523
+   ],
+   "savings_started_5y_before": [
+    0.167,
+    3523
+   ],
+   "fuelguard_jan+0.25": [
+    0.0,
+    4481
+   ],
+   "fuelguard_jan+0.50": [
+    0.0,
+    4212
+   ],
+   "fuelguard_jan+0.75": [
+    0.0,
+    4074
+   ],
+   "fuelguard_walk_forward": [
+    0.0,
+    4481
+   ]
+  },
+  {
+   "year": 2007,
+   "no_hedge": [
+    0.083,
+    3898
+   ],
+   "savings_started_0y_before": [
+    0.083,
+    3898
+   ],
+   "savings_started_2y_before": [
+    0.0,
+    4104
+   ],
+   "savings_started_5y_before": [
+    0.0,
+    4104
+   ],
+   "fuelguard_jan+0.25": [
+    0.0,
+    4513
+   ],
+   "fuelguard_jan+0.50": [
+    0.0,
+    4336
+   ],
+   "fuelguard_jan+0.75": [
+    0.0,
+    4156
+   ],
+   "fuelguard_walk_forward": [
+    0.0,
+    4513
+   ]
+  },
+  {
+   "year": 2008,
+   "no_hedge": [
+    0.167,
+    3891
+   ],
+   "savings_started_0y_before": [
+    0.167,
+    3891
+   ],
+   "savings_started_2y_before": [
+    0.167,
+    3891
+   ],
+   "savings_started_5y_before": [
+    0.167,
+    3891
+   ],
+   "fuelguard_jan+0.25": [
+    0.0,
+    4687
+   ],
+   "fuelguard_jan+0.50": [
+    0.0,
+    4408
+   ],
+   "fuelguard_jan+0.75": [
+    0.0,
+    4079
+   ],
+   "fuelguard_walk_forward": [
+    0.0,
+    4687
+   ]
+  },
+  {
+   "year": 2021,
+   "no_hedge": [
+    0.167,
+    3821
+   ],
+   "savings_started_0y_before": [
+    0.167,
+    3821
+   ],
+   "savings_started_2y_before": [
+    0.0,
+    4074
+   ],
+   "savings_started_5y_before": [
+    0.0,
+    4725
+   ],
+   "fuelguard_jan+0.25": [
+    0.167,
+    3758
+   ],
+   "fuelguard_jan+0.50": [
+    0.0,
+    4399
+   ],
+   "fuelguard_jan+0.75": [
+    0.083,
+    4027
+   ],
+   "fuelguard_walk_forward": [
+    0.167,
+    3758
+   ]
+  },
+  {
+   "year": 2022,
+   "no_hedge": [
+    0.5,
+    3287
+   ],
+   "savings_started_0y_before": [
+    0.5,
+    3287
+   ],
+   "savings_started_2y_before": [
+    0.5,
+    3287
+   ],
+   "savings_started_5y_before": [
+    0.333,
+    3287
+   ],
+   "fuelguard_jan+0.25": [
+    0.167,
+    3520
+   ],
+   "fuelguard_jan+0.50": [
+    0.0,
+    4058
+   ],
+   "fuelguard_jan+0.75": [
+    0.083,
+    4010
+   ],
+   "fuelguard_walk_forward": [
+    0.167,
+    3520
+   ]
+  },
+  {
+   "year": 2026,
+   "no_hedge": [
+    0.545,
+    2368
+   ],
+   "savings_started_0y_before": [
+    0.545,
+    2368
+   ],
+   "savings_started_2y_before": [
+    0.364,
+    2368
+   ],
+   "savings_started_5y_before": [
+    0.182,
+    2368
+   ],
+   "fuelguard_jan+0.25": [
+    0.273,
+    2100
+   ],
+   "fuelguard_jan+0.50": [
+    0.182,
+    2566
+   ],
+   "fuelguard_jan+0.75": [
+    0.0,
+    4410
+   ],
+   "fuelguard_walk_forward": [
+    0.182,
+    2566
+   ]
+  }
+ ],
+ "per_spike_key": "each entry: [share of bad months (25% bar), worst month $]",
+ "drop_one_spike_year": {
+  "2004": {
+   "FuelGuard (January, strikes picked walk-forward, fuel card)": {
+    "bad25": 0.0201,
+    "worst5": 4010
+   },
+   "No hedge": {
+    "bad25": 0.0635,
+    "worst5": 3500
+   },
+   "Savings reserve kept since 2001": {
+    "bad25": 0.0201,
+    "worst5": 4009
+   },
+   "Savings reserve kept since 1996": {
+    "bad25": 0.0201,
+    "worst5": 4009
+   },
+   "Monthly Kalshi ladder": {
+    "bad25": 0.0602,
+    "worst5": 3259
+   },
+   "Yearly cover bought in January, lump-sum payouts": {
+    "bad25": 0.0468,
+    "worst5": 3612
+   }
+  },
+  "2005": {
+   "FuelGuard (January, strikes picked walk-forward, fuel card)": {
+    "bad25": 0.0201,
+    "worst5": 4010
+   },
+   "No hedge": {
+    "bad25": 0.0602,
+    "worst5": 3504
+   },
+   "Savings reserve kept since 2001": {
+    "bad25": 0.0134,
+    "worst5": 4108
+   },
+   "Savings reserve kept since 1996": {
+    "bad25": 0.0134,
+    "worst5": 4116
+   },
+   "Monthly Kalshi ladder": {
+    "bad25": 0.0569,
+    "worst5": 3350
+   },
+   "Yearly cover bought in January, lump-sum payouts": {
+    "bad25": 0.0502,
+    "worst5": 3606
+   }
+  },
+  "2007": {
+   "FuelGuard (January, strikes picked walk-forward, fuel card)": {
+    "bad25": 0.0201,
+    "worst5": 4010
+   },
+   "No hedge": {
+    "bad25": 0.0635,
+    "worst5": 3479
+   },
+   "Savings reserve kept since 2001": {
+    "bad25": 0.0201,
+    "worst5": 4016
+   },
+   "Savings reserve kept since 1996": {
+    "bad25": 0.0201,
+    "worst5": 4025
+   },
+   "Monthly Kalshi ladder": {
+    "bad25": 0.0602,
+    "worst5": 3269
+   },
+   "Yearly cover bought in January, lump-sum payouts": {
+    "bad25": 0.0502,
+    "worst5": 3606
+   }
+  },
+  "2008": {
+   "FuelGuard (January, strikes picked walk-forward, fuel card)": {
+    "bad25": 0.0201,
+    "worst5": 4010
+   },
+   "No hedge": {
+    "bad25": 0.0602,
+    "worst5": 3479
+   },
+   "Savings reserve kept since 2001": {
+    "bad25": 0.0134,
+    "worst5": 4079
+   },
+   "Savings reserve kept since 1996": {
+    "bad25": 0.0134,
+    "worst5": 4088
+   },
+   "Monthly Kalshi ladder": {
+    "bad25": 0.0602,
+    "worst5": 3276
+   },
+   "Yearly cover bought in January, lump-sum payouts": {
+    "bad25": 0.0468,
+    "worst5": 3633
+   }
+  },
+  "2021": {
+   "FuelGuard (January, strikes picked walk-forward, fuel card)": {
+    "bad25": 0.0134,
+    "worst5": 4091
+   },
+   "No hedge": {
+    "bad25": 0.0602,
+    "worst5": 3484
+   },
+   "Savings reserve kept since 2001": {
+    "bad25": 0.0201,
+    "worst5": 3993
+   },
+   "Savings reserve kept since 1996": {
+    "bad25": 0.0201,
+    "worst5": 4001
+   },
+   "Monthly Kalshi ladder": {
+    "bad25": 0.0602,
+    "worst5": 3259
+   },
+   "Yearly cover bought in January, lump-sum payouts": {
+    "bad25": 0.0401,
+    "worst5": 3638
+   }
+  },
+  "2022": {
+   "FuelGuard (January, strikes picked walk-forward, fuel card)": {
+    "bad25": 0.0134,
+    "worst5": 4157
+   },
+   "No hedge": {
+    "bad25": 0.0468,
+    "worst5": 3617
+   },
+   "Savings reserve kept since 2001": {
+    "bad25": 0.0201,
+    "worst5": 3993
+   },
+   "Savings reserve kept since 1996": {
+    "bad25": 0.0201,
+    "worst5": 4001
+   },
+   "Monthly Kalshi ladder": {
+    "bad25": 0.0401,
+    "worst5": 3504
+   },
+   "Yearly cover bought in January, lump-sum payouts": {
+    "bad25": 0.0368,
+    "worst5": 3741
+   }
+  },
+  "2026": {
+   "FuelGuard (January, strikes picked walk-forward, fuel card)": {
+    "bad25": 0.0133,
+    "worst5": 4187
+   },
+   "No hedge": {
+    "bad25": 0.0467,
+    "worst5": 3778
+   },
+   "Savings reserve kept since 2001": {
+    "bad25": 0.0133,
+    "worst5": 4213
+   },
+   "Savings reserve kept since 1996": {
+    "bad25": 0.0133,
+    "worst5": 4222
+   },
+   "Monthly Kalshi ladder": {
+    "bad25": 0.0467,
+    "worst5": 3565
+   },
+   "Yearly cover bought in January, lump-sum payouts": {
+    "bad25": 0.0333,
+    "worst5": 3865
+   }
+  }
+ },
+ "bootstrap_share_fuelguard_better": {
+  "No hedge": {
+   "bad25": 0.999,
+   "worst5": 1.0
+  },
+  "Savings reserve kept since 2001": {
+   "bad25": 0.396,
+   "worst5": 0.52
+  },
+  "Savings reserve kept since 1996": {
+   "bad25": 0.396,
+   "worst5": 0.501
+  },
+  "Monthly Kalshi ladder": {
+   "bad25": 0.995,
+   "worst5": 1.0
+  },
+  "Yearly cover bought in January, lump-sum payouts": {
+   "bad25": 0.998,
+   "worst5": 1.0
+  }
+ },
+ "timing_curve": [
+  {
+   "buy_month": 1,
+   "years": "spike",
+   "cost": 2287,
+   "payout": 7781,
+   "share_of_loss_offset": 0.563,
+   "loss_still_ahead": 1.0
+  },
+  {
+   "buy_month": 1,
+   "years": "calm",
+   "cost": 2555,
+   "payout": 84,
+   "share_of_loss_offset": -1.289,
+   "loss_still_ahead": 1.0
+  },
+  {
+   "buy_month": 3,
+   "years": "spike",
+   "cost": 4735,
+   "payout": 7781,
+   "share_of_loss_offset": 0.312,
+   "loss_still_ahead": 0.967
+  },
+  {
+   "buy_month": 3,
+   "years": "calm",
+   "cost": 2292,
+   "payout": 84,
+   "share_of_loss_offset": -1.152,
+   "loss_still_ahead": 0.881
+  },
+  {
+   "buy_month": 5,
+   "years": "spike",
+   "cost": 5995,
+   "payout": 7781,
+   "share_of_loss_offset": 0.183,
+   "loss_still_ahead": 0.792
+  },
+  {
+   "buy_month": 5,
+   "years": "calm",
+   "cost": 1914,
+   "payout": 84,
+   "share_of_loss_offset": -0.955,
+   "loss_still_ahead": 0.73
+  },
+  {
+   "buy_month": 7,
+   "years": "spike",
+   "cost": 6123,
+   "payout": 7552,
+   "share_of_loss_offset": 0.146,
+   "loss_still_ahead": 0.604
+  },
+  {
+   "buy_month": 7,
+   "years": "calm",
+   "cost": 1376,
+   "payout": 84,
+   "share_of_loss_offset": -0.674,
+   "loss_still_ahead": 0.574
+  },
+  {
+   "buy_month": 9,
+   "years": "spike",
+   "cost": 6326,
+   "payout": 6637,
+   "share_of_loss_offset": 0.032,
+   "loss_still_ahead": 0.417
+  },
+  {
+   "buy_month": 9,
+   "years": "calm",
+   "cost": 1026,
+   "payout": 84,
+   "share_of_loss_offset": -0.492,
+   "loss_still_ahead": 0.403
+  },
+  {
+   "buy_month": 11,
+   "years": "spike",
+   "cost": 7607,
+   "payout": 5721,
+   "share_of_loss_offset": -0.193,
+   "loss_still_ahead": 0.168
+  },
+  {
+   "buy_month": 11,
+   "years": "calm",
+   "cost": 626,
+   "payout": 84,
+   "share_of_loss_offset": -0.283,
+   "loss_still_ahead": 0.202
+  }
+ ]
+}

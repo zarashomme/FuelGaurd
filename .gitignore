@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Raw downloads (re-fetch with the steps in README.md)
+data/raw/
+
+# Editor scratch files
+dashboard/Untitled-*.py
+.vscode/
+.DS_Store

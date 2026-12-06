@@ -44,7 +44,31 @@ The trucker enters gallons per week, home region and a yearly budget. A trucker 
 \end{figure}
 
 \head{3\quad How we got there: the improvement pipeline}
-Every design was run on the same EIA weekly prices and the same trucker. Contracts were priced with a fair-value model fitted on 2005--2021 only, plus the median gap between real Kalshi asks and the model (measured on Kalshi's own quotes), plus Kalshi's taker fee, all in whole contracts on Kalshi's strike grids. All results are out of sample (Jan 2022--Nov 2026). Figure~\ref{fig:pipeline} shows each step against the no-cover baseline.
+Every design was run on the same EIA weekly prices and the same trucker. Contracts were priced with a fair-value model fitted on 2005--2021 only, plus the median gap between real Kalshi asks and the model (measured on Kalshi's own quotes), plus Kalshi's taker fee, all in whole contracts on Kalshi's strike grids. All results are out of sample (Jan 2022--Nov 2026). Table~\ref{tab:methods} specifies every design; Figure~\ref{fig:pipeline} shows each step against the no-cover baseline.
+
+\begin{table}[H]
+\footnotesize\centering
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}*{2}{>{\raggedright\arraybackslash}X}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.25cm}@{}}
+\toprule
+Design & Contract (what pays) & Strikes and size & Bought / held & How payouts reach the trucker & How the premium is paid \\
+\midrule
+No cover (baseline) & -- & -- & -- & -- & -- \\
+1 diesel futures contract & NYMEX ULSD, linear in price (EIA New York Harbor ULSD spot as proxy) & 1 contract = 42,000 gal, 2.6 years of fuel & Opened first Monday of each month, closed last Monday & Monthly gain or loss in cash; losses are margin calls & No premium; 0.4\textcent{}/gal commission and half-spread \\
+Weekly Kalshi ladder & \texttt{KXDIESELW}: national diesel above $K$ next Monday & 10 strikes, 2\textcent{} apart, from today's price to +20\textcent{}; 6 contracts each (308 gal $\times$ 2\textcent{}) & Every Monday, for the next week & \$1 per winning contract, in cash the next week & Charged in the settlement week \\
+Monthly Kalshi ladder & \texttt{KXDIESELMON}: above $K$ on the month's last Monday & 6 strikes, 10\textcent{} apart, from today's price to +60\textcent{}; month's gallons $\times$ 10\textcent{} (123--154 each) & First Monday of each month, to month end & In cash at month end & Charged at month end \\
+Gas contracts for diesel & \texttt{KXAAAGASM}: national gasoline above $K$ at month end & 5\textcent{} grid spanning 60\textcent{} of diesel move; contracts $\times\,\beta$ (diesel on gas, monthly changes 2010--21) & As monthly ladder & In cash at month end & Charged at month end \\
+\addlinespace
+Annual cover, lump sums & \texttt{KXDIESELMAXY}: national diesel \emph{touches} $K$ before 31 Dec; settles on the touch & 8 strikes, 20\textcent{} apart, from January's price + trigger (\$1.50 of rise); 1,602 each (308 gal $\times$ 26 wk $\times$ 20\textcent{}) & First Monday of January, to 31 Dec & \$1 per contract in cash the week its strike is first touched & 12 monthly instalments at 10\% APR (FuelGuard advances the premium) \\
++ card above January's price & Same & Same & Same & Onto a fuel card that pays gallons $\times$ (pump $-$ January price) each week until empty; rest in cash on 31 Dec & Same \\
+\textbf{+ card above the cap = FuelGuard} & Same & Same; trigger = lowest 10\textcent{} step (+30\textcent{} to +\$2.50) whose premium + fees fit 5\% of take-home (\$3,226/yr) & Same & Card pays gallons $\times$ (pump $-$ (January price + trigger)) until empty; rest in cash on 31 Dec & Same \\
+Same, best rule with hindsight & Same & Same, but trigger = 2$\times$ trailing 52-week \$ volatility (the best worst month of the 15 rules, picked after the fact) & Same & Same & Same \\
+\bottomrule
+\end{tabularx}
+\caption{The designs in the improvement pipeline. Common to all: one trucker (308 gal/week of diesel at the national EIA weekly retail price, 40\% of a fuel rise reaching spot rates after four weeks); whole contracts on Kalshi's real strike grids; Kalshi contracts priced at the fair-value model (OLS on 2005--2021 wholesale and retail changes, empirical residuals scaled by EWMA volatility; touch probability = 1.2 $\times$ the end-of-period tail) plus the markup measured on real Kalshi quotes by probability bucket (annual diesel: 1--6\textcent{}, median 2\textcent{} over 1,289 quotes), plus the taker fee $0.07\,q\,p(1-p)$ per strike, rounded up to the cent. Evaluated monthly over Jan 2022--Nov 2026 (59 months): worst month of take-home; average of the worst 5\% (3 months); bad months (take-home 25\%+ below a normal 2025 month); payback = payouts $\div$ take-home lost because diesel rose above its January level.}
+\label{tab:methods}
+\end{table}
 
 \begin{figure}[!t]
 \centering\includegraphics[width=0.96\linewidth]{figures/fig4_pipeline.pdf}

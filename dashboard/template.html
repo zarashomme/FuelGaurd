@@ -282,10 +282,10 @@ const PIPE=[['No cover',DS['No cover'].m,'base','Baseline'],
 ['Weekly Kalshi ladder',DS['Weekly ladder (Kalshi, renewed weekly)'].m,'drop','Dropped: resets weekly, but losses come from prices staying high'],
 ['Monthly Kalshi ladder',DS['Monthly ladder (Kalshi, renewed monthly)'].m,'drop','Dropped: same problem, monthly'],
 ['Gas contracts for diesel',DS['Gas contracts in place of diesel'].m,'drop','Dropped: gas and diesel split apart in spikes'],
-['Annual cover, payouts as lump sums',REL.lump,'step','Pays back 79%, but cash lands before the worst months'],
+['Annual cover, payouts as lump sums',REL.lump,'step',`Pays back ${Math.round(REL.lump.payback*100)}%, but cash lands before the worst months`],
 ["+ card paying above January's price",REL.card_from_january,'step','Halves bad months, but runs dry by summer'],
 ['+ card paying above the cap = FuelGuard',REL.card,'final','Kept: money lasts through the spike; no hindsight'],
-['Same, trigger picked with hindsight',DS['Annual cover, +100¢ trigger'].m,'hind','Upper bound we do not claim']];
+((best)=>[`Same, best rule with hindsight (${best[0]})`,best[1].eval,'hind','Upper bound we do not claim'])(Object.entries(S.rules.table).reduce((x,y)=>y[1].eval.worst_hedged>x[1].eval.worst_hedged?y:x))];
 const PMAX=5000,px=v=>Math.max(0,v)/PMAX*100,PCOL={base:'var(--grey)',drop:'#cfcfcf',step:'#a9c9ef',final:'var(--blue)',hind:'transparent'};
 $('pipe').innerHTML=`<div class="prow head"><span></span><span class="ptrack"><em style="right:${100-px(REF.worst_unhedged)}%;padding-right:6px">reference: on-time surcharge ${usd(REF.worst_unhedged)} →</em></span><span class="st"></span></div>`+PIPE.map(([n,m,kd])=>{const v=m.worst_hedged,dark=kd==='base'||kd==='final';
  const bar=v<0?`<em style="left:0">${usd(v)}: margin calls (off scale)</em>`:`<s style="width:${px(v)}%;background:${PCOL[kd]};${kd==='hind'?'border:1.5px dashed var(--blue);':''}"></s><em style="right:${100-px(v)}%;padding-right:8px;color:${dark?'#fff':'var(--ink)'}">${usd(v)}</em>`;

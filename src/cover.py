@@ -14,8 +14,16 @@ price, never the trucker's revenue, so a real card could run this rule. Whatever
 on 31 December is paid out to the trucker in cash, so each year's cover stands alone. Checks: card="jan" pays everything above January's price (no
 deductible); release="lump" books payouts the week they arrive.
 
-Premiums are paid in January and expensed evenly over the year (like prepaid
-insurance), so monthly take-home is on an accrual basis.
+Premiums: FuelGuard pays Kalshi for the whole ladder when it is bought (January) and the
+trucker repays it in equal monthly instalments to December, with interest at FINANCE_APR on
+the amount still owed (pay="monthly", the product). Checks: pay="upfront" charges the whole
+premium in the purchase week, the way a trucker buying the contracts themselves would pay;
+pay="accrual" spreads it evenly over the weeks (the phase-2 accounting, no financing cost).
+Missed instalments can be taken from the card balance, so the advance is secured in any year
+that pays out.
+
+Every contract is priced to settle on 31 December of its year, even in the year the price
+data ends early.
 
 Trigger rules (how far above January's price cover starts):
   fixed   a fixed number of cents
@@ -35,6 +43,7 @@ import clients as C
 GRID = 0.20                     # KXDIESELMAXY strike spacing
 WIDTH = 1.50                    # ladder covers $1.50 of rise above the trigger
 COVER_WEEKS = 26
+FINANCE_APR = 0.10              # interest FuelGuard charges on the premium it advances
 MARKET = B.MARKETS["diesel_annual"]
 
 
@@ -48,7 +57,7 @@ def quote(df, pricer, t0, ded, gal_wk, cover_weeks=COVER_WEEKS, width=WIDTH, cov
     """Strikes, contracts per strike, fair value, ask and fee of one annual ladder bought at t0."""
     S = df["diesel_us"]
     ref = S.loc[t0] if ref is None else ref
-    yend = df.index[df.index.year == t0.year][-1]
+    yend = pd.Timestamp(year=t0.year, month=12, day=31)   # contracts settle at year end
     h = max((yend - t0).days / 7.0, 1.0) if h is None else h
     strikes = B.ladder_strikes(ref, ded, width, GRID)
     q = max(1, int(round(coverage * gal_wk * cover_weeks * GRID)))
@@ -85,18 +94,20 @@ def rule_name(rule):
 
 
 def run_cover(df, pricer, client, pump=None, rule=None, start_year=2006, end=None, release="card",
-              cover_weeks=COVER_WEEKS, width=WIDTH, coverage=1.0, buy="jan", card="cap"):
+              cover_weeks=COVER_WEEKS, width=WIDTH, coverage=1.0, buy="jan", card="cap", pay="monthly",
+              apr=FINANCE_APR):
     """Weekly frame for one client holding FuelGuard annual cover every year from start_year.
 
     buy="jan"   buy each January (the product).
     buy="spike" buy only once diesel has risen 50 cents in 8 weeks, for the rest of that year,
                 with the trigger measured from the price on the buy date (the "wait and see" test).
+    pay         "monthly" (instalments with interest, the product), "upfront" or "accrual".
     """
     c = client
     pump = pump or c["index"]
     prof, fuel = C.weekly_profit(c, df, pump)
     idx = df.index[(df.index >= f"{start_year}-01-01") & ((end is None) | (df.index <= (end or df.index[-1])))]
-    out = pd.DataFrame(0.0, index=idx, columns=["premium", "fees", "fair", "payout", "payout_raw", "card",
+    out = pd.DataFrame(0.0, index=idx, columns=["premium", "fees", "finance", "fair", "payout", "payout_raw", "card",
                                                  "contracts", "max_per_strike", "trigger"])
     out["unhedged"] = prof.reindex(idx)
     out["fuel"] = fuel.reindex(idx)
@@ -127,9 +138,24 @@ def run_cover(df, pricer, client, pump=None, rule=None, start_year=2006, end=Non
         qt = quote(df, pricer, t0, ded, c["gal_wk"], cover_weeks, width, coverage)
         billed = wk[wk >= t0]
         n = len(billed)
-        out.loc[billed, "premium"] += qt["cost"] / n
-        out.loc[billed, "fees"] += qt["fee"] / n
         out.loc[billed, "fair"] += qt["fair"] / n
+        if pay == "accrual":
+            out.loc[billed, "premium"] += qt["cost"] / n
+            out.loc[billed, "fees"] += qt["fee"] / n
+        elif pay == "upfront":
+            out.loc[t0, "premium"] += qt["cost"]
+            out.loc[t0, "fees"] += qt["fee"]
+        elif pay == "monthly":
+            nm = 12 - t0.month + 1                       # instalments from the purchase month to December
+            P = qt["cost"] + qt["fee"]
+            r = apr / 12
+            inst = P * r / (1 - (1 + r) ** -nm) if r > 0 else P / nm
+            first = billed.to_series().groupby(billed.to_period("M")).first()   # first week of each month
+            out.loc[first.values, "premium"] += qt["cost"] / nm
+            out.loc[first.values, "fees"] += qt["fee"] / nm
+            out.loc[first.values, "finance"] += inst - P / nm
+        else:
+            raise ValueError(pay)
         out.loc[t0, "contracts"] += qt["q"] * len(qt["strikes"])
         out.loc[t0, "max_per_strike"] = qt["q"]
         out.loc[wk, "trigger"] = ded
@@ -167,7 +193,7 @@ def run_cover(df, pricer, client, pump=None, rule=None, start_year=2006, end=Non
             card_bal[i] = bal
         out["payout"] = pay
         out["card"] = card_bal
-    out["hedged"] = out.unhedged - out.premium - out.fees + out.payout
+    out["hedged"] = out.unhedged - out.premium - out.fees - out.finance + out.payout
     out.attrs["years"] = years
     return out
 
@@ -175,7 +201,9 @@ def run_cover(df, pricer, client, pump=None, rule=None, start_year=2006, end=Non
 # ---------------------------------------------------------------- metrics
 
 def monthly(o):
-    return o.groupby(o.index.to_period("M"))[["unhedged", "hedged", "premium", "fees", "fair", "payout",
+    if "finance" not in o:
+        o = o.assign(finance=0.0)
+    return o.groupby(o.index.to_period("M"))[["unhedged", "hedged", "premium", "fees", "finance", "fair", "payout",
                                               "payout_raw", "fuel", "shortfall"]].sum()
 
 
@@ -185,7 +213,7 @@ def metrics(o, start, end):
     n = len(m)
     k = max(1, int(math.ceil(0.05 * n)))
     u, h = m.unhedged, m.hedged
-    prem = (m.premium + m.fees).sum()
+    prem = (m.premium + m.fees + m.finance).sum()       # everything the trucker pays for cover
     short = o.shortfall.sum()
     normal = o.attrs.get("normal", C.TAKEHOME_2025_WK * 52 / 12)
     worst_u, worst_h = float(u.min()), float(h.min())
@@ -196,7 +224,7 @@ def metrics(o, start, end):
         cvar_unhedged=float(u.nsmallest(k).mean()), cvar_hedged=float(h.nsmallest(k).mean()),
         bad_unhedged=float((u < 0.75 * normal).mean()), bad_hedged=float((h < 0.75 * normal).mean()),
         he=float(1 - h.var() / u.var()) if u.var() > 0 else 0.0,
-        premium_month=float(prem / n), premium_share=float(prem / u.sum()) if u.sum() > 0 else np.nan,
+        premium_month=float(prem / n), finance_month=float(m.finance.sum() / n), premium_share=float(prem / u.sum()) if u.sum() > 0 else np.nan,
         payout_raw=float(o.payout_raw.sum()), premium_total=float(prem), fair_total=float(m.fair.sum()),
         shortfall_total=float(short),
         payback=float(o.payout_raw.sum() / short) if short > 0 else np.nan,

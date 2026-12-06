@@ -92,12 +92,15 @@ def fig_replay(df, pr):
     a1.text(P.index[1], y["ref"] - 0.24, f"January price ${y['ref']:.2f}", color=INK2, fontsize=7.5)
     a1.text(P.index[1], w.cap_price.iloc[0] + 0.06, f"capped price ${w.cap_price.iloc[0]:.2f} (January + {y['trigger']*100:.0f}¢)",
             color=BLUE, fontsize=7.5)
-    a1.text(P.index[-1], y["strikes"][-1] + 0.06, f"ladder: {len(y['strikes'])} strikes × {y['q']:,} contracts", ha="right",
+    a1.text(P.index[1], y["strikes"][-1] + 0.06, f"ladder: {len(y['strikes'])} strikes × {y['q']:,} contracts",
             color=INK2, fontsize=7.5)
     hits = w[w.payout_raw > 0]
     a1.scatter(hits.index, P.reindex(hits.index), s=22, color=ORANGE, edgecolor="white", lw=1.2, zorder=3)
-    a1.annotate(f"all strikes touched by April:\n${int(hits.payout_raw.sum()):,} paid onto the card",
-                (hits.index[-1], P[hits.index[-1]]), xytext=(30, 22), textcoords="offset points", fontsize=7.5,
+    n_hit = len(y["touched"])
+    a1.annotate(f"{'all' if n_hit == len(y['strikes']) else n_hit} strikes touched by {hits.index[-1]:%B}:\n"
+                f"${int(hits.payout_raw.sum()):,} paid onto the card",
+                (hits.index[-1], P[hits.index[-1]]), xytext=(P.index[len(P) // 2 - 6], 6.35), textcoords="data",
+                fontsize=7.5, ha="center",
                 color=INK2, arrowprops=dict(arrowstyle="-", color=AXIS))
     a1.set_ylabel("Diesel, $/gal (EIA)")
     a1.set_title("2026: the contracts pay as diesel climbs; the card spends it above the cap")
@@ -108,7 +111,7 @@ def fig_replay(df, pr):
     a2.set_ylim(0, w.card.max() * 1.25)
     out = w[(w.card == 0) & (w.index > hits.index[0])]
     if len(out):
-        a2.annotate("card empty: Oct–Nov uncovered", (out.index[0], 0), xytext=(8, 30), textcoords="offset points",
+        a2.annotate(f"card empty from {out.index[0]:%b %-d}: rest of the year uncovered", (out.index[0], 0), xytext=(8, 30), textcoords="offset points",
                     fontsize=7.5, color=INK2, arrowprops=dict(arrowstyle="-", color=AXIS))
     a2.xaxis.set_major_locator(mdates.MonthLocator())
     a2.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
@@ -163,6 +166,7 @@ def fig_design(R):
 def pipeline_rows(R):
     """The improvement pipeline: each step's worst month, bad months and payback, Jan 2022 - Nov 2026."""
     D, X = R["designs"], R["stress"]["release"]
+    best = max(R["rules"]["table"].items(), key=lambda kv: kv[1]["eval"]["worst_hedged"])
     return [
         ("No cover", D["No cover"]["m"], "base"),
         ("1 diesel futures contract", D["1 diesel futures contract (42,000 gal)"]["m"], "drop"),
@@ -172,7 +176,7 @@ def pipeline_rows(R):
         ("Annual cover, payouts as lump sums", X["lump"], "step"),
         ("+ card paying above January's price", X["card_from_january"], "step"),
         ("+ card paying above the cap = FuelGuard", X["card"], "final"),
-        ("Same, trigger picked with hindsight", D["Annual cover, +100¢ trigger"]["m"], "hind"),
+        (f"Same, best rule with hindsight ({best[0]})", best[1]["eval"], "hind"),
     ]
 
 

@@ -64,7 +64,7 @@ def monthly_series(o, start=EVAL[0], end=EVAL[1]):
     m = V.monthly(o[(o.index >= start) & (o.index <= end)])
     return dict(months=[str(p) for p in m.index], unhedged=m.unhedged.round(0).tolist(),
                 hedged=m.hedged.round(0).tolist(), payout=m.payout.round(0).tolist(),
-                cost=(m.premium + m.fees).round(0).tolist(), fuel=m.fuel.round(0).tolist(),
+                cost=(m.premium + m.fees + m.finance).round(0).tolist(), fuel=m.fuel.round(0).tolist(),
                 shortfall=m.shortfall.round(0).tolist(), received=m.payout_raw.round(0).tolist(),
                 card=(o["card"].groupby(o.index.to_period("M")).last().reindex(m.index).round(0).tolist()
                       if "card" in o else None))
@@ -84,7 +84,7 @@ def by_year(o, years):
         if y not in yr.groups:
             continue
         g = yr.get_group(y)
-        rows.append(dict(year=int(y), premium=rnd(float((g.premium + g.fees).sum())),
+        rows.append(dict(year=int(y), premium=rnd(float((g.premium + g.fees + g.get("finance", 0.0)).sum())),
                          payout=rnd(float(g.payout_raw.sum())), fuel_loss=rnd(float(g.shortfall.sum())),
                          fair=rnd(float(g.fair.sum()))))
     return rows
@@ -111,6 +111,24 @@ def walk_forward(df, pr, client, rules, budget_share, years=range(2022, 2027)):
         o = runs[best]
         parts.append(o[(o.index >= f"{Y}-01-01") & (o.index <= f"{Y}-12-31")])
     return picks, pd.concat(parts), runs
+
+
+def capacity(mk, dm, head):
+    q_per_strike = int(round(C.GAL_WK * V.COVER_WEEKS * V.GRID))
+    vols = dm.vol.astype(float)
+    med = float(vols.median())
+    gas = mk[(mk.series == "KXAAAGASMAX") & mk.event.str.contains("26DEC31")].vol.astype(float)
+    cap = dict(q_per_strike=q_per_strike, strikes=len(head.attrs["years"][-1]["strikes"]),
+               median_strike_volume=rnd(med), total_volume=rnd(float(vols.sum())),
+               gas_median_strike_volume=rnd(float(gas[gas > 0].median())),
+               served={str(s): rnd(s * med / q_per_strike, 2) for s in (0.10, 0.25)})
+    cap["curve"] = [dict(multiple=m, truckers_10=rnd(0.10 * m * med / q_per_strike, 1),
+                         truckers_25=rnd(0.25 * m * med / q_per_strike, 1))
+                    for m in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000)]
+    cap["multiple_for_1000_at_10"] = rnd(1000 * q_per_strike / (0.10 * med), 0)
+    cap["multiple_for_1000_at_25"] = rnd(1000 * q_per_strike / (0.25 * med), 0)
+    cap["gas_multiple_of_diesel"] = rnd(float(gas[gas > 0].median()) / med, 1)
+    return cap
 
 
 def main():
@@ -189,7 +207,8 @@ def main():
                              for y in head.attrs["years"]],
                       by_year=by_year(head, yrs))
     hf = head[(head.index >= FULL[0]) & (head.index <= FULL[1])]
-    R["final"]["actuarial"] = dict(premium=rnd(float((hf.premium + hf.fees).sum())), fair=rnd(float(hf.fair.sum())),
+    R["final"]["actuarial"] = dict(premium=rnd(float((hf.premium + hf.fees + hf.finance).sum())),
+                                   finance=rnd(float(hf.finance.sum())), fair=rnd(float(hf.fair.sum())),
                                    payout=rnd(float(hf.payout_raw.sum())), years=len(set(hf.index.year)))
     D["Annual cover, budget rule (final)"] = dict(iteration="5-6 Final design", m=R["final"]["eval"],
                                                   s=R["final"]["s"])
@@ -235,6 +254,19 @@ def main():
     nojan = V.run_cover(df, pr, T, rule=HEADLINE, card="jan")
     st["release"] = dict(card=R["final"]["eval"], card_from_january=tidy(V.metrics(nojan, *EVAL)),
                          lump=tidy(V.metrics(lump, *EVAL)))
+    # how the trucker pays: monthly instalments with interest (final) vs all upfront vs spread with no interest
+    upfront = V.run_cover(df, pr, T, rule=HEADLINE, pay="upfront")
+    accrual = V.run_cover(df, pr, T, rule=HEADLINE, pay="accrual")
+    st["payment"] = dict(apr=V.FINANCE_APR, monthly=R["final"]["eval"], upfront=tidy(V.metrics(upfront, *EVAL)),
+                         accrual=tidy(V.metrics(accrual, *EVAL)), upfront_s=monthly_series(upfront),
+                         upfront_full=tidy(V.metrics(upfront, *FULL)))
+    # a 20-cent step in the trigger: the budget rule sits next to a strike-grid boundary in 2022 and 2026
+    st["budget_share"] = {}
+    for b in (0.04, 0.045, 0.05, 0.055, 0.06):
+        o = V.run_cover(df, pr, T, rule=dict(kind="budget", x=b))
+        mo = V.monthly(o[(o.index >= EVAL[0]) & (o.index <= EVAL[1])])
+        st["budget_share"][str(b)] = dict(m=tidy(V.metrics(o, *EVAL)), worst_month=str(mo.hedged.idxmin()),
+                                          triggers={y["year"]: y["trigger"] for y in o.attrs["years"]})
     # ladder width: pre-declared $1.50 vs $3.00
     wide = V.run_cover(df, pr, T, rule=HEADLINE, width=3.0)
     st["width"] = {"1.5": R["final"]["eval"], "3.0": tidy(V.metrics(wide, *EVAL))}
@@ -257,8 +289,10 @@ def main():
         st["cover_weeks"][str(w)] = tidy(V.metrics(o, *EVAL))
     # premiums 30% higher than the model (gap seen on monthly diesel in the 2026 spike)
     hs = head.copy()
+    base_cost = hs.premium + hs.fees
+    hs["finance"] *= ((1.3 * hs.premium + hs.fees) / base_cost.where(base_cost > 0)).fillna(1.0)
     hs["premium"] *= 1.3
-    hs["hedged"] = hs.unhedged - hs.premium - hs.fees + hs.payout
+    hs["hedged"] = hs.unhedged - hs.premium - hs.fees - hs.finance + hs.payout
     st["premium_plus30"] = tidy(V.metrics(hs, *EVAL))
     st["premium_plus30_full"] = tidy(V.metrics(hs, *FULL))
     R["stress"] = st
@@ -280,32 +314,30 @@ def main():
                                                         include_groups=False).reset_index()
     real["scatter"] = [[rnd(float(r.fair), 3), rnd(float(r.mid), 3), int(r.K * 100)] for r in smp.itertuples()]
     # what the market actually charged: the cheapest real ask for each strike on its first quoted day
-    mk = pd.read_csv(os.path.join(ROOT, "data", "raw", "kalshi", "markets_all.csv"))
-    dm = mk[mk.series == "KXDIESELMAXY"].sort_values("floor")
+    mk_path = os.path.join(ROOT, "data", "raw", "kalshi", "markets_all.csv")
+    prev = json.load(open(os.path.join(RES, "study.json"))) if os.path.exists(os.path.join(RES, "study.json")) else {}
+    if not os.path.exists(mk_path):
+        # Kalshi market metadata not downloaded: keep the listing and capacity from the last full run
+        # (they depend only on Kalshi volumes, not on the cover design)
+        print("markets_all.csv missing: reusing real.listing and capacity from the previous study.json", flush=True)
+        real["listing"] = prev["real"]["listing"]
+        R["real"] = real
+        R["capacity"] = prev["capacity"]
+        mk = None
+    else:
+        mk = pd.read_csv(mk_path)
+    dm = mk[mk.series == "KXDIESELMAXY"].sort_values("floor") if mk is not None else None
     first = a.sort_values("date").groupby("ticker").first()
-    real["listing"] = [dict(strike=float(r.floor), opened=str(r.open)[:10], closed=str(r.close)[:10],
+    real["listing"] = real.get("listing") or [dict(strike=float(r.floor), opened=str(r.open)[:10], closed=str(r.close)[:10],
                             result=None if pd.isna(r.result) else r.result, volume=rnd(float(r.vol)),
                             first_ask=rnd(float(first.loc[r.ticker].ask), 2) if r.ticker in first.index else None,
                             first_fair=rnd(float(first.loc[r.ticker].fair), 3) if r.ticker in first.index else None)
-                       for r in dm.itertuples()]
+                       for r in (dm.itertuples() if dm is not None else [])]
     R["real"] = real
 
     # ---------------- market capacity
-    q_per_strike = int(round(C.GAL_WK * V.COVER_WEEKS * V.GRID))
-    vols = dm.vol.astype(float)
-    med = float(vols.median())
-    gas = mk[(mk.series == "KXAAAGASMAX") & mk.event.str.contains("26DEC31")].vol.astype(float)
-    cap = dict(q_per_strike=q_per_strike, strikes=len(head.attrs["years"][-1]["strikes"]),
-               median_strike_volume=rnd(med), total_volume=rnd(float(vols.sum())),
-               gas_median_strike_volume=rnd(float(gas[gas > 0].median())),
-               served={str(s): rnd(s * med / q_per_strike, 2) for s in (0.10, 0.25)})
-    cap["curve"] = [dict(multiple=m, truckers_10=rnd(0.10 * m * med / q_per_strike, 1),
-                         truckers_25=rnd(0.25 * m * med / q_per_strike, 1))
-                    for m in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000)]
-    cap["multiple_for_1000_at_10"] = rnd(1000 * q_per_strike / (0.10 * med), 0)
-    cap["multiple_for_1000_at_25"] = rnd(1000 * q_per_strike / (0.25 * med), 0)
-    cap["gas_multiple_of_diesel"] = rnd(float(gas[gas > 0].median()) / med, 1)
-    R["capacity"] = cap
+    if mk is not None:
+        R["capacity"] = capacity(mk, dm, head)
 
     # ---------------- the plan the platform would sell today, for calendar 2027 (estimate: priced now)
     t = df.index[-1]

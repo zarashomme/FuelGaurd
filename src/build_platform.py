@@ -44,7 +44,7 @@ def main():
                 card = o["card"].groupby(o.index.to_period("M")).last().reindex(m.index)
                 months = [str(p) for p in m.index]
                 runs[f"{rk}|{sk}|{bk}"] = dict(u=ints(m.unhedged), h=ints(m.hedged), pay=ints(m.payout),
-                                               rec=ints(m.payout_raw), cost=ints(m.premium + m.fees),
+                                               rec=ints(m.payout_raw), cost=ints(m.premium + m.fees + m.finance),
                                                card=ints(card.fillna(0)), sf=ints(m.shortfall))
                 if rk == "us" and sk == "none":
                     triggers[bk] = {y["year"]: y["trigger"] for y in o.attrs["years"]}

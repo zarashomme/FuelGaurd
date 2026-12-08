@@ -32,7 +32,12 @@ trucker owns one truck, is paid spot rates and has no fuel surcharge.
 - **Main evaluation: a 2001–2026 replay.** Each year's real weekly price path is rescaled so January
   sits at today's price. That gives 26 years, including 7 spike years. Strikes are chosen using only
   earlier years; 1996–2000 are used only for that.
-- **Real-world check: actual prices, January 2022 – November 2026.** No rescaling.
+- **Real-world check: actual prices, January 2022 – November 2026.** No rescaling. That gives 59
+  months, including 2 real spikes (2022 and 2026).
+
+Every primary and secondary metric is reported for both periods, side by side. The replay is the main
+result, because it covers many spikes. The actual prices check that the replay's rescaling doesn't
+flatter FuelGuard.
 
 The January price of Kalshi's yearly diesel contract is modelled, because the contract was first listed
 in September 2026. We check the model against 1,222 real quotes on the contract (correlation 0.91,
@@ -67,10 +72,22 @@ months more common.
 - **Spike-year payout multiple:** payouts in a spike year ÷ what the trucker paid that year. This is
   cash when it's needed; savings can never pay back more than has been put in.
 - **First-year protection:** the bad-month rate in a trucker's first year, with no head start.
+- **Credit needed:** how much the trucker has to borrow to get through shortfalls, and the interest
+  it costs (priced at 24% APR, like a business card or fuel advance).
+
+These separate FuelGuard from saving. Over the long run, a disciplined saver and FuelGuard can reach
+similar bad-month rates. But FuelGuard pays more than was put in when a spike hits, and it protects
+from the first year.
 
 ## 4. Benchmarks and robustness
 
 **Benchmarks.** Each uses the same trucker, and every paid option gets the same $269 a month.
+
+Most owner-operators have no cover at all. Surveys show that when diesel spikes, they absorb the cost
+and borrow, often by selling invoices for cash (factoring) or using fuel advances and business cards.
+So **no cover, with the borrowing it forces, is the realistic baseline**. Because that baseline is
+weak, we also compare FuelGuard with **saving the same $269 a month**. Few truckers do this, but it is
+the strongest option a trucker has on their own.
 
 | Benchmark | What it tests |
 |---|---|
@@ -80,6 +97,9 @@ months more common.
 | Kalshi yearly contract, bought when listed (September) | Whether FuelGuard's January purchase adds value |
 | Diesel futures (reference) | A traditional-finance reference. It shows the size and cash at which futures become the better tool (about 3+ trucks and $20–40k of cash). Our customer is too small to use them |
 | On-time fuel surcharge (reference) | What larger fleets get; not available to our trucker |
+
+Dropped from earlier drafts: late-paid surcharges (30/60/90 days) and gasoline contracts used for
+diesel. Both were tested only in the earlier 2022–2026 study, and neither applies to our customer.
 
 **Robustness checks.**
 
@@ -95,8 +115,5 @@ months more common.
 | Rate pass-through | 0% and 60% (base case 40%) |
 | Sample | Tune on 1996–2010 and test on 2011–2026; drop each spike year in turn; resampled histories for 90% intervals |
 
-**Questions for Niusha**
-
-1. Is the 25% bad-month bar the right headline, or should we lead with the worst-5% average?
-2. Is reporting the long replay and the actual 2022–2026 prices separately the right way to handle the
-   time frame?
+**Open question for Niusha:** is the 25% bad-month rate the right headline, or should we lead with the
+worst-5% average?

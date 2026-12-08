@@ -46,7 +46,7 @@ FuelGuard and without it.
   year it is picked using only earlier years. 1996–2000 are used only for that.
 - **One modelled input.** Kalshi first listed the yearly diesel contract in September 2026, so its
   January price comes from a fair-value model plus the markup measured on real Kalshi quotes, plus
-  Kalshi's fee. Against 1,222 real quotes the correlation is 0.91 and the median gap is 0.9¢.
+  Kalshi's fee. Against 1,167 real quotes since September 2026 the correlation is 0.91.
 
 ## 3. Primary metrics: protection
 

@@ -3,322 +3,322 @@
  "normal_month": 5377,
  "strike_start": {
   "2022": 0.5,
-  "2023": 0.5,
-  "2024": 0.5,
-  "2025": 0.5,
-  "2026": 0.5
+  "2023": 0.75,
+  "2024": 0.75,
+  "2025": 0.75,
+  "2026": 0.75
  },
  "total": {
   "none": {
    "bad25": 0.1864,
    "bad_months": 11,
    "months": 59,
-   "worst": 2634,
-   "worst5": 3018,
+   "worst": 2853,
+   "worst5": 3269,
    "paid": 0.0,
    "payout": 0.0,
    "fuel_rise": 32536,
-   "borrowed": 5535,
-   "interest": 588,
-   "months_in_debt": 24,
-   "peak_debt": 3248,
+   "borrowed": 4453,
+   "interest": 524,
+   "months_in_debt": 25,
+   "peak_debt": 3475,
    "largest_payment": 0.0
   },
   "monthly": {
    "bad25": 0.1864,
    "bad_months": 11,
    "months": 59,
-   "worst": 2690,
-   "worst5": 2914,
+   "worst": 2807,
+   "worst5": 3007,
    "paid": 16131,
    "payout": 11624,
    "fuel_rise": 32536,
-   "borrowed": 8097,
-   "interest": 1393,
-   "months_in_debt": 30,
-   "peak_debt": 4100,
+   "borrowed": 6731,
+   "interest": 1400,
+   "months_in_debt": 37,
+   "peak_debt": 3937,
    "largest_payment": 850
   },
   "upfront": {
-   "bad25": 0.1356,
-   "bad_months": 8,
-   "months": 59,
-   "worst": 1691,
-   "worst5": 1927,
-   "paid": 16126,
-   "payout": 21600,
-   "fuel_rise": 32536,
-   "borrowed": 11078,
-   "interest": 712,
-   "months_in_debt": 30,
-   "peak_debt": 2341,
-   "largest_payment": 3227
-  },
-  "fuelguard": {
    "bad25": 0.0847,
    "bad_months": 5,
    "months": 59,
-   "worst": 2365,
-   "worst5": 2908,
-   "paid": 15859,
-   "payout": 20472,
+   "worst": 1487,
+   "worst5": 1870,
+   "paid": 16125,
+   "payout": 25352,
    "fuel_rise": 32536,
-   "borrowed": 3546,
-   "interest": 131,
-   "months_in_debt": 11,
-   "peak_debt": 2984,
+   "borrowed": 10150,
+   "interest": 966,
+   "months_in_debt": 34,
+   "peak_debt": 2566,
+   "largest_payment": 3226
+  },
+  "fuelguard": {
+   "bad25": 0.0508,
+   "bad_months": 3,
+   "months": 59,
+   "worst": 3608,
+   "worst5": 3740,
+   "paid": 15858,
+   "payout": 24032,
+   "fuel_rise": 32536,
+   "borrowed": 879,
+   "interest": 84,
+   "months_in_debt": 15,
+   "peak_debt": 509,
    "largest_payment": 269
   },
   "reserve_2022": {
-   "bad25": 0.1356,
-   "bad_months": 8,
+   "bad25": 0.1186,
+   "bad_months": 7,
    "months": 59,
-   "worst": 2634,
-   "worst5": 3018,
+   "worst": 2853,
+   "worst5": 3269,
    "paid": 15945,
    "payout": 15945,
    "fuel_rise": 32536,
-   "borrowed": 4350,
-   "interest": 515,
-   "months_in_debt": 22,
-   "peak_debt": 2431,
+   "borrowed": 3277,
+   "interest": 604,
+   "months_in_debt": 30,
+   "peak_debt": 2195,
    "largest_payment": 310
   }
  },
  "by_year": {
   "2022": {
    "none": {
-    "bad_months": 6,
-    "worst": 3343,
+    "bad_months": 4,
+    "worst": 3622,
     "paid": 0.0,
     "payout": 0.0,
     "fuel_rise": 13665,
-    "january": 6102,
-    "borrowed": 2034
+    "january": 5288,
+    "borrowed": 1182
    },
    "monthly": {
-    "bad_months": 7,
-    "worst": 3025,
+    "bad_months": 5,
+    "worst": 2807,
     "paid": 3226,
     "payout": 1707,
     "fuel_rise": 13665,
-    "january": 6346,
-    "borrowed": 4032
+    "january": 5532,
+    "borrowed": 2916
    },
    "upfront": {
-    "bad_months": 2,
-    "worst": 2877,
+    "bad_months": 1,
+    "worst": 2063,
     "paid": 3225,
     "payout": 11016,
     "fuel_rise": 13665,
-    "january": 2877,
-    "borrowed": 1370
+    "january": 2063,
+    "borrowed": 1970
    },
    "fuelguard": {
-    "bad_months": 1,
-    "worst": 3550,
+    "bad_months": 2,
+    "worst": 3743,
     "paid": 3225,
     "payout": 10440,
     "fuel_rise": 13665,
-    "january": 5833,
-    "borrowed": 483
+    "january": 5020,
+    "borrowed": 455
    },
    "reserve_2022": {
-    "bad_months": 6,
-    "worst": 3343,
+    "bad_months": 4,
+    "worst": 3622,
     "paid": 3226,
     "payout": 3226,
     "fuel_rise": 13665,
-    "january": 5864,
-    "borrowed": 1995
+    "january": 5050,
+    "borrowed": 1144
    }
   },
   "2023": {
    "none": {
     "bad_months": 0,
-    "worst": 4211,
+    "worst": 4562,
     "paid": 0.0,
     "payout": 0.0,
     "fuel_rise": 185,
-    "january": 5438,
+    "january": 4713,
     "borrowed": 0.0
    },
    "monthly": {
     "bad_months": 0,
-    "worst": 4192,
+    "worst": 4223,
     "paid": 3226,
     "payout": 2584,
     "fuel_rise": 185,
-    "january": 5111,
+    "january": 4386,
     "borrowed": 0.0
    },
    "upfront": {
     "bad_months": 1,
-    "worst": 2211,
-    "paid": 3227,
-    "payout": 0.0,
-    "fuel_rise": 185,
-    "january": 2211,
-    "borrowed": 1822
-   },
-   "fuelguard": {
-    "bad_months": 2,
-    "worst": 3942,
+    "worst": 1487,
     "paid": 3226,
     "payout": 0.0,
     "fuel_rise": 185,
-    "january": 5169,
-    "borrowed": 171
+    "january": 1487,
+    "borrowed": 2546
+   },
+   "fuelguard": {
+    "bad_months": 0,
+    "worst": 4293,
+    "paid": 3226,
+    "payout": 0.0,
+    "fuel_rise": 185,
+    "january": 4444,
+    "borrowed": 0.0
    },
    "reserve_2022": {
     "bad_months": 0,
-    "worst": 4042,
+    "worst": 4393,
     "paid": 3226,
     "payout": 185,
     "fuel_rise": 185,
-    "january": 5139,
+    "january": 4414,
     "borrowed": 0.0
    }
   },
   "2024": {
    "none": {
     "bad_months": 0,
-    "worst": 4593,
+    "worst": 4976,
     "paid": 0.0,
     "payout": 0.0,
     "fuel_rise": 721,
-    "january": 6097,
+    "january": 5284,
     "borrowed": 0.0
    },
    "monthly": {
     "bad_months": 0,
-    "worst": 4379,
+    "worst": 4729,
     "paid": 3226,
     "payout": 641,
     "fuel_rise": 721,
-    "january": 5740,
+    "january": 4928,
     "borrowed": 0.0
    },
    "upfront": {
     "bad_months": 1,
-    "worst": 2873,
-    "paid": 3224,
+    "worst": 2059,
+    "paid": 3225,
     "payout": 0.0,
     "fuel_rise": 721,
-    "january": 2873,
-    "borrowed": 1160
+    "january": 2059,
+    "borrowed": 1973
    },
    "fuelguard": {
     "bad_months": 0,
-    "worst": 4324,
+    "worst": 4707,
     "paid": 3226,
     "payout": 0.0,
     "fuel_rise": 721,
-    "january": 5828,
+    "january": 5015,
     "borrowed": 0.0
    },
    "reserve_2022": {
     "bad_months": 0,
-    "worst": 4565,
+    "worst": 4918,
     "paid": 3288,
     "payout": 721,
     "fuel_rise": 721,
-    "january": 6057,
+    "january": 5245,
     "borrowed": 0.0
    }
   },
   "2025": {
    "none": {
     "bad_months": 0,
-    "worst": 4782,
+    "worst": 5181,
     "paid": 0.0,
     "payout": 0.0,
     "fuel_rise": 1456,
-    "january": 4917,
+    "january": 5327,
     "borrowed": 0.0
    },
    "monthly": {
     "bad_months": 0,
-    "worst": 4586,
+    "worst": 4968,
     "paid": 3226,
     "payout": 3155,
     "fuel_rise": 1456,
-    "january": 4716,
+    "january": 5126,
     "borrowed": 0.0
    },
    "upfront": {
     "bad_months": 1,
-    "worst": 1691,
-    "paid": 3226,
+    "worst": 2103,
+    "paid": 3224,
     "payout": 0.0,
     "fuel_rise": 1456,
-    "january": 1691,
-    "borrowed": 2341
+    "january": 2103,
+    "borrowed": 1930
    },
    "fuelguard": {
     "bad_months": 0,
-    "worst": 4513,
-    "paid": 3226,
+    "worst": 4912,
+    "paid": 3225,
     "payout": 0.0,
     "fuel_rise": 1456,
-    "january": 4648,
+    "january": 5058,
     "borrowed": 0.0
    },
    "reserve_2022": {
     "bad_months": 0,
-    "worst": 4798,
+    "worst": 5180,
     "paid": 3226,
     "payout": 1456,
     "fuel_rise": 1456,
-    "january": 4953,
+    "january": 5363,
     "borrowed": 0.0
    }
   },
   "2026": {
    "none": {
-    "bad_months": 5,
-    "worst": 2634,
+    "bad_months": 7,
+    "worst": 2853,
     "paid": 0.0,
     "payout": 0.0,
     "fuel_rise": 16508,
-    "january": 5102,
-    "borrowed": 3502
+    "january": 5528,
+    "borrowed": 3271
    },
    "monthly": {
-    "bad_months": 4,
-    "worst": 2690,
+    "bad_months": 6,
+    "worst": 2910,
     "paid": 3226,
     "payout": 3537,
     "fuel_rise": 16508,
-    "january": 5288,
-    "borrowed": 4065
+    "january": 5713,
+    "borrowed": 3815
    },
    "upfront": {
-    "bad_months": 3,
-    "worst": 1878,
-    "paid": 3224,
-    "payout": 10584,
+    "bad_months": 1,
+    "worst": 2302,
+    "paid": 3225,
+    "payout": 14336,
     "fuel_rise": 16508,
-    "january": 1878,
-    "borrowed": 4385
+    "january": 2302,
+    "borrowed": 1731
    },
    "fuelguard": {
-    "bad_months": 2,
-    "worst": 2365,
-    "paid": 2956,
-    "payout": 10032,
+    "bad_months": 1,
+    "worst": 3608,
+    "paid": 2957,
+    "payout": 13592,
     "fuel_rise": 16508,
-    "january": 4834,
-    "borrowed": 2892
+    "january": 5259,
+    "borrowed": 424
    },
    "reserve_2022": {
-    "bad_months": 2,
-    "worst": 2634,
+    "bad_months": 3,
+    "worst": 2853,
     "paid": 2978,
     "payout": 10356,
     "fuel_rise": 16508,
-    "january": 4925,
-    "borrowed": 2355
+    "january": 5351,
+    "borrowed": 2133
    }
   }
  }

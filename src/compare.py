@@ -210,9 +210,23 @@ def simulate(raw, c=T, price_mult=1.0, extras=True):
 
 # ---------------------------------------------------------------- scoring
 
+SCALE_MONTHS = True    # put every month on an average-length (52/12-week) basis; see monthly()
+
+
 def monthly(o):
+    """Monthly totals. Each weekly row is one week of driving, assigned to the month its week starts
+    in, so a month holds 4 or 5 weeks. A normal month is an average-length month (52/12 weeks), so
+    unscaled, every 4-week month starts 8% below normal before fuel does anything. With SCALE_MONTHS,
+    the trucker's operating take-home is scaled to 52/12 weeks; the cover's own cash flows (premium,
+    fees, financing, payouts) are kept exactly as paid."""
     cols = [k for k in ("unhedged", "hedged", "premium", "fees", "finance", "payout", "shortfall") if k in o]
-    return o.groupby(o.index.to_period("M"))[cols].sum()
+    g = o.groupby(o.index.to_period("M"))
+    m = g[cols].sum()
+    if SCALE_MONTHS:
+        op = m.unhedged * (52 / 12) / g.size()
+        m["hedged"] = op + (m.hedged - m.unhedged)
+        m["unhedged"] = op
+    return m
 
 
 def cat(runs, years):
@@ -244,8 +258,23 @@ def walk_forward(R, normal, years=EVAL):
     return picks, {Y: R[f"fg{picks[Y]:.2f}"][Y] for Y in years}
 
 
+SPIKE_RISE = 0.30
+_PRICES = None
+
+
 def spike_years(R, normal, years):
-    return [y for y in years if monthly(R["none"][y]).unhedged.min() < (1 - HEAD_BAR) * normal]
+    """A spike year: national diesel rises 30%+ above its January price at some point in the year.
+    Defined on prices alone, so it does not depend on any strategy's outcome. 1996-2026 has 8
+    (1999, 2004, 2005, 2007, 2008, 2021, 2022, 2026); the next-highest year rose 28%."""
+    global _PRICES
+    if _PRICES is None:
+        _PRICES = data.weekly_long().diesel_us
+    out = []
+    for y in years:
+        S = _PRICES[_PRICES.index.year == y]
+        if len(S) and S.max() / S.iloc[0] - 1 >= SPIKE_RISE:
+            out.append(y)
+    return out
 
 
 def rnd(x):

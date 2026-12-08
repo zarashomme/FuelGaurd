@@ -18,20 +18,20 @@
  "iterations": {
   "none": {
    "all": {
-    "bad25": 0.0643,
-    "bad15": 0.1929,
-    "worst5": 3505,
-    "worst": 2368,
-    "avg": 5170,
+    "bad25": 0.0482,
+    "bad15": 0.1093,
+    "worst5": 3573,
+    "worst": 2566,
+    "avg": 5149,
     "net_cost_month": 0.0,
     "back_per_dollar": null
    },
    "spike": {
-    "bad25": 0.241,
-    "bad15": 0.506,
-    "worst5": 2998,
-    "worst": 2368,
-    "avg": 4619,
+    "bad25": 0.1807,
+    "bad15": 0.4096,
+    "worst5": 3216,
+    "worst": 2566,
+    "avg": 4604,
     "net_cost_month": 0.0,
     "back_per_dollar": null
    }
@@ -42,19 +42,19 @@
     "step": "v0  Kalshi as listed: weekly diesel contracts, renewed every week",
     "all": {
      "bad25": 0.0611,
-     "bad15": 0.2026,
-     "worst5": 3508,
-     "worst": 2551,
-     "avg": 5133,
+     "bad15": 0.1222,
+     "worst5": 3529,
+     "worst": 2749,
+     "avg": 5113,
      "net_cost_month": 36,
      "back_per_dollar": 0.8649
     },
     "spike": {
      "bad25": 0.2289,
-     "bad15": 0.506,
-     "worst5": 3026,
-     "worst": 2551,
-     "avg": 4623,
+     "bad15": 0.4217,
+     "worst5": 3210,
+     "worst": 2749,
+     "avg": 4609,
      "net_cost_month": -4.9807,
      "back_per_dollar": 1.0183
     }
@@ -63,20 +63,20 @@
     "key": "monthly",
     "step": "v0  Kalshi as listed: monthly diesel contracts, renewed every month",
     "all": {
-     "bad25": 0.0611,
-     "bad15": 0.2219,
-     "worst5": 3295,
-     "worst": 2659,
-     "avg": 5083,
+     "bad25": 0.0643,
+     "bad15": 0.1672,
+     "worst5": 3372,
+     "worst": 2856,
+     "avg": 5062,
      "net_cost_month": 87,
      "back_per_dollar": 0.6777
     },
     "spike": {
-     "bad25": 0.2169,
-     "bad15": 0.4699,
-     "worst5": 2827,
-     "worst": 2659,
-     "avg": 4600,
+     "bad25": 0.241,
+     "bad15": 0.4578,
+     "worst5": 2945,
+     "worst": 2856,
+     "avg": 4586,
      "net_cost_month": 18,
      "back_per_dollar": 0.933
     }
@@ -85,20 +85,20 @@
     "key": "sept",
     "step": "v1  Kalshi's yearly contract, bought when listed (September)",
     "all": {
-     "bad25": 0.0643,
-     "bad15": 0.3023,
-     "worst5": 3427,
-     "worst": 2566,
-     "avg": 4986,
+     "bad25": 0.0579,
+     "bad15": 0.1736,
+     "worst5": 3476,
+     "worst": 2802,
+     "avg": 4966,
      "net_cost_month": 183,
      "back_per_dollar": 0.3199
     },
     "spike": {
-     "bad25": 0.2289,
-     "bad15": 0.5542,
-     "worst5": 2928,
-     "worst": 2566,
-     "avg": 4648,
+     "bad25": 0.2169,
+     "bad15": 0.506,
+     "worst5": 3111,
+     "worst": 2802,
+     "avg": 4634,
      "net_cost_month": -30,
      "back_per_dollar": 1.1102
     }
@@ -107,20 +107,20 @@
     "key": "jan_lump_upfront",
     "step": "v2  Same yearly contract bought in January; trucker pays it all upfront; lump payouts",
     "all": {
-     "bad25": 0.1158,
-     "bad15": 0.2283,
-     "worst5": 1836,
-     "worst": 1591,
-     "avg": 5152,
+     "bad25": 0.1029,
+     "bad15": 0.1479,
+     "worst5": 2099,
+     "worst": 1992,
+     "avg": 5131,
      "net_cost_month": 18,
      "back_per_dollar": 0.9326
     },
     "spike": {
-     "bad25": 0.2048,
-     "bad15": 0.4217,
-     "worst5": 1922,
-     "worst": 1591,
-     "avg": 5270,
+     "bad25": 0.1566,
+     "bad15": 0.3253,
+     "worst5": 2083,
+     "worst": 1992,
+     "avg": 5256,
      "net_cost_month": -651,
      "back_per_dollar": 3.3944
     }
@@ -130,19 +130,19 @@
     "step": "v3  + payouts delivered through the capped fuel card (strikes January + 75c)",
     "all": {
      "bad25": 0.0836,
-     "bad15": 0.2026,
-     "worst5": 1837,
-     "worst": 1591,
-     "avg": 5148,
+     "bad15": 0.0868,
+     "worst5": 2100,
+     "worst": 1993,
+     "avg": 5128,
      "net_cost_month": 21,
      "back_per_dollar": 0.921
     },
     "spike": {
      "bad25": 0.0843,
-     "bad15": 0.3133,
-     "worst5": 1923,
-     "worst": 1591,
-     "avg": 5258,
+     "bad15": 0.0964,
+     "worst5": 2083,
+     "worst": 1993,
+     "avg": 5244,
      "net_cost_month": -640,
      "back_per_dollar": 3.3515
     }
@@ -152,43 +152,43 @@
     "step": "v4  + strike start tuned each year on past years only (walk-forward)",
     "all": {
      "bad25": 0.0868,
-     "bad15": 0.1511,
-     "worst5": 1837,
-     "worst": 1591,
-     "avg": 5181,
-     "net_cost_month": -12,
-     "back_per_dollar": 1.0434
+     "bad15": 0.0997,
+     "worst5": 2100,
+     "worst": 1994,
+     "avg": 5177,
+     "net_cost_month": -28,
+     "back_per_dollar": 1.1042
     },
     "spike": {
      "bad25": 0.0964,
-     "bad15": 0.241,
-     "worst5": 1922,
-     "worst": 1591,
-     "avg": 5215,
-     "net_cost_month": -596,
-     "back_per_dollar": 3.1914
+     "bad15": 0.1446,
+     "worst5": 2084,
+     "worst": 1994,
+     "avg": 5158,
+     "net_cost_month": -553,
+     "back_per_dollar": 3.0336
     }
    },
    {
     "key": "fuelguard",
     "step": "v5  + FuelGuard advances the premium; trucker repays monthly at 10% APR (final)",
     "all": {
-     "bad25": 0.0193,
-     "bad15": 0.1704,
-     "worst5": 3956,
-     "worst": 2566,
-     "avg": 5178,
-     "net_cost_month": -8.1502,
-     "back_per_dollar": 1.0303
+     "bad25": 0.0032,
+     "bad15": 0.0225,
+     "worst5": 4502,
+     "worst": 3814,
+     "avg": 5174,
+     "net_cost_month": -24,
+     "back_per_dollar": 1.0907
     },
     "spike": {
-     "bad25": 0.0723,
-     "bad15": 0.2289,
-     "worst5": 3370,
-     "worst": 2566,
-     "avg": 5112,
-     "net_cost_month": -494,
-     "back_per_dollar": 2.837
+     "bad25": 0.012,
+     "bad15": 0.0723,
+     "worst5": 4213,
+     "worst": 3814,
+     "avg": 5159,
+     "net_cost_month": -554,
+     "back_per_dollar": 3.0634
     }
    }
   ]
@@ -197,155 +197,146 @@
   "none": {
    "name": "No cover: absorb it (most owner-operators)",
    "all": {
-    "bad25": 0.0643,
-    "bad15": 0.1929,
-    "worst5": 3505,
-    "worst": 2368,
-    "avg": 5170,
+    "bad25": 0.0482,
+    "bad15": 0.1093,
+    "worst5": 3573,
+    "worst": 2566,
+    "avg": 5149,
     "net_cost_month": 0.0,
     "back_per_dollar": null
    },
    "spike": {
-    "bad25": 0.241,
-    "bad15": 0.506,
-    "worst5": 2998,
-    "worst": 2368,
-    "avg": 4619,
+    "bad25": 0.1807,
+    "bad15": 0.4096,
+    "worst5": 3216,
+    "worst": 2566,
+    "avg": 4604,
     "net_cost_month": 0.0,
     "back_per_dollar": null
    },
    "credit": {
-    "borrowed": 8606,
-    "interest": 772,
-    "peak_debt": 4761,
-    "months_in_debt": 36,
-    "share_months_in_debt": 0.1158,
-    "debt_end": 4761,
+    "borrowed": 7399,
+    "interest": 680,
+    "peak_debt": 5364,
+    "months_in_debt": 29,
+    "share_months_in_debt": 0.0932,
+    "debt_end": 5364,
     "borrowed_by_year": {
-     "2004": 457,
-     "2005": 537,
-     "2007": 135,
-     "2008": 224,
-     "2021": 238,
-     "2022": 2345,
-     "2026": 4670
+     "2004": 159,
+     "2005": 777,
+     "2022": 1441,
+     "2026": 5022
     }
    }
   },
   "save_yearly": {
    "name": "Set the money aside, spend it within the year",
    "all": {
-    "bad25": 0.0643,
-    "bad15": 0.1608,
-    "worst5": 3507,
-    "worst": 2368,
-    "avg": 5170,
+    "bad25": 0.0482,
+    "bad15": 0.1093,
+    "worst5": 3583,
+    "worst": 2566,
+    "avg": 5149,
     "net_cost_month": 0.0,
     "back_per_dollar": 1.0
    },
    "spike": {
-    "bad25": 0.241,
-    "bad15": 0.4578,
-    "worst5": 2998,
-    "worst": 2368,
-    "avg": 4619,
+    "bad25": 0.1807,
+    "bad15": 0.4096,
+    "worst5": 3216,
+    "worst": 2566,
+    "avg": 4604,
     "net_cost_month": -0.0,
     "back_per_dollar": 1.0
    },
    "credit": {
-    "borrowed": 8574,
-    "interest": 813,
-    "peak_debt": 4761,
-    "months_in_debt": 37,
-    "share_months_in_debt": 0.119,
-    "debt_end": 4761,
+    "borrowed": 7240,
+    "interest": 682,
+    "peak_debt": 5216,
+    "months_in_debt": 31,
+    "share_months_in_debt": 0.0997,
+    "debt_end": 5216,
     "borrowed_by_year": {
-     "2004": 457,
-     "2005": 537,
-     "2007": 135,
-     "2008": 224,
-     "2021": 238,
-     "2022": 2313,
-     "2026": 4670
+     "2004": 159,
+     "2005": 777,
+     "2022": 1409,
+     "2026": 4895
     }
    }
   },
   "save_reserve": {
    "name": "Savings reserve kept since 1996",
    "all": {
-    "bad25": 0.0193,
-    "bad15": 0.0707,
-    "worst5": 4030,
-    "worst": 2834,
-    "avg": 5174,
+    "bad25": 0.0161,
+    "bad15": 0.0354,
+    "worst5": 4170,
+    "worst": 3071,
+    "avg": 5153,
     "net_cost_month": -4.0382,
     "back_per_dollar": 1.015
    },
    "spike": {
-    "bad25": 0.0723,
-    "bad15": 0.1807,
-    "worst5": 3473,
-    "worst": 2834,
-    "avg": 4981,
+    "bad25": 0.0602,
+    "bad15": 0.1325,
+    "worst5": 3452,
+    "worst": 3071,
+    "avg": 4967,
     "net_cost_month": -363,
     "back_per_dollar": 2.3451
    },
    "credit": {
-    "borrowed": 2827,
-    "interest": 115,
-    "peak_debt": 2126,
-    "months_in_debt": 11,
-    "share_months_in_debt": 0.0354,
-    "debt_end": 2126,
+    "borrowed": 2903,
+    "interest": 107,
+    "peak_debt": 2172,
+    "months_in_debt": 9,
+    "share_months_in_debt": 0.0289,
+    "debt_end": 2172,
     "borrowed_by_year": {
-     "2005": 537,
-     "2008": 224,
-     "2026": 2066
+     "2005": 777,
+     "2026": 2126
     }
    }
   },
   "fuelguard": {
    "name": "FuelGuard",
    "all": {
-    "bad25": 0.0193,
-    "bad15": 0.1704,
-    "worst5": 3956,
-    "worst": 2566,
-    "avg": 5178,
-    "net_cost_month": -8.1502,
-    "back_per_dollar": 1.0303
+    "bad25": 0.0032,
+    "bad15": 0.0225,
+    "worst5": 4502,
+    "worst": 3814,
+    "avg": 5174,
+    "net_cost_month": -24,
+    "back_per_dollar": 1.0907
    },
    "spike": {
-    "bad25": 0.0723,
-    "bad15": 0.2289,
-    "worst5": 3370,
-    "worst": 2566,
-    "avg": 5112,
-    "net_cost_month": -494,
-    "back_per_dollar": 2.837
+    "bad25": 0.012,
+    "bad15": 0.0723,
+    "worst5": 4213,
+    "worst": 3814,
+    "avg": 5159,
+    "net_cost_month": -554,
+    "back_per_dollar": 3.0634
    },
    "credit": {
-    "borrowed": 3431,
-    "interest": 93,
-    "peak_debt": 2547,
-    "months_in_debt": 8,
-    "share_months_in_debt": 0.0257,
-    "debt_end": 2547,
+    "borrowed": 219,
+    "interest": 8.8501,
+    "peak_debt": 223,
+    "months_in_debt": 2,
+    "share_months_in_debt": 0.0064,
+    "debt_end": 0.0,
     "borrowed_by_year": {
-     "2021": 413,
-     "2022": 533,
-     "2026": 2486
+     "2022": 219
     }
    }
   },
   "reserve_head_start_bad25_in_spike_years": {
-   "0": 0.2446,
-   "1": 0.2208,
-   "2": 0.171,
-   "3": 0.145,
-   "5": 0.1212
+   "0": 0.1861,
+   "1": 0.1613,
+   "2": 0.1353,
+   "3": 0.1223,
+   "5": 0.1104
   },
-  "fuelguard_bad25_in_spike_years": 0.0723,
+  "fuelguard_bad25_in_spike_years": 0.012,
   "discount_card": {
    "note": "cents-off cards cut every fill-up by the same amount; they do not grow in a spike",
    "value_month_at_30c": 400,
@@ -363,81 +354,81 @@
   "right_sized_with_buffer": [
    {
     "buffer": 0,
-    "bad25": 0.1029,
-    "bad15": 0.135,
-    "worst5": 1258,
-    "worst": -2220,
-    "avg": 5459,
+    "bad25": 0.0836,
+    "bad15": 0.119,
+    "worst5": 1440,
+    "worst": -3117,
+    "avg": 5439,
     "net_cost_month": -290,
     "back_per_dollar": 55
    },
    {
     "buffer": 2500,
     "bad25": 0.0482,
-    "bad15": 0.0675,
-    "worst5": 2283,
-    "worst": -2230,
-    "avg": 5451,
+    "bad15": 0.0579,
+    "worst5": 2589,
+    "worst": -3126,
+    "avg": 5431,
     "net_cost_month": -290,
     "back_per_dollar": 55
    },
    {
     "buffer": 5000,
     "bad25": 0.0161,
-    "bad15": 0.0547,
-    "worst5": 3296,
-    "worst": -2239,
-    "avg": 5443,
+    "bad15": 0.0289,
+    "worst5": 3528,
+    "worst": -3136,
+    "avg": 5422,
     "net_cost_month": -290,
     "back_per_dollar": 55
    },
    {
     "buffer": 10000,
     "bad25": 0.0064,
-    "bad15": 0.0386,
-    "worst5": 3962,
-    "worst": -295,
-    "avg": 5426,
+    "bad15": 0.0193,
+    "worst5": 4131,
+    "worst": 173,
+    "avg": 5406,
     "net_cost_month": -290,
     "back_per_dollar": 55
    },
    {
     "buffer": 15000,
     "bad25": 0.0032,
-    "bad15": 0.045,
-    "worst5": 4225,
-    "worst": 754,
-    "avg": 5409,
+    "bad15": 0.0225,
+    "worst5": 4389,
+    "worst": 1221,
+    "avg": 5389,
     "net_cost_month": -290,
     "back_per_dollar": 55
    },
    {
     "buffer": 20000,
-    "bad25": 0.0064,
-    "bad15": 0.0579,
-    "worst5": 4368,
-    "worst": 3896,
-    "avg": 5393,
+    "bad25": 0.0,
+    "bad15": 0.0257,
+    "worst5": 4543,
+    "worst": 4202,
+    "avg": 5372,
     "net_cost_month": -290,
     "back_per_dollar": 55
    },
    {
     "buffer": 25000,
-    "bad25": 0.0064,
-    "bad15": 0.0643,
-    "worst5": 4353,
-    "worst": 3881,
-    "avg": 5376,
+    "bad25": 0.0,
+    "bad15": 0.0257,
+    "worst5": 4525,
+    "worst": 4183,
+    "avg": 5355,
     "net_cost_month": -290,
     "back_per_dollar": 55
    },
    {
     "buffer": 30000,
-    "bad25": 0.0064,
-    "bad15": 0.074,
-    "worst5": 4338,
-    "worst": 3865,
-    "avg": 5359,
+    "bad25": 0.0,
+    "bad15": 0.0257,
+    "worst5": 4508,
+    "worst": 4163,
+    "avg": 5339,
     "net_cost_month": -290,
     "back_per_dollar": 55
    }
@@ -445,36 +436,36 @@
   "one_contract_one_truck": [
    {
     "buffer": 14026,
-    "bad25": 0.0997,
-    "bad15": 0.2186,
-    "worst5": 7.0176,
-    "worst": -16786,
-    "avg": 5882,
+    "bad25": 0.0804,
+    "bad15": 0.1543,
+    "worst5": -88,
+    "worst": -17683,
+    "avg": 5862,
     "net_cost_month": -768,
     "back_per_dollar": 144
    },
    {
     "buffer": 27662,
-    "bad25": 0.1125,
-    "bad15": 0.2315,
-    "worst5": 1483,
-    "worst": -9875,
-    "avg": 5837,
+    "bad25": 0.0868,
+    "bad15": 0.1704,
+    "worst5": 1289,
+    "worst": -9408,
+    "avg": 5816,
     "net_cost_month": -768,
     "back_per_dollar": 144
    },
    {
     "buffer": 40000,
-    "bad25": 0.119,
-    "bad15": 0.2444,
-    "worst5": 2151,
-    "worst": -6459,
-    "avg": 5796,
+    "bad25": 0.1061,
+    "bad15": 0.1865,
+    "worst5": 1889,
+    "worst": -5991,
+    "avg": 5775,
     "net_cost_month": -768,
     "back_per_dollar": 144
    }
   ],
-  "buffer_to_match_fuelguard": 5000,
+  "buffer_to_match_fuelguard": 15000,
   "fleet": [
    {
     "trucks": 1,
@@ -503,13 +494,13 @@
    }
   ],
   "fuelguard": {
-   "bad25": 0.0193,
-   "bad15": 0.1704,
-   "worst5": 3956,
-   "worst": 2566,
-   "avg": 5178,
-   "net_cost_month": -8.1502,
-   "back_per_dollar": 1.0303
+   "bad25": 0.0032,
+   "bad15": 0.0225,
+   "worst5": 4502,
+   "worst": 3814,
+   "avg": 5174,
+   "net_cost_month": -24,
+   "back_per_dollar": 1.0907
   },
   "cash_yield": 0.04
  },
@@ -522,16 +513,16 @@
   "years_with_payout": 17,
   "spike_years_with_payout": 7,
   "spike_years": 7,
-  "payout_spike_avg": 9040,
+  "payout_spike_avg": 9762,
   "payout_calm_avg": 1203,
-  "net_spike_avg": 5854,
+  "net_spike_avg": 6576,
   "net_calm_avg": -2023,
   "worst_year_net": -3227,
   "worst_year": 2013,
-  "best_year_net": 9395,
+  "best_year_net": 14452,
   "best_year": 2026,
-  "offset_spike": 0.5995,
-  "payback_all": 1.0303,
+  "offset_spike": 0.6734,
+  "payback_all": 1.0908,
   "by_year": [
    {
     "year": 2001,
@@ -800,50 +791,50 @@
    {
     "year": 2023,
     "spike": false,
-    "strike_start": 0.5,
+    "strike_start": 0.75,
     "kalshi": 3057,
     "interest": 168,
     "paid_by_trucker": 3225,
     "received": 0.0,
     "fuel_rise_cost": 148,
-    "contracts": 10568,
+    "contracts": 14336,
     "net": -3225
    },
    {
     "year": 2024,
     "spike": false,
-    "strike_start": 0.5,
-    "kalshi": 3058,
+    "strike_start": 0.75,
+    "kalshi": 3057,
     "interest": 168,
-    "paid_by_trucker": 3226,
+    "paid_by_trucker": 3225,
     "received": 0.0,
     "fuel_rise_cost": 681,
-    "contracts": 11080,
-    "net": -3226
+    "contracts": 15656,
+    "net": -3225
    },
    {
     "year": 2025,
     "spike": false,
-    "strike_start": 0.5,
-    "kalshi": 3058,
+    "strike_start": 0.75,
+    "kalshi": 3057,
     "interest": 168,
-    "paid_by_trucker": 3226,
+    "paid_by_trucker": 3225,
     "received": 0.0,
     "fuel_rise_cost": 1497,
-    "contracts": 10432,
-    "net": -3226
+    "contracts": 15384,
+    "net": -3225
    },
    {
     "year": 2026,
     "spike": true,
-    "strike_start": 0.5,
-    "kalshi": 2803,
+    "strike_start": 0.75,
+    "kalshi": 2802,
     "interest": 154,
-    "paid_by_trucker": 2957,
-    "received": 12352,
+    "paid_by_trucker": 2956,
+    "received": 17408,
     "fuel_rise_cost": 17377,
-    "contracts": 12352,
-    "net": 9395
+    "contracts": 17408,
+    "net": 14452
    }
   ],
   "lender": {
@@ -854,24 +845,24 @@
   },
   "risk": {
    "bad25": [
-    0.0643,
-    0.0193
+    0.0482,
+    0.0032
    ],
    "worst5": [
-    3505,
-    3956
+    3573,
+    4502
    ],
    "worst": [
-    2368,
-    2566
+    2566,
+    3814
    ],
    "avg": [
-    5170,
-    5178
+    5149,
+    5174
    ],
    "bad15": [
-    0.1929,
-    0.1704
+    0.1093,
+    0.0225
    ],
    "labels": [
     "no cover",

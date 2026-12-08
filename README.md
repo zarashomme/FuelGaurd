@@ -167,10 +167,13 @@ cd src
 python calibrate.py            # 3. markup of real Kalshi asks over the model
 python compare.py              # 4. the equal-budget study -> results/compare.json (~1 min)
 python product.py              # 5. product metrics, baselines, futures, Kalshi market, 2027 quote -> results/product.json
-python robust_extra.py         # 6. bootstrap and extra checks -> results/robust_extra.json
-python compare_figures.py && python product_figures.py   # 7. figures -> paper/figures/
-cd ../paper && pdflatex fuelguard.tex                     # 8. paper
-cd ../src && python build_platform.py                     # 9. platform -> docs/index.html
+python savings_fair.py         # 6. savings started the same day as FuelGuard; credit needed -> results/savings_fair.json
+python recent.py               # 7. actual 2022-2026 prices in dollars -> results/recent.json
+python metrics.py              # 8. every metric, both test periods, robustness sweeps -> results/metrics.json (needs product.json)
+python robust_extra.py         # 9. bootstrap intervals, rescaling and severity checks -> results/robust_extra.json
+python compare_figures.py && python product_figures.py && python metrics_figure.py   # 10. figures -> paper/figures/
+cd ../paper && pdflatex fuelguard.tex                     # 11. paper
+cd ../src && python build_platform.py                     # 12. platform -> docs/index.html
 ```
 
 | File | Role |
@@ -181,7 +184,9 @@ cd ../src && python build_platform.py                     # 9. platform -> docs/
 | `src/cover.py` | yearly ladder, monthly instalments (`pay=`), capped fuel card |
 | `src/compare.py` | the study: every strategy on one budget, walk-forward, savings, robustness |
 | `src/product.py` | iterations, current-practice baselines incl. credit, futures threshold, term sheet, Kalshi market, 2027 quote |
-| `src/robust_extra.py`, `src/compare_check.py` | bootstrap intervals, rescaling check, independent check on actual 2022–2026 prices |
+| `src/metrics.py`, `src/savings_fair.py`, `src/recent.py` | the evaluation metrics (see `paper/metrics.md`), fair savings baseline, actual-price check |
+| `src/robust_extra.py` | bootstrap intervals, rescaling and severity checks |
+| `src/compare_check.py` | earlier 2022–2026 contest ($260/month, tuned on 2006–2021); superseded, kept for reference |
 | `src/study.py`, `src/figures.py` | earlier phase (2022–2026 only); kept for reference |
 
 ## Sources

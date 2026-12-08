@@ -48,7 +48,7 @@ def frame_metrics(runs, years, nm, base=None):
     return out
 
 
-def fg_year(df, pr, c, Y, d, pump=None, buy="jan"):
+def fg_year(df, pr, c, Y, d, pump=None, buy="jan", release="card"):
     """FuelGuard for one year, financed, sized to the budget (optionally at a regional pump, or bought
     only once a spike has started: 50c rise in 8 weeks, same budget spent then)."""
     wk = df.index[df.index.year == Y]
@@ -64,7 +64,7 @@ def fg_year(df, pr, c, Y, d, pump=None, buy="jan"):
     qt = V.quote(df, pr, t0, d, c["gal_wk"])
     cov = K.budget_year(c) / ((qt["cost"] + qt["fee"]) * K.finance_factor("monthly"))
     return V.run_cover(df, pr, c, pump=pump, rule=dict(kind="fixed", x=d), start_year=Y, end=f"{Y}-12-31",
-                       coverage=cov, pay="monthly", buy=buy)
+                       coverage=cov, pay="monthly", buy=buy, release=release)
 
 
 def main():
@@ -152,7 +152,12 @@ def main():
     prod = json.load(open(os.path.join(ROOT, "results", "product.json")))
     st = {s["key"]: s for s in prod["iterations"]["steps"]}
     rob["payment"] = dict(monthly=bench["fuelguard"], upfront=st["card_upfront_tuned"]["all"])
-    rob["delivery"] = dict(card=bench["fuelguard"], lump=bench["jan_lump"])
+    # delivery: the same FuelGuard (same strikes, budget and instalments), payouts as cash when contracts pay
+    Rl = {}
+    for Y in EV:
+        d = K.year_frame(raw, Y)
+        Rl[Y] = fg_year(d, B.Pricer(d), K.T, Y, picks[Y], release="lump")
+    rob["delivery"] = dict(card=bench["fuelguard"], lump=frame_metrics(Rl, EV, nm, base))
     out["robustness"] = rob
     json.dump(K.rnd(out), open(os.path.join(ROOT, "results", "metrics.json"), "w"), indent=1)
     print("done", round(time.time() - t0), flush=True)

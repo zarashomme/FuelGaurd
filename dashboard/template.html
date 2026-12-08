@@ -53,7 +53,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--ink2)}
 
 <header class="band sign"><div class="wrap">
 <h1>FuelGuard</h1>
-<p class="lede">An owner-operator with no fuel surcharge sets aside the same budget every month for diesel protection: 5% of take-home, about $269. What is the best way to spend it? We tried every way on 31 years of real diesel price moves. The answer: buy Kalshi's yearly diesel contracts <b>in January</b> and pay them out through a <b>fuel card that caps the pump price</b>.</p>
+<p class="lede">An owner-operator with no fuel surcharge sets aside the same budget every month for diesel protection: 5% of take-home, about $269. What is the best way to spend it? We tried every way on 31 years of real diesel price moves. The answer: buy Kalshi's yearly diesel contracts <b>in January</b>, let FuelGuard <b>advance the premium</b> so you pay it back monthly, and pay the contracts out through a <b>fuel card that caps the pump price</b>.</p>
 <div class="hero" id="hero"></div>
 </div></header>
 <nav><a href="#truck">Your truck</a><a href="#compare">Every way to spend it</a><a href="#replay">Replay a year</a><a href="#why">Why it works</a><a href="#savings">Vs. saving</a><a href="#robust">Checks</a><a href="#limits">Limits &amp; method</a></nav>
@@ -123,10 +123,10 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--ink2)}
 <section class="band" id="limits"><div class="wrap">
 <h2>Limits and method</h2>
 <ul>
-<li><b>The market isn't there yet.</b> Kalshi listed its yearly diesel contract only on 4 September 2026, so every January purchase here is priced by a fair-value model (fitted on 2005–2021) plus the markup measured on real Kalshi quotes plus Kalshi's fee. At today's volume it has room for about one trucker. The ask to Kalshi: list next year's contract in December.</li>
+<li><b>The market isn't there yet.</b> Kalshi listed its yearly diesel contract only on 4 September 2026, so every January purchase here is priced by a fair-value model (fitted on 2005–2021) plus the markup measured on real Kalshi quotes plus Kalshi's fee. At today's volume it has room for 2–5 truckers. The ask to Kalshi: list next year's contract in December.</li>
 <li><b>Back per $1 above $1</b> reflects modeled prices and a 26-year stretch with many spikes. Expect FuelGuard to cost money in calm decades.</li>
 <li>Contract counts are scaled exactly to the budget. Kalshi settles on AAA daily prices; we use EIA weekly prices, which miss touches between Mondays.</li>
-<li>There are 8 spike years, which is why we resample years and drop each spike year in turn.</li>
+<li>There are 7 spike years in 2001–2026, which is why we resample years and drop each spike year in turn.</li>
 <li>Before June 2006, wholesale prices come from NY Harbor heating-oil futures scaled to ULSD. Futures benchmarks are priced from spot, so roll costs are ignored.</li>
 <li>This is a simulation on historical prices. No money was traded.</li>
 </ul>
@@ -198,7 +198,7 @@ function truck(){const s=sc(),bud=M.budget_month*s,nm=NORMAL*s,g=T.fuelguard.all
   const d26=D.fuelguard_strike_by_year['2026'];
   $('truckkv').innerHTML=`<span>Normal month of take-home</span><b>${usd(nm)}</b><span>Bad month: below</span><b>${usd(.75*nm)}</b><span>Protection budget (5%)</span><b>${usd(bud)}/mo</b>`;
   $('plan').innerHTML=`<h3>Best plan: FuelGuard</h3>
-  <p>Every January, put <b>${usd(bud*12)}</b> into a ladder of Kalshi's yearly diesel contracts (<code>KXDIESELMAXY</code>), with strikes starting <b>${Math.round(d26*100)}¢ above January's price</b>. Payouts load a fuel card that pays the part of every fill-up above that price. Leftover cash comes back on 31 December.</p>
+  <p>Every January, FuelGuard buys a ladder of Kalshi's yearly diesel contracts (<code>KXDIESELMAXY</code>) for you, with strikes starting <b>${Math.round(d26*100)}¢ above January's price</b>. You repay it in 12 monthly instalments of <b>${usd(bud)}</b>, 10% APR interest included. Payouts load a fuel card that pays the part of every fill-up above that price. Leftover cash comes back on 31 December. The most you can lose in a year is those 12 payments.</p>
   <div class="kv"><span>Bad months, no hedge</span><b>${pct(n.bad25)}</b><span>Bad months, FuelGuard</span><b>${pct(g.bad25)}</b>
   <span>Worst 5% of months, no hedge</span><b>${usd(n.worst5*s)}</b><span>Worst 5% of months, FuelGuard</span><b>${usd(g.worst5*s)}</b>
   <span>Back per $1, 2001–2026</span><b>$${g.back_per_dollar.toFixed(2)}</b></div>
@@ -241,7 +241,7 @@ function savings(){const bal=D.savings.reserve_balance_end_of_year,ys=Object.key
   lineChart($('reserve'),{labels:ys,ymin:0,yfmt:v=>usd(v),shade:ys.map((y,i)=>SPIKES.has(+y)?i:-1).filter(i=>i>=0),series:[{name:'Reserve',color:V('--sav'),values:ys.map(y=>bal[y]*sc())}]});
   const r=D.robustness.resampled_years_share_fuelguard_better.save_reserve,fund=D.savings.fund_size,s=sc();
   $('savtxt').innerHTML=`<p><b>Saving year by year does nothing</b>: the money goes out as fast as it comes in (${pct(T.save_yearly.all.bad25)} bad months, same as no hedge).</p>
-  <p><b>A reserve needs years of calm.</b> Kept since 1996 it gets ${pct(T.save_reserve.all.bad25)} bad months, but it was drained in 2004, 2005, 2007, 2009 and 2011, built to ${usd(Math.max(...Object.values(bal))*s)} by 2020, and was empty again by 2026. Savings started two or five years before a spike did little or nothing in 2005, 2008 and 2022, which FuelGuard got through with no bad months. After the long calm before 2021 the reserve did better.</p>
+  <p><b>A reserve needs years of calm.</b> Kept since 1996 it gets ${pct(T.save_reserve.all.bad25)} bad months, but it was drained in 2004, 2005, 2007, 2009 and 2011, built to ${usd(Math.max(...Object.values(bal))*s)} by 2020, and was empty again by 2026. Savings started two or five years before a spike did little or nothing in 2005, 2008 and 2022, which FuelGuard got through with no bad months in 2005 and 2008 and one in 2022. After the long calm before 2021 the reserve did better.</p>
   <p><b>Overall it's a rough tie.</b> FuelGuard beat the reserve in ${Math.round(100*r.bad25)}% of resampled histories on bad months and ${Math.round(100*r.worst5)}% on the worst 5% of months. A capped fund never matched FuelGuard; the closest held ${usd(fund[6].dollars*s)} unused. FuelGuard protects from the first year and in back-to-back spikes; the reserve needs a head start.</p>`}
 
 function robust(){const RB=D.robustness,rs=RB.resampled_years_share_fuelguard_better,V2=RB.variations,tt=RB.train_test_split;

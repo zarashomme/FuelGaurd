@@ -105,13 +105,28 @@ def yearly_lump(df, pr, c, Y, t0, d):
     return at_budget(o, budget_year(c))
 
 
-def fuelguard(df, pr, c, Y, d):
+FG_PAY = "monthly"     # how the trucker pays FuelGuard: "monthly" (the product), "upfront", "accrual"
+
+
+def finance_factor(pay, apr=V.FINANCE_APR, n=12):
+    """Total the trucker repays per $1 of premium FuelGuard advances in January."""
+    if pay != "monthly" or apr <= 0:
+        return 1.0
+    r = apr / 12
+    return n * r / (1 - (1 + r) ** -n)
+
+
+def fuelguard(df, pr, c, Y, d, pay=None):
     """Yearly contracts bought in January, strikes from January + d, paid through the price-cap
-    fuel card (pays the pump price above January + d, anything left is cashed out in December)."""
+    fuel card (pays the pump price above January + d, anything left is cashed out in December).
+    FuelGuard pays Kalshi in January; the trucker repays in 12 monthly instalments at FINANCE_APR.
+    The ladder is sized so that everything the trucker pays, interest included, equals the budget."""
+    pay = pay or FG_PAY
     t0 = df.index[df.index.year == Y][0]
     qt = V.quote(df, pr, t0, d, c["gal_wk"])
-    cov = budget_year(c) / (qt["cost"] + qt["fee"])
-    return V.run_cover(df, pr, c, rule=dict(kind="fixed", x=d), start_year=Y, end=f"{Y}-12-31", coverage=cov)
+    cov = budget_year(c) / ((qt["cost"] + qt["fee"]) * finance_factor(pay))
+    return V.run_cover(df, pr, c, rule=dict(kind="fixed", x=d), start_year=Y, end=f"{Y}-12-31", coverage=cov,
+                       pay=pay)
 
 
 def ladder(df, pr, c, Y, market, width):
@@ -196,7 +211,7 @@ def simulate(raw, c=T, price_mult=1.0, extras=True):
 # ---------------------------------------------------------------- scoring
 
 def monthly(o):
-    cols = [k for k in ("unhedged", "hedged", "premium", "fees", "payout", "shortfall") if k in o]
+    cols = [k for k in ("unhedged", "hedged", "premium", "fees", "finance", "payout", "shortfall") if k in o]
     return o.groupby(o.index.to_period("M"))[cols].sum()
 
 
@@ -208,7 +223,7 @@ def score(o, normal):
     m = monthly(o)
     n = len(m)
     k = max(1, int(np.ceil(0.05 * n)))
-    spend = float((m.premium + m.fees).sum())
+    spend = float((m.premium + m.fees + (m.finance if "finance" in m else 0.0)).sum())
     paid = float(m.payout.sum())
     r = dict(months=n, avg=float(m.hedged.mean()), worst=float(m.hedged.min()),
              worst5=float(m.hedged.nsmallest(k).mean()), spend_month=spend / n,
@@ -372,7 +387,7 @@ def main():
     plat = {}
     for k in ("none", "monthly", "sept", "fuelguard", "save_reserve", "surcharge"):
         plat[k] = {str(y): [round(float(v)) for v in monthly(R[k][y]).hedged] for y in R[k]}
-    fgm = {str(y): dict(cost=round(float((R["fuelguard"][y].premium + R["fuelguard"][y].fees).sum())),
+    fgm = {str(y): dict(cost=round(float((R["fuelguard"][y].premium + R["fuelguard"][y].fees + R["fuelguard"][y].finance).sum())),
                         payout=round(float(R["fuelguard"][y].payout_raw.sum())),
                         card=[round(float(v)) for v in R["fuelguard"][y].card.groupby(R["fuelguard"][y].index.to_period("M")).last()])
            for y in R["fuelguard"]}

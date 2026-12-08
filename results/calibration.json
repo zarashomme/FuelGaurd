@@ -117,7 +117,7 @@
    "mean_spread": 0.07806051202482545,
    "median_markup": 0.02,
    "mean_abs_model_err": 0.06367571633393032,
-   "corr_model_market": 0.8957351296173117,
+   "corr_model_market": 0.8957351296173119,
    "first": "2024-04-02",
    "last": "2026-12-02"
   },
@@ -128,7 +128,7 @@
    "mean_spread": 0.09561983471074378,
    "median_markup": 0.01218829516539441,
    "mean_abs_model_err": 0.09468740142577756,
-   "corr_model_market": 0.9332075061566893,
+   "corr_model_market": 0.9332075061566895,
    "first": "2026-08-04",
    "last": "2026-12-02"
   },
@@ -139,7 +139,7 @@
    "mean_spread": 0.13686985172981878,
    "median_markup": -0.007073791348600457,
    "mean_abs_model_err": 0.1776193769885685,
-   "corr_model_market": 0.7695890085403215,
+   "corr_model_market": 0.7695890085403211,
    "first": "2026-08-04",
    "last": "2026-12-02"
   },
@@ -150,7 +150,7 @@
    "mean_spread": 0.0641822541966427,
    "median_markup": 0.0182634730538922,
    "mean_abs_model_err": 0.11554393371530322,
-   "corr_model_market": 0.8900619302823572,
+   "corr_model_market": 0.890061930282357,
    "first": "2023-12-05",
    "last": "2026-12-02"
   },
@@ -172,7 +172,7 @@
    "mean_spread": 0.358,
    "median_markup": 0.14467065868263473,
    "mean_abs_model_err": 0.10459181636726549,
-   "corr_model_market": 0.8842782260538828,
+   "corr_model_market": 0.8842782260538836,
    "first": "2026-09-29",
    "last": "2026-12-02"
   }
@@ -208,5 +208,14 @@
    "market": 0.09786335227272729,
    "model": 0.09398379615293094
   }
+ },
+ "diesel_yearly_check": {
+  "quotes": 1167,
+  "strikes": 16,
+  "first": "2026-09-05",
+  "last": "2026-12-05",
+  "corr_model_market": 0.9105063124899475,
+  "median_ask_above_model": 0.009312977099236647,
+  "median_spread": 0.03
  }
 }

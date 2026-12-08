@@ -104,6 +104,17 @@ def main():
 
     # ---- robustness sweeps (each re-runs FuelGuard on the replay, strike start re-tuned walk-forward)
     rob = {}
+    # FuelGuard's one setting held fixed, in both test periods (the walk-forward picks among these)
+    keep = ("bad25", "worst5", "worst")
+    rob["strike_setting"] = {}
+    for d in K.STRIKES:
+        act = {Y: fg_year(df, pr, K.T, Y, d) for Y in yrs}
+        rob["strike_setting"][f"{d:.2f}"] = dict(
+            replay={m: v for m, v in frame_metrics(R[f"fg{d:.2f}"], EV, nm).items() if m in keep},
+            actual={m: v for m, v in frame_metrics(act, yrs, nm).items() if m in keep})
+    # the setting the same rule picks for 2027, from every year 1996-2026
+    sc = {d: K.score(K.cat(R[f"fg{d:.2f}"], K.YEARS), nm) for d in K.STRIKES}
+    out["pick_2027"] = max(K.STRIKES, key=lambda d: (-round(sc[d]["bad25"], 6), sc[d]["worst5"]))
     share0 = K.BUDGET_SHARE
     rob["budget"] = {}
     for b in (0.03, 0.04, 0.05, 0.06, 0.07, 0.08):

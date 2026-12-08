@@ -54,9 +54,14 @@ def main():
         fin = m.finance if "finance" in m else 0.0
         spend = float((m.premium + m.fees + fin).sum())
         cr = P.credit(R, k, yrs, nm)
+        # kalshi_paid: what the contracts paid (payback uses this); payout: what has reached the trucker so
+        # far (the rest of 2026's payouts is still on the card until 31 December); fuel_rise: take-home
+        # lost to diesel rising above each January's price
+        kalshi = float(o.payout_raw.sum()) if "payout_raw" in o and float(o.payout_raw.sum()) > 0 else float(m.payout.sum())
         out["total"][k] = dict(bad25=s["bad25"], bad_months=int((m.hedged < 0.75 * nm).sum()), months=len(m),
                                worst=s["worst"], worst5=s["worst5"], paid=spend, payout=float(m.payout.sum()),
-                               fuel_rise=float(m.shortfall.sum()),
+                               kalshi_paid=kalshi, card_left=float(o.card.iloc[-1]) if "card" in o else 0.0,
+                               fuel_rise=float(m.shortfall.sum()), payback=kalshi / float(m.shortfall.sum()),
                                borrowed=cr["borrowed"], interest=cr["interest"], months_in_debt=cr["months_in_debt"],
                                peak_debt=cr["peak_debt"], largest_payment=float((m.premium + m.fees + fin).max()))
         for Y in yrs:

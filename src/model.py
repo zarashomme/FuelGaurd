@@ -22,7 +22,7 @@ TRAIN_START = "2005-01-01"  # older weeks (1994-2004) are used for replay only, 
 TRAIN_END = "2021-12-31"
 TAU = 8.0  # weeks; decay time of a volatility burst
 # P(max over the period > K) = KAPPA x P(price at period end > K). A pure random walk gives 2;
-# fuel prices mean-revert, and 1,222 real Kalshi annual-max quotes (2026) are matched best by ~1.2.
+# fuel prices mean-revert, and real quotes on Kalshi's yearly diesel contract (Sep-Dec 2026) are matched best by ~1.2.
 KAPPA_MAX = 1.2
 HORIZONS = list(range(1, 9)) + [13, 26, 39, 52]
 PAIRS = {  # retail series -> wholesale driver

@@ -54,7 +54,7 @@ pr = P["practice"]
 yrs = sorted({int(y) for k in ("none", "fuelguard", "save_reserve") for y in pr[k]["credit"]["borrowed_by_year"]})
 fig, ax = plt.subplots(figsize=(3.5, 2.4))
 w = 0.27
-for i, (k, lbl, c) in enumerate((("none", "No cover", NONE), ("save_reserve", "Reserve since 1996", SAV),
+for i, (k, lbl, c) in enumerate((("none", "No cover", NONE), ("save_reserve", "Saving from 2001", SAV),
                                   ("fuelguard", "FuelGuard", FG))):
     b = pr[k]["credit"]["borrowed_by_year"]
     ax.bar(np.arange(len(yrs)) + (i - 1) * w, [b.get(str(y), 0) / 1000 for y in yrs], w, color=c, label=lbl)

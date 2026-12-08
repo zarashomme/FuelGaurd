@@ -30,7 +30,7 @@ def save(fig, name, rect=(0, 0, 1, 1)):
 # c1: the main comparison, same $269 a month
 rows = [("none", "No hedge", NONE), ("weekly", "Weekly contracts, renewed", KAL), ("monthly", "Monthly contracts, renewed", KAL),
         ("sept", "Yearly, bought in Sept (as listed)", KAL), ("jan_lump", "Yearly, January, lump sums", KAL),
-        ("save_yearly", "Savings, spent each year", SAV), ("save_reserve", "Savings reserve since 1996", SAV),
+        ("save_yearly", "Savings, spent each year", SAV), ("save_reserve", "Saving from 2001, kept", SAV),
         ("fuelguard", "FuelGuard (January + card)", FG), ("surcharge", "On-time surcharge (reference)", REF)]
 T = R["table"]
 fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.7), sharey=True)
@@ -91,9 +91,10 @@ fig, ax = plt.subplots(figsize=(3.4, 2.3))
 for s in R["meta"]["spike_years_all"]:
     ax.axvspan(s - 0.5, s + 0.5, color="#fde3d6", lw=0)
 ax.plot(yrs, [bal[str(y)] / 1000 for y in yrs], color=SAV, lw=2)
-ax.text(1996, 17.2, "spike years shaded", fontsize=6.5, color=INK2)
+ax.set_xlim(2000.5, 2026.5)
+ax.text(2001, 0.93 * max(bal.values()) / 1000, "spike years shaded", fontsize=6.5, color=INK2)
 ax.set_ylabel("Savings reserve at year end ($k)")
-ax.set_xlabel("Same $269 a month saved since 1996")
+ax.set_xlabel("Same $269 a month saved from 2001")
 save(fig, "c4_reserve")
 
 # c5: two spike years month by month

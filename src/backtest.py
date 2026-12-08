@@ -95,7 +95,7 @@ def contracts_per_strike(gallons, grid, coverage):
 
 def run_strategy(df, pricer, client, pump, strat, start="2006-01-01", end=None):
     """Return a weekly frame: profit, premium, fees, fair, payout for one client and strategy."""
-    c = client if isinstance(client, dict) else C.CLIENTS[client]
+    c = client
     prof, fuel = C.weekly_profit(c, df, pump)
     idx = df.index[(df.index >= start) & ((end is None) | (df.index <= (end or df.index[-1])))]
     out = pd.DataFrame(0.0, index=idx, columns=["premium", "fees", "fair", "payout", "contracts", "max_per_strike"])

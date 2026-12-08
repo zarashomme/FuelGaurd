@@ -1,54 +1,16 @@
-"""Client profiles and their weekly profit model.
+"""The trucker and their weekly take-home.
 
-CLIENTS     the four phase-1 screening profiles (placeholder cost levels).
-TRUCKERS    the focus client and its surcharge benchmark, calibrated on published data
-            (see TRUCKER_SOURCES). Phase 2 (study.py) uses these.
+TRUCKERS    the focus client (one truck, spot rates, no fuel surcharge) and its on-time-surcharge
+            reference, both built from published data (see TRUCKER_SOURCES).
 
-Weekly profit = revenue - non-fuel costs - gallons x pump price  (+ hedge payouts - premiums)
+Weekly take-home = revenue - non-fuel costs - gallons x pump price  (+ payouts - cost of cover)
 
-Revenue responds to fuel prices in three ways:
+Revenue responds to fuel prices in one of two ways:
+  spot        40% of a fuel rise reaches spot rates after 4 weeks (AP/DAT: 3-4 weeks; the share is an
+              assumption, tested at 0% and 60%). This is our customer.
   surcharge   DOE-style fuel surcharge: (index price 2 weeks ago - $1.25) / 6 mpg per loaded mile
-              (OPIS: surcharges lag pump prices by 1-2 weeks).
-  spot catch-up  a share of a fuel rise reaches spot rates after 4 weeks (proposal: 3-4 weeks).
-  none        gig platforms pay per trip; fuel is the driver's problem.
+              (OPIS: surcharges lag pump prices by 1-2 weeks). A reference our customer can't get.
 """
-
-CLIENTS = {
-    "oo_surcharge": dict(
-        label="Owner-operator, with fuel surcharge",
-        short="Trucker + surcharge",
-        fuel="diesel", index="diesel_us", gal_wk=400,
-        miles_wk=2600, loaded_share=0.80,
-        revenue_mode="surcharge", linehaul_per_mile=1.58,   # rate before surcharge
-        nonfuel_wk=2470,                                     # ~$0.95/mi ex-driver pay (ATRI-style)
-        pumps={"National avg": "diesel_us", "California": "diesel_ca", "Gulf Coast": "diesel_gulf",
-               "East Coast": "diesel_east"},
-    ),
-    "oo_nosurcharge": dict(
-        label="Owner-operator, no surcharge",
-        short="Trucker, no surcharge",
-        fuel="diesel", index="diesel_us", gal_wk=400,
-        miles_wk=2600, revenue_mode="spot", allin_per_mile=1.97,
-        catchup_share=0.40, catchup_lag=4, catchup_ref=3.70,
-        nonfuel_wk=2470,
-        pumps={"National avg": "diesel_us", "California": "diesel_ca", "Gulf Coast": "diesel_gulf",
-               "East Coast": "diesel_east"},
-    ),
-    "gig_full": dict(
-        label="Full-time gig driver (gasoline)",
-        short="Full-time gig",
-        fuel="gas", index="gas_tx", gal_wk=40,
-        revenue_mode="none", gross_wk=1150, nonfuel_wk=300,
-        pumps={"Texas": "gas_tx", "California": "gas_ca", "New York": "gas_ny", "Florida": "gas_fl"},
-    ),
-    "gig_part": dict(
-        label="Part-time gig driver (hybrid)",
-        short="Part-time hybrid",
-        fuel="gas", index="gas_tx", gal_wk=9,
-        revenue_mode="none", gross_wk=420, nonfuel_wk=110,
-        pumps={"Texas": "gas_tx", "California": "gas_ca", "New York": "gas_ny", "Florida": "gas_fl"},
-    ),
-}
 
 
 def weekly_profit(c, df, pump):
@@ -66,11 +28,11 @@ def weekly_profit(c, df, pump):
         catch = c["catchup_share"] * (idx.shift(lag) - c["catchup_ref"]) * c["gal_wk"]
         rev = c["miles_wk"] * c["allin_per_mile"] + catch
     else:
-        rev = c["gross_wk"] + 0 * P
+        raise ValueError(c["revenue_mode"])
     return (rev - c["nonfuel_wk"] - fuel).rename("profit"), fuel.rename("fuel")
 
 
-# ---------------------------------------------------------------- phase 2: the focus client
+# ---------------------------------------------------------------- the focus client
 # One owner-operator, calibrated so every level comes from a published figure.
 MILES_WK = 2000            # OOIDA: owner-operators average ~101,000-109,000 miles a year
 MPG = 6.5                  # UMTRI median heavy-duty fleet fuel economy

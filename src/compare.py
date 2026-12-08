@@ -1,12 +1,13 @@
-"""The FuelGuard study: one budget, every way of spending it, 31 years.
+"""The FuelGuard study: one budget, every way of spending it, 2001-2026.
 
-Question  With the same monthly budget, what is the best way for an owner-operator who cannot pass
-          fuel costs on to buy diesel protection? Does a smarter way of buying Kalshi's own contracts
-          beat buying them the way Kalshi lists them, and beat simply saving the money?
+Question  With the same monthly budget, does FuelGuard protect an owner-operator who cannot pass fuel
+          costs on better than buying Kalshi's contracts as listed, or simply saving the money?
 Trucker   the no-surcharge owner-operator in clients.py (308 gal/week, 2025 costs and income).
-Budget    5% of 2025 take-home, ~$269 a month. Every contract strategy spends exactly this much each
-          year, paid in equal weekly installments; savings puts the same amount aside each week.
-          Futures and an on-time surcharge cost nothing up front and are benchmarks only.
+Budget    5% of 2025 take-home, $269 a month. FuelGuard: the trucker repays the January purchase in 12
+          monthly instalments at 10% APR, interest included in the $269. Kalshi as listed: the same
+          yearly amount spread over the year's weeks. Savings: the same amount put aside each week,
+          starting the same day as FuelGuard (January 2001). Futures and an on-time surcharge cost
+          nothing up front and are references only.
 Years     every calendar year 1996-2026. Each year is replayed on today's trucker: the whole price
           history is rescaled so that January of that year sits at the 2025 average diesel price
           ($3.66). The year's price moves are real; only the level moves. (Without this, the
@@ -15,9 +16,11 @@ Tuning    FuelGuard has one setting, how far above January's price its strikes s
           is picked from earlier years only (walk-forward), by the headline measure (share of bad
           months, ties broken by the worst 5% of months). 1996-2000 are training only; results are
           reported for 2001-2026.
-Prices    the fair-value model (fitted on 2005-2021 only), plus the markup measured on real Kalshi
-          quotes, plus Kalshi's fee formula.
-Scoring   a bad month is take-home 15/20/25/30% below a normal 2025 month; the headline uses 25%.
+Prices    the fair-value model (fitted on 2005-2021, so in-sample for those replay years), plus the
+          markup measured on real Kalshi quotes, plus Kalshi's fee formula.
+Scoring   monthly take-home, every month put on an average-length (52/12-week) basis (see monthly()).
+          A bad month is 15/20/25/30% below a normal 2025 month; the headline uses 25%. A spike year
+          is one in which diesel rises 30%+ above its January price (see spike_years()).
 
 Writes results/compare.json.
 """
@@ -55,7 +58,7 @@ NAMES = {
     "jan_lump": "Yearly contract bought in January, paid as lump sums",
     "fuelguard": "FuelGuard: yearly contract bought in January, paid through the capped card",
     "save_yearly": "Savings, spent or cashed out each year",
-    "save_reserve": "Savings reserve kept since 1996",
+    "save_reserve": "Savings, $269 a month from January 2001 (same start as FuelGuard), kept year to year",
     "futures": "Futures price lock, right-sized, no margin calls (benchmark)",
     "futures_margin": "Futures price lock, right-sized, daily margin (benchmark)",
     "surcharge": "On-time fuel surcharge (reference)",
@@ -204,7 +207,7 @@ def simulate(raw, c=T, price_mult=1.0, extras=True):
                                loss=float(base.shortfall.sum()), loss_after=float(base.shortfall.loc[t0:].sum())))
     R = {k: v for k, v in R.items() if v}
     R["save_yearly"] = savings(R["none"], c, YEARS[0], carry=False)
-    R["save_reserve"] = savings(R["none"], c, YEARS[0], carry=True)
+    R["save_reserve"] = savings(R["none"], c, EVAL_FROM, carry=True)     # same start as FuelGuard
     return R, timing
 
 
@@ -283,7 +286,7 @@ def rnd(x):
     if isinstance(x, (list, tuple)):
         return [rnd(v) for v in x]
     if isinstance(x, (float, np.floating)):
-        return None if not np.isfinite(x) else (round(float(x), 4) if abs(x) < 10 else round(float(x)))
+        return None if not np.isfinite(x) else (round(float(x), 6) if abs(x) < 10 else round(float(x), 2))
     if isinstance(x, np.integer):
         return int(x)
     return x
@@ -352,10 +355,10 @@ def main():
     fg_all = score(cat(R["fuelguard"], EVAL), nm)
     fund = []
     for fy in FUND_YEARS:
-        s = score(cat(savings(R["none"], T, YEARS[0], cap=fy * budget_year(T)), EVAL), nm)
+        s = score(cat(savings(R["none"], T, EVAL_FROM, cap=fy * budget_year(T)), EVAL), nm)
         fund.append(dict(years_of_budget=fy, dollars=fy * budget_year(T), bad25=s["bad25"], worst5=s["worst5"],
                          matches_fuelguard=bool(s["bad25"] <= fg_all["bad25"] and s["worst5"] >= fg_all["worst5"])))
-    res = cat(R["save_reserve"], YEARS)
+    res = cat(R["save_reserve"], EVAL)
     balance = {int(y): float(v) for y, v in res.balance.groupby(res.index.year).last().items()}
     per_spike = []
     for Y in spike_years(R, nm, YEARS):
@@ -372,11 +375,11 @@ def main():
 
     # robustness
     rob = {}
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(1)        # same seed and draws as robust_extra.py, so the shares match
     rivals = ["none", "weekly", "monthly", "sept", "jan_lump", "save_yearly", "save_reserve"]
     by = {k: {y: monthly(R[k][y]) for y in EVAL} for k in ["fuelguard"] + rivals}
     wins = {r: [0, 0] for r in rivals}
-    NB = 2000
+    NB = 4000
     for _ in range(NB):
         ys = rng.choice(EVAL, len(EVAL))
         sc = {}

@@ -65,7 +65,8 @@ def main():
 
     # ---- 2 bootstrap intervals (multiplicative run)
     rng = np.random.default_rng(1)
-    by = {k: {y: K.monthly(R[k][y]) for y in K.EVAL} for k in ("none", "fuelguard", "save_reserve", "monthly", "sept")}
+    rivals = ("none", "weekly", "monthly", "sept", "jan_lump", "save_yearly", "save_reserve")
+    by = {k: {y: K.monthly(R[k][y]) for y in K.EVAL} for k in ("fuelguard",) + rivals}
     draws = {k: dict(bad=[], w5=[]) for k in by}
     diff = dict(vs_none_bad=[], vs_reserve_bad=[], vs_none_w5=[], vs_reserve_w5=[])
     for _ in range(4000):
@@ -80,8 +81,16 @@ def main():
         diff["vs_none_w5"].append(sc["fuelguard"][1] - sc["none"][1])
         diff["vs_reserve_w5"].append(sc["fuelguard"][1] - sc["save_reserve"][1])
     q = lambda a: [float(np.percentile(a, 5)), float(np.median(a)), float(np.percentile(a, 95))]
+    # share of the same resampled histories in which FuelGuard does better / ties / does worse
+    share = {}
+    for r in rivals:
+        fb, rb = np.array(draws["fuelguard"]["bad"]), np.array(draws[r]["bad"])
+        fw, rw = np.array(draws["fuelguard"]["w5"]), np.array(draws[r]["w5"])
+        share[r] = dict(bad25=dict(better=float((fb < rb).mean()), tie=float(np.isclose(fb, rb).mean()),
+                                   worse=float((fb > rb + 1e-12).mean())),
+                        worst5_better=float((fw > rw).mean()))
     res["bootstrap_90pct"] = dict({k: dict(bad25=q(v["bad"]), worst5=q(v["w5"])) for k, v in draws.items()},
-                                  differences={k: q(v) for k, v in diff.items()},
+                                  differences={k: q(v) for k, v in diff.items()}, share_fuelguard_better=share,
                                   note="5th, 50th, 95th percentile over 4,000 resampled 26-year histories")
 
     # ---- 3 severity trade-off

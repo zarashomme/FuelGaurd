@@ -230,7 +230,7 @@ def main():
     practice = {}
     for k, lbl in (("none", "No cover: absorb it (most owner-operators)"),
                    ("save_yearly", "Set the money aside, spend it within the year"),
-                   ("save_reserve", "Savings reserve kept since 1996"),
+                   ("save_reserve", "Save the same $269 a month from 2001 (same start as FuelGuard)"),
                    ("fuelguard", "FuelGuard")):
         practice[k] = dict(name=lbl, all=brief(sc(R, k, EV, nm)), spike=brief(sc(R, k, spikes, nm)),
                            credit=credit(R, k, EV, nm))
@@ -311,6 +311,11 @@ def main():
                          floor=FLOOR, card_apr=CARD_APR, live_on=LIVE_ON),
                iterations=dict(none=none, steps=iters), practice=practice, futures=futures, term_sheet=term,
                kalshi=kalshi_market(), quote_2027=quote_2027(K.budget_year(K.T) / 12))
+    # market capacity: truckers served if FuelGuard takes 10% or 25% of a strike's 2026 traded volume
+    med = out["kalshi"]["yearly_diesel"]["median_strike_volume"]
+    for l in out["quote_2027"]["ladders"]:
+        l["truckers_at_10pct_of_volume"] = 0.10 * med / l["contracts_per_strike"]
+        l["truckers_at_25pct_of_volume"] = 0.25 * med / l["contracts_per_strike"]
     json.dump(K.rnd(out), open(os.path.join(ROOT, "results", "product.json"), "w"), indent=1)
     print("done", round(time.time() - t0), flush=True)
 

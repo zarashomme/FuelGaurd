@@ -1,7 +1,7 @@
 {
  "meta": {
   "generated": "2026-12-08",
-  "normal_month": 5377,
+  "normal_month": 5377.0,
   "spike_years": [
    2004,
    2005,
@@ -18,20 +18,20 @@
  "iterations": {
   "none": {
    "all": {
-    "bad25": 0.0482,
-    "bad15": 0.1093,
-    "worst5": 3573,
-    "worst": 2566,
-    "avg": 5149,
+    "bad25": 0.048232,
+    "bad15": 0.109325,
+    "worst5": 3573.42,
+    "worst": 2565.71,
+    "avg": 5149.38,
     "net_cost_month": 0.0,
     "back_per_dollar": null
    },
    "spike": {
-    "bad25": 0.1807,
-    "bad15": 0.4096,
-    "worst5": 3216,
-    "worst": 2566,
-    "avg": 4604,
+    "bad25": 0.180723,
+    "bad15": 0.409639,
+    "worst5": 3216.02,
+    "worst": 2565.71,
+    "avg": 4604.37,
     "net_cost_month": 0.0,
     "back_per_dollar": null
    }
@@ -41,154 +41,154 @@
     "key": "weekly",
     "step": "v0  Kalshi as listed: weekly diesel contracts, renewed every week",
     "all": {
-     "bad25": 0.0611,
-     "bad15": 0.1222,
-     "worst5": 3529,
-     "worst": 2749,
-     "avg": 5113,
-     "net_cost_month": 36,
-     "back_per_dollar": 0.8649
+     "bad25": 0.061093,
+     "bad15": 0.122186,
+     "worst5": 3528.63,
+     "worst": 2748.75,
+     "avg": 5112.94,
+     "net_cost_month": 36.44,
+     "back_per_dollar": 0.864899
     },
     "spike": {
-     "bad25": 0.2289,
-     "bad15": 0.4217,
-     "worst5": 3210,
-     "worst": 2749,
-     "avg": 4609,
-     "net_cost_month": -4.9807,
-     "back_per_dollar": 1.0183
+     "bad25": 0.228916,
+     "bad15": 0.421687,
+     "worst5": 3209.61,
+     "worst": 2748.75,
+     "avg": 4609.35,
+     "net_cost_month": -4.980672,
+     "back_per_dollar": 1.018305
     }
    },
    {
     "key": "monthly",
     "step": "v0  Kalshi as listed: monthly diesel contracts, renewed every month",
     "all": {
-     "bad25": 0.0643,
-     "bad15": 0.1672,
-     "worst5": 3372,
-     "worst": 2856,
-     "avg": 5062,
-     "net_cost_month": 87,
-     "back_per_dollar": 0.6777
+     "bad25": 0.064309,
+     "bad15": 0.167203,
+     "worst5": 3372.08,
+     "worst": 2856.06,
+     "avg": 5062.44,
+     "net_cost_month": 86.93,
+     "back_per_dollar": 0.677691
     },
     "spike": {
-     "bad25": 0.241,
-     "bad15": 0.4578,
-     "worst5": 2945,
-     "worst": 2856,
-     "avg": 4586,
-     "net_cost_month": 18,
-     "back_per_dollar": 0.933
+     "bad25": 0.240964,
+     "bad15": 0.457831,
+     "worst5": 2944.71,
+     "worst": 2856.06,
+     "avg": 4586.13,
+     "net_cost_month": 18.24,
+     "back_per_dollar": 0.932951
     }
    },
    {
     "key": "sept",
     "step": "v1  Kalshi's yearly contract, bought when listed (September)",
     "all": {
-     "bad25": 0.0579,
-     "bad15": 0.1736,
-     "worst5": 3476,
-     "worst": 2802,
-     "avg": 4966,
-     "net_cost_month": 183,
-     "back_per_dollar": 0.3199
+     "bad25": 0.057878,
+     "bad15": 0.173633,
+     "worst5": 3475.59,
+     "worst": 2801.71,
+     "avg": 4965.95,
+     "net_cost_month": 183.42,
+     "back_per_dollar": 0.319933
     },
     "spike": {
-     "bad25": 0.2169,
-     "bad15": 0.506,
-     "worst5": 3111,
-     "worst": 2802,
-     "avg": 4634,
-     "net_cost_month": -30,
-     "back_per_dollar": 1.1102
+     "bad25": 0.216867,
+     "bad15": 0.506024,
+     "worst5": 3110.59,
+     "worst": 2801.71,
+     "avg": 4634.35,
+     "net_cost_month": -29.98,
+     "back_per_dollar": 1.110183
     }
    },
    {
     "key": "jan_lump_upfront",
     "step": "v2  Same yearly contract bought in January; trucker pays it all upfront; lump payouts",
     "all": {
-     "bad25": 0.1029,
-     "bad15": 0.1479,
-     "worst5": 2099,
-     "worst": 1992,
-     "avg": 5131,
-     "net_cost_month": 18,
-     "back_per_dollar": 0.9326
+     "bad25": 0.102894,
+     "bad15": 0.14791,
+     "worst5": 2099.19,
+     "worst": 1992.38,
+     "avg": 5131.2,
+     "net_cost_month": 18.18,
+     "back_per_dollar": 0.932597
     },
     "spike": {
-     "bad25": 0.1566,
-     "bad15": 0.3253,
-     "worst5": 2083,
-     "worst": 1992,
-     "avg": 5256,
-     "net_cost_month": -651,
-     "back_per_dollar": 3.3944
+     "bad25": 0.156627,
+     "bad15": 0.325301,
+     "worst5": 2082.64,
+     "worst": 1992.38,
+     "avg": 5255.87,
+     "net_cost_month": -651.5,
+     "back_per_dollar": 3.394426
     }
    },
    {
     "key": "card_upfront_075",
     "step": "v3  + payouts delivered through the capped fuel card (strikes January + 75c)",
     "all": {
-     "bad25": 0.0836,
-     "bad15": 0.0868,
-     "worst5": 2100,
-     "worst": 1993,
-     "avg": 5128,
-     "net_cost_month": 21,
-     "back_per_dollar": 0.921
+     "bad25": 0.083601,
+     "bad15": 0.086817,
+     "worst5": 2099.91,
+     "worst": 1992.82,
+     "avg": 5128.08,
+     "net_cost_month": 21.3,
+     "back_per_dollar": 0.921009
     },
     "spike": {
-     "bad25": 0.0843,
-     "bad15": 0.0964,
-     "worst5": 2083,
-     "worst": 1993,
-     "avg": 5244,
-     "net_cost_month": -640,
-     "back_per_dollar": 3.3515
+     "bad25": 0.084337,
+     "bad15": 0.096386,
+     "worst5": 2083.37,
+     "worst": 1992.82,
+     "avg": 5244.01,
+     "net_cost_month": -639.64,
+     "back_per_dollar": 3.351493
     }
    },
    {
     "key": "card_upfront_tuned",
     "step": "v4  + strike start tuned each year on past years only (walk-forward)",
     "all": {
-     "bad25": 0.0868,
-     "bad15": 0.0997,
-     "worst5": 2100,
-     "worst": 1994,
-     "avg": 5177,
-     "net_cost_month": -28,
-     "back_per_dollar": 1.1042
+     "bad25": 0.086817,
+     "bad15": 0.099678,
+     "worst5": 2100.07,
+     "worst": 1994.05,
+     "avg": 5177.47,
+     "net_cost_month": -28.09,
+     "back_per_dollar": 1.104173
     },
     "spike": {
-     "bad25": 0.0964,
-     "bad15": 0.1446,
-     "worst5": 2084,
-     "worst": 1994,
-     "avg": 5158,
-     "net_cost_month": -553,
-     "back_per_dollar": 3.0336
+     "bad25": 0.096386,
+     "bad15": 0.144578,
+     "worst5": 2083.61,
+     "worst": 1994.05,
+     "avg": 5157.57,
+     "net_cost_month": -553.19,
+     "back_per_dollar": 3.033643
     }
    },
    {
     "key": "fuelguard",
     "step": "v5  + FuelGuard advances the premium; trucker repays monthly at 10% APR (final)",
     "all": {
-     "bad25": 0.0032,
-     "bad15": 0.0225,
-     "worst5": 4502,
-     "worst": 3814,
-     "avg": 5174,
-     "net_cost_month": -24,
-     "back_per_dollar": 1.0907
+     "bad25": 0.003215,
+     "bad15": 0.022508,
+     "worst5": 4501.92,
+     "worst": 3813.69,
+     "avg": 5173.76,
+     "net_cost_month": -24.38,
+     "back_per_dollar": 1.090713
     },
     "spike": {
-     "bad25": 0.012,
-     "bad15": 0.0723,
-     "worst5": 4213,
-     "worst": 3814,
-     "avg": 5159,
-     "net_cost_month": -554,
-     "back_per_dollar": 3.0634
+     "bad25": 0.012048,
+     "bad15": 0.072289,
+     "worst5": 4212.58,
+     "worst": 3813.69,
+     "avg": 5158.85,
+     "net_cost_month": -554.48,
+     "back_per_dollar": 3.063396
     }
    }
   ]
@@ -197,156 +197,156 @@
   "none": {
    "name": "No cover: absorb it (most owner-operators)",
    "all": {
-    "bad25": 0.0482,
-    "bad15": 0.1093,
-    "worst5": 3573,
-    "worst": 2566,
-    "avg": 5149,
+    "bad25": 0.048232,
+    "bad15": 0.109325,
+    "worst5": 3573.42,
+    "worst": 2565.71,
+    "avg": 5149.38,
     "net_cost_month": 0.0,
     "back_per_dollar": null
    },
    "spike": {
-    "bad25": 0.1807,
-    "bad15": 0.4096,
-    "worst5": 3216,
-    "worst": 2566,
-    "avg": 4604,
+    "bad25": 0.180723,
+    "bad15": 0.409639,
+    "worst5": 3216.02,
+    "worst": 2565.71,
+    "avg": 4604.37,
     "net_cost_month": 0.0,
     "back_per_dollar": null
    },
    "credit": {
-    "borrowed": 7399,
-    "interest": 680,
-    "peak_debt": 5364,
+    "borrowed": 7398.92,
+    "interest": 680.01,
+    "peak_debt": 5364.43,
     "months_in_debt": 29,
-    "share_months_in_debt": 0.0932,
-    "debt_end": 5364,
+    "share_months_in_debt": 0.093248,
+    "debt_end": 5364.43,
     "borrowed_by_year": {
-     "2004": 159,
-     "2005": 777,
-     "2022": 1441,
-     "2026": 5022
+     "2004": 159.22,
+     "2005": 777.11,
+     "2022": 1440.76,
+     "2026": 5021.83
     }
    }
   },
   "save_yearly": {
    "name": "Set the money aside, spend it within the year",
    "all": {
-    "bad25": 0.0482,
-    "bad15": 0.1093,
-    "worst5": 3583,
-    "worst": 2566,
-    "avg": 5149,
+    "bad25": 0.048232,
+    "bad15": 0.109325,
+    "worst5": 3583.35,
+    "worst": 2565.71,
+    "avg": 5149.38,
     "net_cost_month": 0.0,
     "back_per_dollar": 1.0
    },
    "spike": {
-    "bad25": 0.1807,
-    "bad15": 0.4096,
-    "worst5": 3216,
-    "worst": 2566,
-    "avg": 4604,
+    "bad25": 0.180723,
+    "bad15": 0.409639,
+    "worst5": 3216.02,
+    "worst": 2565.71,
+    "avg": 4604.37,
     "net_cost_month": -0.0,
     "back_per_dollar": 1.0
    },
    "credit": {
-    "borrowed": 7240,
-    "interest": 682,
-    "peak_debt": 5216,
+    "borrowed": 7240.15,
+    "interest": 682.31,
+    "peak_debt": 5215.71,
     "months_in_debt": 31,
-    "share_months_in_debt": 0.0997,
-    "debt_end": 5216,
+    "share_months_in_debt": 0.099678,
+    "debt_end": 5215.71,
     "borrowed_by_year": {
-     "2004": 159,
-     "2005": 777,
-     "2022": 1409,
-     "2026": 4895
+     "2004": 159.22,
+     "2005": 777.11,
+     "2022": 1408.92,
+     "2026": 4894.9
     }
    }
   },
   "save_reserve": {
-   "name": "Savings reserve kept since 1996",
+   "name": "Save the same $269 a month from 2001 (same start as FuelGuard)",
    "all": {
-    "bad25": 0.0161,
-    "bad15": 0.0354,
-    "worst5": 4170,
-    "worst": 3071,
-    "avg": 5153,
-    "net_cost_month": -4.0382,
-    "back_per_dollar": 1.015
+    "bad25": 0.016077,
+    "bad15": 0.041801,
+    "worst5": 4124.77,
+    "worst": 3070.56,
+    "avg": 5149.38,
+    "net_cost_month": 0.0,
+    "back_per_dollar": 1.0
    },
    "spike": {
-    "bad25": 0.0602,
-    "bad15": 0.1325,
-    "worst5": 3452,
-    "worst": 3071,
-    "avg": 4967,
-    "net_cost_month": -363,
-    "back_per_dollar": 2.3451
+    "bad25": 0.060241,
+    "bad15": 0.156627,
+    "worst5": 3452.17,
+    "worst": 3070.56,
+    "avg": 4952.21,
+    "net_cost_month": -347.84,
+    "back_per_dollar": 2.289029
    },
    "credit": {
-    "borrowed": 2903,
-    "interest": 107,
-    "peak_debt": 2172,
+    "borrowed": 2902.92,
+    "interest": 106.55,
+    "peak_debt": 2172.15,
     "months_in_debt": 9,
-    "share_months_in_debt": 0.0289,
-    "debt_end": 2172,
+    "share_months_in_debt": 0.028939,
+    "debt_end": 2172.15,
     "borrowed_by_year": {
-     "2005": 777,
-     "2026": 2126
+     "2005": 777.11,
+     "2026": 2125.81
     }
    }
   },
   "fuelguard": {
    "name": "FuelGuard",
    "all": {
-    "bad25": 0.0032,
-    "bad15": 0.0225,
-    "worst5": 4502,
-    "worst": 3814,
-    "avg": 5174,
-    "net_cost_month": -24,
-    "back_per_dollar": 1.0907
+    "bad25": 0.003215,
+    "bad15": 0.022508,
+    "worst5": 4501.92,
+    "worst": 3813.69,
+    "avg": 5173.76,
+    "net_cost_month": -24.38,
+    "back_per_dollar": 1.090713
    },
    "spike": {
-    "bad25": 0.012,
-    "bad15": 0.0723,
-    "worst5": 4213,
-    "worst": 3814,
-    "avg": 5159,
-    "net_cost_month": -554,
-    "back_per_dollar": 3.0634
+    "bad25": 0.012048,
+    "bad15": 0.072289,
+    "worst5": 4212.58,
+    "worst": 3813.69,
+    "avg": 5158.85,
+    "net_cost_month": -554.48,
+    "back_per_dollar": 3.063396
    },
    "credit": {
-    "borrowed": 219,
-    "interest": 8.8501,
-    "peak_debt": 223,
+    "borrowed": 219.06,
+    "interest": 8.850066,
+    "peak_debt": 223.44,
     "months_in_debt": 2,
-    "share_months_in_debt": 0.0064,
+    "share_months_in_debt": 0.006431,
     "debt_end": 0.0,
     "borrowed_by_year": {
-     "2022": 219
+     "2022": 219.06
     }
    }
   },
   "reserve_head_start_bad25_in_spike_years": {
-   "0": 0.1861,
-   "1": 0.1613,
-   "2": 0.1353,
-   "3": 0.1223,
-   "5": 0.1104
+   "0": 0.186147,
+   "1": 0.161255,
+   "2": 0.135281,
+   "3": 0.122294,
+   "5": 0.11039
   },
-  "fuelguard_bad25_in_spike_years": 0.012,
+  "fuelguard_bad25_in_spike_years": 0.012048,
   "discount_card": {
    "note": "cents-off cards cut every fill-up by the same amount; they do not grow in a spike",
-   "value_month_at_30c": 400,
-   "largest_monthly_fuel_rise": 2605
+   "value_month_at_30c": 400.4,
+   "largest_monthly_fuel_rise": 2604.51
   }
  },
  "futures": {
   "contract_gallons": 42000,
   "truck_gallons_year": 16016,
-  "contract_in_truck_years": 2.6224,
+  "contract_in_truck_years": 2.622378,
   "initial_margin_range": [
    14026,
    27662
@@ -354,115 +354,115 @@
   "right_sized_with_buffer": [
    {
     "buffer": 0,
-    "bad25": 0.0836,
-    "bad15": 0.119,
-    "worst5": 1440,
-    "worst": -3117,
-    "avg": 5439,
-    "net_cost_month": -290,
-    "back_per_dollar": 55
+    "bad25": 0.083601,
+    "bad15": 0.118971,
+    "worst5": 1439.54,
+    "worst": -3116.83,
+    "avg": 5439.01,
+    "net_cost_month": -289.63,
+    "back_per_dollar": 55.04
    },
    {
     "buffer": 2500,
-    "bad25": 0.0482,
-    "bad15": 0.0579,
-    "worst5": 2589,
-    "worst": -3126,
-    "avg": 5431,
-    "net_cost_month": -290,
-    "back_per_dollar": 55
+    "bad25": 0.048232,
+    "bad15": 0.057878,
+    "worst5": 2588.72,
+    "worst": -3126.45,
+    "avg": 5430.65,
+    "net_cost_month": -289.63,
+    "back_per_dollar": 55.04
    },
    {
     "buffer": 5000,
-    "bad25": 0.0161,
-    "bad15": 0.0289,
-    "worst5": 3528,
-    "worst": -3136,
-    "avg": 5422,
-    "net_cost_month": -290,
-    "back_per_dollar": 55
+    "bad25": 0.016077,
+    "bad15": 0.028939,
+    "worst5": 3528.23,
+    "worst": -3136.06,
+    "avg": 5422.29,
+    "net_cost_month": -289.63,
+    "back_per_dollar": 55.04
    },
    {
     "buffer": 10000,
-    "bad25": 0.0064,
-    "bad15": 0.0193,
-    "worst5": 4131,
-    "worst": 173,
-    "avg": 5406,
-    "net_cost_month": -290,
-    "back_per_dollar": 55
+    "bad25": 0.006431,
+    "bad15": 0.019293,
+    "worst5": 4130.84,
+    "worst": 172.59,
+    "avg": 5405.57,
+    "net_cost_month": -289.63,
+    "back_per_dollar": 55.04
    },
    {
     "buffer": 15000,
-    "bad25": 0.0032,
-    "bad15": 0.0225,
-    "worst5": 4389,
-    "worst": 1221,
-    "avg": 5389,
-    "net_cost_month": -290,
-    "back_per_dollar": 55
+    "bad25": 0.003215,
+    "bad15": 0.022508,
+    "worst5": 4388.81,
+    "worst": 1221.26,
+    "avg": 5388.85,
+    "net_cost_month": -289.63,
+    "back_per_dollar": 55.04
    },
    {
     "buffer": 20000,
     "bad25": 0.0,
-    "bad15": 0.0257,
-    "worst5": 4543,
-    "worst": 4202,
-    "avg": 5372,
-    "net_cost_month": -290,
-    "back_per_dollar": 55
+    "bad15": 0.025723,
+    "worst5": 4543.03,
+    "worst": 4201.85,
+    "avg": 5372.13,
+    "net_cost_month": -289.63,
+    "back_per_dollar": 55.04
    },
    {
     "buffer": 25000,
     "bad25": 0.0,
-    "bad15": 0.0257,
-    "worst5": 4525,
-    "worst": 4183,
-    "avg": 5355,
-    "net_cost_month": -290,
-    "back_per_dollar": 55
+    "bad15": 0.025723,
+    "worst5": 4525.32,
+    "worst": 4182.62,
+    "avg": 5355.41,
+    "net_cost_month": -289.63,
+    "back_per_dollar": 55.04
    },
    {
     "buffer": 30000,
     "bad25": 0.0,
-    "bad15": 0.0257,
-    "worst5": 4508,
-    "worst": 4163,
-    "avg": 5339,
-    "net_cost_month": -290,
-    "back_per_dollar": 55
+    "bad15": 0.025723,
+    "worst5": 4507.62,
+    "worst": 4163.39,
+    "avg": 5338.69,
+    "net_cost_month": -289.63,
+    "back_per_dollar": 55.04
    }
   ],
   "one_contract_one_truck": [
    {
     "buffer": 14026,
-    "bad25": 0.0804,
-    "bad15": 0.1543,
-    "worst5": -88,
-    "worst": -17683,
-    "avg": 5862,
-    "net_cost_month": -768,
-    "back_per_dollar": 144
+    "bad25": 0.080386,
+    "bad15": 0.154341,
+    "worst5": -87.6,
+    "worst": -17682.97,
+    "avg": 5862.0,
+    "net_cost_month": -768.22,
+    "back_per_dollar": 144.33
    },
    {
     "buffer": 27662,
-    "bad25": 0.0868,
-    "bad15": 0.1704,
-    "worst5": 1289,
-    "worst": -9408,
-    "avg": 5816,
-    "net_cost_month": -768,
-    "back_per_dollar": 144
+    "bad25": 0.086817,
+    "bad15": 0.170418,
+    "worst5": 1289.05,
+    "worst": -9408.05,
+    "avg": 5816.4,
+    "net_cost_month": -768.22,
+    "back_per_dollar": 144.33
    },
    {
     "buffer": 40000,
-    "bad25": 0.1061,
-    "bad15": 0.1865,
-    "worst5": 1889,
-    "worst": -5991,
-    "avg": 5775,
-    "net_cost_month": -768,
-    "back_per_dollar": 144
+    "bad25": 0.106109,
+    "bad15": 0.186495,
+    "worst5": 1888.58,
+    "worst": -5991.34,
+    "avg": 5775.14,
+    "net_cost_month": -768.22,
+    "back_per_dollar": 144.33
    }
   ],
   "buffer_to_match_fuelguard": 15000,
@@ -470,399 +470,399 @@
    {
     "trucks": 1,
     "gallons_year": 16016,
-    "hedge_ratio_one_contract": 2.6224
+    "hedge_ratio_one_contract": 2.622378
    },
    {
     "trucks": 2,
     "gallons_year": 32032,
-    "hedge_ratio_one_contract": 1.3112
+    "hedge_ratio_one_contract": 1.311189
    },
    {
     "trucks": 3,
     "gallons_year": 48048,
-    "hedge_ratio_one_contract": 0.8741
+    "hedge_ratio_one_contract": 0.874126
    },
    {
     "trucks": 4,
     "gallons_year": 64064,
-    "hedge_ratio_one_contract": 0.6556
+    "hedge_ratio_one_contract": 0.655594
    },
    {
     "trucks": 5,
     "gallons_year": 80080,
-    "hedge_ratio_one_contract": 0.5245
+    "hedge_ratio_one_contract": 0.524476
    }
   ],
   "fuelguard": {
-   "bad25": 0.0032,
-   "bad15": 0.0225,
-   "worst5": 4502,
-   "worst": 3814,
-   "avg": 5174,
-   "net_cost_month": -24,
-   "back_per_dollar": 1.0907
+   "bad25": 0.003215,
+   "bad15": 0.022508,
+   "worst5": 4501.92,
+   "worst": 3813.69,
+   "avg": 5173.76,
+   "net_cost_month": -24.38,
+   "back_per_dollar": 1.090713
   },
   "cash_yield": 0.04
  },
  "term_sheet": {
-  "budget_month": 269,
-  "kalshi_spend_year": 3048,
-  "interest_year": 168,
-  "advance_peak": 3059,
+  "budget_month": 268.85,
+  "kalshi_spend_year": 3047.66,
+  "interest_year": 167.59,
+  "advance_peak": 3058.68,
   "years": 26,
   "years_with_payout": 17,
   "spike_years_with_payout": 7,
   "spike_years": 7,
-  "payout_spike_avg": 9762,
-  "payout_calm_avg": 1203,
-  "net_spike_avg": 6576,
-  "net_calm_avg": -2023,
-  "worst_year_net": -3227,
+  "payout_spike_avg": 9762.29,
+  "payout_calm_avg": 1202.84,
+  "net_spike_avg": 6576.0,
+  "net_calm_avg": -2023.09,
+  "worst_year_net": -3226.68,
   "worst_year": 2013,
-  "best_year_net": 14452,
+  "best_year_net": 14451.77,
   "best_year": 2026,
-  "offset_spike": 0.6734,
-  "payback_all": 1.0908,
+  "offset_spike": 0.673446,
+  "payback_all": 1.090833,
   "by_year": [
    {
     "year": 2001,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3226,
+    "kalshi": 3057.48,
+    "interest": 168.13,
+    "paid_by_trucker": 3225.62,
     "received": 0.0,
-    "fuel_rise_cost": 149,
-    "contracts": 8088,
-    "net": -3226
+    "fuel_rise_cost": 149.32,
+    "contracts": 8088.0,
+    "net": -3225.62
    },
    {
     "year": 2002,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3059,
-    "interest": 168,
-    "paid_by_trucker": 3227,
-    "received": 3568,
-    "fuel_rise_cost": 5549,
-    "contracts": 7136,
-    "net": 341
+    "kalshi": 3058.68,
+    "interest": 168.2,
+    "paid_by_trucker": 3226.88,
+    "received": 3568.0,
+    "fuel_rise_cost": 5549.15,
+    "contracts": 7136.0,
+    "net": 341.12
    },
    {
     "year": 2003,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
-    "received": 2176,
-    "fuel_rise_cost": 1108,
-    "contracts": 8704,
-    "net": -1049
+    "kalshi": 3056.66,
+    "interest": 168.09,
+    "paid_by_trucker": 3224.74,
+    "received": 2176.0,
+    "fuel_rise_cost": 1108.35,
+    "contracts": 8704.0,
+    "net": -1048.74
    },
    {
     "year": 2004,
     "spike": true,
     "strike_start": 0.25,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
-    "received": 7007,
-    "fuel_rise_cost": 7799,
-    "contracts": 8008,
-    "net": 3782
+    "kalshi": 3056.56,
+    "interest": 168.08,
+    "paid_by_trucker": 3224.65,
+    "received": 7007.0,
+    "fuel_rise_cost": 7799.46,
+    "contracts": 8008.0,
+    "net": 3782.35
    },
    {
     "year": 2005,
     "spike": true,
     "strike_start": 0.25,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
-    "received": 10720,
-    "fuel_rise_cost": 8452,
-    "contracts": 10720,
-    "net": 7495
+    "kalshi": 3056.51,
+    "interest": 168.08,
+    "paid_by_trucker": 3224.59,
+    "received": 10720.0,
+    "fuel_rise_cost": 8451.55,
+    "contracts": 10720.0,
+    "net": 7495.41
    },
    {
     "year": 2006,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3058,
-    "interest": 168,
-    "paid_by_trucker": 3227,
-    "received": 2928,
-    "fuel_rise_cost": 4028,
-    "contracts": 7808,
-    "net": -299
+    "kalshi": 3058.41,
+    "interest": 168.18,
+    "paid_by_trucker": 3226.59,
+    "received": 2928.0,
+    "fuel_rise_cost": 4028.29,
+    "contracts": 7808.0,
+    "net": -298.59
    },
    {
     "year": 2007,
     "spike": true,
     "strike_start": 0.25,
-    "kalshi": 3056,
-    "interest": 168,
-    "paid_by_trucker": 3224,
-    "received": 6875,
-    "fuel_rise_cost": 5062,
-    "contracts": 11000,
-    "net": 3651
+    "kalshi": 3056.26,
+    "interest": 168.07,
+    "paid_by_trucker": 3224.33,
+    "received": 6875.0,
+    "fuel_rise_cost": 5061.66,
+    "contracts": 11000.0,
+    "net": 3650.67
    },
    {
     "year": 2008,
     "spike": true,
     "strike_start": 0.25,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3226,
-    "received": 7488,
-    "fuel_rise_cost": 6182,
-    "contracts": 9984,
-    "net": 4262
+    "kalshi": 3057.38,
+    "interest": 168.13,
+    "paid_by_trucker": 3225.5,
+    "received": 7488.0,
+    "fuel_rise_cost": 6182.21,
+    "contracts": 9984.0,
+    "net": 4262.5
    },
    {
     "year": 2009,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3058,
-    "interest": 168,
-    "paid_by_trucker": 3226,
-    "received": 2505,
-    "fuel_rise_cost": 4506,
-    "contracts": 6680,
-    "net": -721
+    "kalshi": 3058.18,
+    "interest": 168.17,
+    "paid_by_trucker": 3226.35,
+    "received": 2505.0,
+    "fuel_rise_cost": 4506.36,
+    "contracts": 6680.0,
+    "net": -721.35
    },
    {
     "year": 2010,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3226,
-    "received": 1920,
-    "fuel_rise_cost": 2716,
-    "contracts": 7680,
-    "net": -1306
+    "kalshi": 3057.43,
+    "interest": 168.13,
+    "paid_by_trucker": 3225.56,
+    "received": 1920.0,
+    "fuel_rise_cost": 2716.03,
+    "contracts": 7680.0,
+    "net": -1305.56
    },
    {
     "year": 2011,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3059,
-    "interest": 168,
-    "paid_by_trucker": 3227,
-    "received": 3597,
-    "fuel_rise_cost": 5598,
-    "contracts": 9592,
-    "net": 370
+    "kalshi": 3058.54,
+    "interest": 168.19,
+    "paid_by_trucker": 3226.73,
+    "received": 3597.0,
+    "fuel_rise_cost": 5598.43,
+    "contracts": 9592.0,
+    "net": 370.27
    },
    {
     "year": 2012,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3058,
-    "interest": 168,
-    "paid_by_trucker": 3226,
-    "received": 1152,
-    "fuel_rise_cost": 1994,
-    "contracts": 9216,
-    "net": -2074
+    "kalshi": 3057.92,
+    "interest": 168.16,
+    "paid_by_trucker": 3226.08,
+    "received": 1152.0,
+    "fuel_rise_cost": 1993.58,
+    "contracts": 9216.0,
+    "net": -2074.08
    },
    {
     "year": 2013,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3058,
-    "interest": 168,
-    "paid_by_trucker": 3227,
+    "kalshi": 3058.49,
+    "interest": 168.19,
+    "paid_by_trucker": 3226.68,
     "received": 0.0,
-    "fuel_rise_cost": 422,
-    "contracts": 9800,
-    "net": -3227
+    "fuel_rise_cost": 422.43,
+    "contracts": 9800.0,
+    "net": -3226.68
    },
    {
     "year": 2014,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
+    "kalshi": 3056.78,
+    "interest": 168.09,
+    "paid_by_trucker": 3224.87,
     "received": 0.0,
-    "fuel_rise_cost": 225,
-    "contracts": 10584,
-    "net": -3225
+    "fuel_rise_cost": 224.99,
+    "contracts": 10584.0,
+    "net": -3224.87
    },
    {
     "year": 2015,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3058,
-    "interest": 168,
-    "paid_by_trucker": 3226,
+    "kalshi": 3058.0,
+    "interest": 168.16,
+    "paid_by_trucker": 3226.16,
     "received": 0.0,
-    "fuel_rise_cost": 114,
-    "contracts": 12192,
-    "net": -3226
+    "fuel_rise_cost": 114.2,
+    "contracts": 12192.0,
+    "net": -3226.16
    },
    {
     "year": 2016,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3058,
-    "interest": 168,
-    "paid_by_trucker": 3226,
-    "received": 2886,
-    "fuel_rise_cost": 2948,
-    "contracts": 11544,
-    "net": -340
+    "kalshi": 3057.62,
+    "interest": 168.14,
+    "paid_by_trucker": 3225.76,
+    "received": 2886.0,
+    "fuel_rise_cost": 2948.36,
+    "contracts": 11544.0,
+    "net": -339.76
    },
    {
     "year": 2017,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3059,
-    "interest": 168,
-    "paid_by_trucker": 3227,
-    "received": 1100,
-    "fuel_rise_cost": 1483,
-    "contracts": 8800,
-    "net": -2127
+    "kalshi": 3058.56,
+    "interest": 168.19,
+    "paid_by_trucker": 3226.75,
+    "received": 1100.0,
+    "fuel_rise_cost": 1483.16,
+    "contracts": 8800.0,
+    "net": -2126.75
    },
    {
     "year": 2018,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3058,
-    "interest": 168,
-    "paid_by_trucker": 3227,
-    "received": 1022,
-    "fuel_rise_cost": 2540,
-    "contracts": 8176,
-    "net": -2205
+    "kalshi": 3058.38,
+    "interest": 168.18,
+    "paid_by_trucker": 3226.56,
+    "received": 1022.0,
+    "fuel_rise_cost": 2540.46,
+    "contracts": 8176.0,
+    "net": -2204.56
    },
    {
     "year": 2019,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
+    "kalshi": 3056.6,
+    "interest": 168.08,
+    "paid_by_trucker": 3224.68,
     "received": 0.0,
-    "fuel_rise_cost": 692,
-    "contracts": 11336,
-    "net": -3225
+    "fuel_rise_cost": 691.86,
+    "contracts": 11336.0,
+    "net": -3224.68
    },
    {
     "year": 2020,
     "spike": false,
     "strike_start": 0.25,
-    "kalshi": 3058,
-    "interest": 168,
-    "paid_by_trucker": 3226,
+    "kalshi": 3058.21,
+    "interest": 168.17,
+    "paid_by_trucker": 3226.39,
     "received": 0.0,
     "fuel_rise_cost": 0.0,
-    "contracts": 9536,
-    "net": -3226
+    "contracts": 9536.0,
+    "net": -3226.39
    },
    {
     "year": 2021,
     "spike": true,
     "strike_start": 0.25,
-    "kalshi": 3056,
-    "interest": 168,
-    "paid_by_trucker": 3224,
-    "received": 6294,
-    "fuel_rise_cost": 9638,
-    "contracts": 8392,
-    "net": 3070
+    "kalshi": 3055.88,
+    "interest": 168.05,
+    "paid_by_trucker": 3223.93,
+    "received": 6294.0,
+    "fuel_rise_cost": 9637.82,
+    "contracts": 8392.0,
+    "net": 3070.07
    },
    {
     "year": 2022,
     "spike": true,
     "strike_start": 0.5,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
-    "received": 12544,
-    "fuel_rise_cost": 13843,
-    "contracts": 12544,
-    "net": 9319
+    "kalshi": 3056.67,
+    "interest": 168.09,
+    "paid_by_trucker": 3224.76,
+    "received": 12544.0,
+    "fuel_rise_cost": 13842.86,
+    "contracts": 12544.0,
+    "net": 9319.24
    },
    {
     "year": 2023,
     "spike": false,
     "strike_start": 0.75,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
+    "kalshi": 3057.33,
+    "interest": 168.12,
+    "paid_by_trucker": 3225.45,
     "received": 0.0,
-    "fuel_rise_cost": 148,
-    "contracts": 14336,
-    "net": -3225
+    "fuel_rise_cost": 148.12,
+    "contracts": 14336.0,
+    "net": -3225.45
    },
    {
     "year": 2024,
     "spike": false,
     "strike_start": 0.75,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
+    "kalshi": 3057.24,
+    "interest": 168.12,
+    "paid_by_trucker": 3225.36,
     "received": 0.0,
-    "fuel_rise_cost": 681,
-    "contracts": 15656,
-    "net": -3225
+    "fuel_rise_cost": 680.79,
+    "contracts": 15656.0,
+    "net": -3225.36
    },
    {
     "year": 2025,
     "spike": false,
     "strike_start": 0.75,
-    "kalshi": 3057,
-    "interest": 168,
-    "paid_by_trucker": 3225,
+    "kalshi": 3057.35,
+    "interest": 168.13,
+    "paid_by_trucker": 3225.48,
     "received": 0.0,
-    "fuel_rise_cost": 1497,
-    "contracts": 15384,
-    "net": -3225
+    "fuel_rise_cost": 1496.71,
+    "contracts": 15384.0,
+    "net": -3225.48
    },
    {
     "year": 2026,
     "spike": true,
     "strike_start": 0.75,
-    "kalshi": 2802,
-    "interest": 154,
-    "paid_by_trucker": 2956,
-    "received": 17408,
-    "fuel_rise_cost": 17377,
-    "contracts": 17408,
-    "net": 14452
+    "kalshi": 2802.14,
+    "interest": 154.09,
+    "paid_by_trucker": 2956.23,
+    "received": 17408.0,
+    "fuel_rise_cost": 17377.36,
+    "contracts": 17408.0,
+    "net": 14451.77
    }
   ],
   "lender": {
-   "advance_avg": 3215,
+   "advance_avg": 3215.26,
    "years_payouts_cover_the_loan": 9,
-   "interest_income_year": 168,
+   "interest_income_year": 167.59,
    "apr": 0.1
   },
   "risk": {
    "bad25": [
-    0.0482,
-    0.0032
+    0.048232,
+    0.003215
    ],
    "worst5": [
-    3573,
-    4502
+    3573.42,
+    4501.92
    ],
    "worst": [
-    2566,
-    3814
+    2565.71,
+    3813.69
    ],
    "avg": [
-    5149,
-    5174
+    5149.38,
+    5173.76
    ],
    "bad15": [
-    0.1093,
-    0.0225
+    0.109325,
+    0.022508
    ],
    "labels": [
     "no cover",
@@ -877,133 +877,133 @@
     "name": "Diesel, monthly (2022 pilot)",
     "first_listed": "2022-10-20",
     "markets": 10,
-    "volume": 20583
+    "volume": 20583.0
    },
    {
     "series": "KXDIESEL",
     "name": "Diesel, weekly (2022 pilot)",
     "first_listed": "2022-10-20",
     "markets": 26,
-    "volume": 12142
+    "volume": 12142.0
    },
    {
     "series": "KXAAAGASMAX",
     "name": "Gas, yearly high",
     "first_listed": "2023-09-18",
     "markets": 20,
-    "volume": 2329910
+    "volume": 2329909.72
    },
    {
     "series": "KXAAAGASW",
     "name": "Gas, weekly",
     "first_listed": "2023-10-03",
     "markets": 1245,
-    "volume": 68260430
+    "volume": 68260429.92
    },
    {
     "series": "KXAAAGASM",
     "name": "Gas, monthly",
     "first_listed": "2023-12-01",
     "markets": 537,
-    "volume": 66277484
+    "volume": 66277484.2
    },
    {
     "series": "KXDIESELMON",
     "name": "Diesel, monthly",
     "first_listed": "2026-08-01",
     "markets": 119,
-    "volume": 1324057
+    "volume": 1324057.18
    },
    {
     "series": "KXDIESELW",
     "name": "Diesel, weekly",
     "first_listed": "2026-08-01",
     "markets": 509,
-    "volume": 3095407
+    "volume": 3095407.46
    },
    {
     "series": "KXAAAGASMAXM",
     "name": "Gas, monthly high",
     "first_listed": "2026-09-01",
     "markets": 53,
-    "volume": 539287
+    "volume": 539286.84
    },
    {
     "series": "KXDIESELMAXY",
     "name": "Diesel, yearly high",
     "first_listed": "2026-09-04",
     "markets": 16,
-    "volume": 318607
+    "volume": 318606.95
    },
    {
     "series": "KXAAAGASMTX",
     "name": "KXAAAGASMTX",
     "first_listed": "2026-09-23",
     "markets": 65,
-    "volume": 1018185
+    "volume": 1018184.53
    },
    {
     "series": "KXAAAGASDNY",
     "name": "KXAAAGASDNY",
     "first_listed": "2026-09-27",
     "markets": 816,
-    "volume": 1227861
+    "volume": 1227861.28
    },
    {
     "series": "KXAAAGASDTX",
     "name": "KXAAAGASDTX",
     "first_listed": "2026-09-27",
     "markets": 836,
-    "volume": 1115837
+    "volume": 1115837.35
    },
    {
     "series": "KXAAAGASDCA",
     "name": "KXAAAGASDCA",
     "first_listed": "2026-09-27",
     "markets": 748,
-    "volume": 1248713
+    "volume": 1248713.09
    },
    {
     "series": "KXAAAGASD",
     "name": "Gas, daily",
     "first_listed": "2026-09-27",
     "markets": 1211,
-    "volume": 34627061
+    "volume": 34627060.7
    },
    {
     "series": "KXAAAGASDFL",
     "name": "KXAAAGASDFL",
     "first_listed": "2026-09-27",
     "markets": 989,
-    "volume": 1665603
+    "volume": 1665603.38
    },
    {
     "series": "KXAAAGASCDFL",
     "name": "KXAAAGASCDFL",
     "first_listed": "2026-11-10",
     "markets": 125,
-    "volume": 64662
+    "volume": 64662.4
    },
    {
     "series": "KXAAAGASCDCA",
     "name": "KXAAAGASCDCA",
     "first_listed": "2026-11-10",
     "markets": 125,
-    "volume": 51272
+    "volume": 51271.82
    },
    {
     "series": "KXAAAGASCDTX",
     "name": "KXAAAGASCDTX",
     "first_listed": "2026-11-14",
     "markets": 105,
-    "volume": 48134
+    "volume": 48134.24
    },
    {
     "series": "KXAAAGASCDNY",
     "name": "KXAAAGASCDNY",
     "first_listed": "2026-11-14",
     "markets": 105,
-    "volume": 104804
+    "volume": 104804.43
    }
   ],
   "monthly_contracts": {
@@ -1125,43 +1125,43 @@
    },
    "2026-03": {
     "diesel": 0.0,
-    "gasoline": 2182
+    "gasoline": 2182.0
    },
    "2026-04": {
     "diesel": 0.0,
-    "gasoline": 40600
+    "gasoline": 40600.5
    },
    "2026-05": {
     "diesel": 0.0,
-    "gasoline": 325527
+    "gasoline": 325527.16
    },
    "2026-06": {
     "diesel": 0.0,
-    "gasoline": 504142
+    "gasoline": 504142.12
    },
    "2026-07": {
     "diesel": 0.0,
-    "gasoline": 358308
+    "gasoline": 358307.7
    },
    "2026-08": {
-    "diesel": 26,
-    "gasoline": 150610
+    "diesel": 26.0,
+    "gasoline": 150609.61
    },
    "2026-09": {
-    "diesel": 615886,
-    "gasoline": 2222034
+    "diesel": 615886.12,
+    "gasoline": 2222034.06
    },
    "2026-10": {
-    "diesel": 1090383,
-    "gasoline": 8730033
+    "diesel": 1090382.67,
+    "gasoline": 8730032.55
    },
    "2026-11": {
-    "diesel": 1954046,
-    "gasoline": 13459435
+    "diesel": 1954046.16,
+    "gasoline": 13459434.8
    },
    "2026-12": {
-    "diesel": 352034,
-    "gasoline": 1762731
+    "diesel": 352034.22,
+    "gasoline": 1762731.11
    }
   },
   "yearly_diesel": {
@@ -1169,123 +1169,123 @@
    "settles": "2026-12-31",
    "strikes": 16,
    "strike_grid": 0.2,
-   "total_volume": 318607,
-   "median_strike_volume": 19375,
-   "total_open_interest_peak": 121452,
+   "total_volume": 318606.95,
+   "median_strike_volume": 19374.9,
+   "total_open_interest_peak": 121451.81,
    "median_spread_live": 0.03,
-   "mean_spread_live": 0.0706,
+   "mean_spread_live": 0.070567,
    "per_strike": [
     {
      "strike": 6.0,
-     "volume": 5168,
+     "volume": 5168.05,
      "result": "yes",
      "open_interest_last": 0.0,
      "open_interest_peak": 0.0
     },
     {
      "strike": 6.2,
-     "volume": 3444,
+     "volume": 3444.29,
      "result": "yes",
      "open_interest_last": 0.0,
      "open_interest_peak": 0.0
     },
     {
      "strike": 6.4,
-     "volume": 10233,
+     "volume": 10232.99,
      "result": "yes",
      "open_interest_last": 0.0,
      "open_interest_peak": 0.0
     },
     {
      "strike": 6.6,
-     "volume": 30864,
+     "volume": 30863.79,
      "result": null,
-     "open_interest_last": 16230,
-     "open_interest_peak": 16340
+     "open_interest_last": 16230.5,
+     "open_interest_peak": 16339.87
     },
     {
      "strike": 6.8,
-     "volume": 30934,
+     "volume": 30934.05,
      "result": null,
-     "open_interest_last": 13285,
-     "open_interest_peak": 13592
+     "open_interest_last": 13285.04,
+     "open_interest_peak": 13592.2
     },
     {
      "strike": 7.0,
-     "volume": 18245,
+     "volume": 18244.91,
      "result": null,
-     "open_interest_last": 6835,
-     "open_interest_peak": 7525
+     "open_interest_last": 6834.51,
+     "open_interest_peak": 7524.72
     },
     {
      "strike": 7.2,
-     "volume": 22417,
+     "volume": 22417.19,
      "result": null,
-     "open_interest_last": 10721,
-     "open_interest_peak": 10721
+     "open_interest_last": 10721.25,
+     "open_interest_peak": 10721.25
     },
     {
      "strike": 7.4,
-     "volume": 43548,
+     "volume": 43547.63,
      "result": null,
-     "open_interest_last": 15008,
-     "open_interest_peak": 15008
+     "open_interest_last": 15007.5,
+     "open_interest_peak": 15007.5
     },
     {
      "strike": 7.6,
-     "volume": 20202,
+     "volume": 20202.3,
      "result": null,
-     "open_interest_last": 9021,
-     "open_interest_peak": 9021
+     "open_interest_last": 9021.39,
+     "open_interest_peak": 9021.39
     },
     {
      "strike": 7.8,
-     "volume": 10053,
+     "volume": 10052.83,
      "result": null,
-     "open_interest_last": 3755,
-     "open_interest_peak": 4076
+     "open_interest_last": 3754.71,
+     "open_interest_peak": 4075.7
     },
     {
      "strike": 8.0,
-     "volume": 25000,
+     "volume": 24999.93,
      "result": null,
-     "open_interest_last": 7824,
-     "open_interest_peak": 7824
+     "open_interest_last": 7824.23,
+     "open_interest_peak": 7824.23
     },
     {
      "strike": 8.2,
-     "volume": 18548,
+     "volume": 18547.5,
      "result": null,
-     "open_interest_last": 11262,
-     "open_interest_peak": 11263
+     "open_interest_last": 11262.42,
+     "open_interest_peak": 11263.42
     },
     {
      "strike": 8.4,
-     "volume": 12040,
+     "volume": 12039.64,
      "result": null,
-     "open_interest_last": 4702,
-     "open_interest_peak": 5088
+     "open_interest_last": 4702.44,
+     "open_interest_peak": 5087.72
     },
     {
      "strike": 8.6,
-     "volume": 25920,
+     "volume": 25919.99,
      "result": null,
-     "open_interest_last": 3763,
-     "open_interest_peak": 4904
+     "open_interest_last": 3763.35,
+     "open_interest_peak": 4903.57
     },
     {
      "strike": 8.8,
-     "volume": 23467,
+     "volume": 23466.74,
      "result": null,
-     "open_interest_last": 9884,
-     "open_interest_peak": 9884
+     "open_interest_last": 9884.46,
+     "open_interest_peak": 9884.46
     },
     {
      "strike": 9.0,
-     "volume": 18525,
+     "volume": 18525.12,
      "result": null,
-     "open_interest_last": 8458,
-     "open_interest_peak": 8458
+     "open_interest_last": 8457.53,
+     "open_interest_peak": 8457.53
     }
    ]
   }
@@ -1293,12 +1293,12 @@
  "quote_2027": {
   "as_of": "2026-11-30",
   "diesel_today": 5.474,
-  "vol_today": 0.3095,
-  "vol_median_since_1996": 0.0958,
+  "vol_today": 0.309546,
+  "vol_median_since_1996": 0.095774,
   "price_in_26_weeks": {
-   "0.05": 2.5264,
-   "0.5": 5.1272,
-   "0.95": 8.8458
+   "0.05": 2.526444,
+   "0.5": 5.127224,
+   "0.95": 8.84579
   },
   "ladders": [
    {
@@ -1334,16 +1334,18 @@
      0.366,
      0.35
     ],
-    "kalshi_cost": 2948,
-    "kalshi_fee": 111,
-    "advance": 3058,
-    "trucker_pays_month": 269,
-    "interest_year": 168,
-    "expected_payout_fair": 2808,
+    "kalshi_cost": 2947.91,
+    "kalshi_fee": 110.56,
+    "advance": 3058.47,
+    "trucker_pays_month": 268.89,
+    "interest_year": 168.19,
+    "expected_payout_fair": 2807.69,
     "max_payout": 6568,
-    "p_any_payout": 0.5389,
-    "months_of_card_at_p95": 1.5764,
-    "extra_fuel_cost_month_at_p95": 4500
+    "p_any_payout": 0.538931,
+    "months_of_card_at_p95": 1.576364,
+    "extra_fuel_cost_month_at_p95": 4500.22,
+    "truckers_at_10pct_of_volume": 2.359915,
+    "truckers_at_25pct_of_volume": 5.899787
    },
    {
     "start_above_today": 0.5,
@@ -1378,16 +1380,18 @@
      0.35,
      0.337
     ],
-    "kalshi_cost": 2940,
-    "kalshi_fee": 118,
-    "advance": 3057,
-    "trucker_pays_month": 269,
-    "interest_year": 168,
-    "expected_payout_fair": 2829,
+    "kalshi_cost": 2939.52,
+    "kalshi_fee": 117.65,
+    "advance": 3057.17,
+    "trucker_pays_month": 268.77,
+    "interest_year": 168.12,
+    "expected_payout_fair": 2829.13,
     "max_payout": 7056,
-    "p_any_payout": 0.5084,
-    "months_of_card_at_p95": 1.8409,
-    "extra_fuel_cost_month_at_p95": 4500
+    "p_any_payout": 0.508397,
+    "months_of_card_at_p95": 1.840912,
+    "extra_fuel_cost_month_at_p95": 4500.22,
+    "truckers_at_10pct_of_volume": 2.196701,
+    "truckers_at_25pct_of_volume": 5.491752
    },
    {
     "start_above_today": 0.75,
@@ -1422,16 +1426,18 @@
      0.314,
      0.302
     ],
-    "kalshi_cost": 2929,
-    "kalshi_fee": 129,
-    "advance": 3058,
-    "trucker_pays_month": 269,
-    "interest_year": 168,
-    "expected_payout_fair": 2849,
+    "kalshi_cost": 2929.21,
+    "kalshi_fee": 129.2,
+    "advance": 3058.41,
+    "trucker_pays_month": 268.88,
+    "interest_year": 168.18,
+    "expected_payout_fair": 2849.29,
     "max_payout": 8040,
-    "p_any_payout": 0.4336,
-    "months_of_card_at_p95": 2.2977,
-    "extra_fuel_cost_month_at_p95": 4500
+    "p_any_payout": 0.433588,
+    "months_of_card_at_p95": 2.297657,
+    "extra_fuel_cost_month_at_p95": 4500.22,
+    "truckers_at_10pct_of_volume": 1.927851,
+    "truckers_at_25pct_of_volume": 4.819627
    }
   ]
  }

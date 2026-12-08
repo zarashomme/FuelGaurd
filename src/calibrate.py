@@ -118,7 +118,16 @@ def summarize(cdf):
             y = (s.result == "yes").astype(float)
             out["brier"][g] = dict(n=int(len(s)), market=float(((s.mid - y) ** 2).mean()),
                                    model=float(((s.fair - y) ** 2).mean()))
-    # annual contracts priced with the diesel/gas markup if too few quotes of their own
+    # yearly contracts: diesel and gasoline yearly-high quotes are pooled into one markup ("annual"),
+    # which is the more expensive of the two (diesel alone has a lower median markup)
+    # the check on the one modelled input: every daily quote on the yearly diesel contract
+    a = cdf[cdf.series == "KXDIESELMAXY"]
+    out["diesel_yearly_check"] = dict(
+        quotes=int(len(a)), strikes=int(a.ticker.nunique()),
+        first=str(a.date.min().date()), last=str(a.date.max().date()),
+        corr_model_market=float(np.corrcoef(a.mid, a.fair)[0, 1]),
+        median_ask_above_model=float((a.ask - a.fair).median()),
+        median_spread=float((a.ask - a.bid).median()))
     return out
 
 

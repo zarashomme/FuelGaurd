@@ -14,6 +14,9 @@ import numpy as np
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(ROOT, "paper", "figures")
 M = json.load(open(os.path.join(ROOT, "results", "metrics.json")))
+S = json.load(open(os.path.join(ROOT, "results", "savings_fair.json")))
+M["replay"]["save_2001"] = S["replay_metrics_save_2001"]           # saving starts with the test, like FuelGuard
+M["actual_2022_2026"]["save_2022"] = S["actual"]["from_2022"]       # saving starts Jan 2022, like the check
 
 FG, KAL, SAV, NONE, REF = "#257de0", "#f47230", "#00b894", "#8a8a8a", "#c9c9c9"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -23,19 +26,20 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.edgec
 
 rows = [
     ("replay", "2001-2026 replay", [
-        ("none", "No cover", NONE), ("save_reserve", "Savings reserve since 1996 (best case)", SAV),
+        ("none", "No cover", NONE), ("save_2001", "Saving from 2001, kept 26 years", SAV),
         ("monthly", "Kalshi monthly, as listed", KAL), ("sept", "Kalshi yearly, bought Sept", KAL),
         ("fuelguard", "FuelGuard", FG),
         ("futures", "Ref: futures lock, no margin calls", REF), ("surcharge", "Ref: on-time surcharge", REF)]),
     ("actual_2022_2026", "Actual prices, 2022-Nov 2026", [
-        ("none", "No cover", NONE), ("monthly", "Kalshi monthly, as listed", KAL), ("fuelguard", "FuelGuard", FG)]),
+        ("none", "No cover", NONE), ("save_2022", "Saving from Jan 2022", SAV),
+        ("monthly", "Kalshi monthly, as listed", KAL), ("fuelguard", "FuelGuard", FG)]),
 ]
 metrics = [("bad25", "Bad-month rate, %\n(lower is better)", lambda v: f"{100 * v:.1f}%", 100),
            ("worst5", "Worst-5% month, $\n(higher is better)", lambda v: f"${v:,.0f}", 1),
            ("worst", "Worst month, $\n(higher is better)", lambda v: f"${v:,.0f}", 1)]
 
 fig, axes = plt.subplots(2, 3, figsize=(7.0, 4.1), sharey="row",
-                         gridspec_kw={"height_ratios": [7, 3.4]})
+                         gridspec_kw={"height_ratios": [7, 4.3]})
 for r, (key, title, strats) in enumerate(rows):
     ys = np.arange(len(strats))[::-1]
     for c, (mk, mlab, fmt, scale) in enumerate(metrics):

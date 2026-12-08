@@ -37,16 +37,26 @@ advances), or draw down savings.
 | Payouts | Real rules applied to real prices. They match the status of all 16 real 2026 strikes |
 | January purchase price | **Modelled.** The contract did not exist in January. We use a fair-value model fitted on 2005–2021, plus the median markup of real Kalshi asks, plus the fee. Against 1,222 real quotes the correlation is 0.91 and the median gap is 0.9¢ |
 
-## What owner-operators use today (from published sources; trucker interviews are the next step)
+## What owner-operators do today (evidence)
 
-| Tool | Why it isn't enough |
+No survey measures owner-operators' savings or borrowing directly. The closest evidence:
+
+| Finding | Source |
 |---|---|
-| Nothing (absorb it) | The main baseline: 6.4% bad months, 24% in spike years |
-| Fuel discount cards (often bundled with factoring) | A fixed number of cents off. 30¢ off is worth $400 a month, but the largest monthly fuel rise in our replay was $2,605. They complement FuelGuard and could deliver it |
-| Factoring fuel advances, credit cards | 1–5% per advance, or about 24% APR. Modelled as borrowing whenever take-home falls below 75% of normal |
-| Savings | Needs years of calm to build up, and back-to-back spikes drain it |
-| Futures | One NYMEX ULSD contract is 42,000 gal, which is 2.6 years of one truck's fuel, plus $14–28k of initial margin. In 2021 a brokered hedging program for small carriers (K-Ratio) collapsed |
-| Fuel surcharge | About 40% of owner-operators can't get one. Shown as a reference only |
+| Only **52%** of OOIDA members could add a fuel surcharge to their rates in 2024 (1,023 responses); 48% of 149 in 2023 | OOIDA Freight Rate Surveys 2024, 2023 |
+| **44%** of 644 carriers (mostly one-truck owner-operators) could not keep operating beyond 30 days if payments stopped | Truckstop/Bloomberg Intelligence Q2 2026 |
+| Factoring (selling invoices for cash now, average fee 3%): **28–36%** of OOIDA members with their own authority; **51–79%** in Truckstop's surveys | OOIDA 2022 member survey, 2023 FRS; Truckstop 2023 (n=500), Q2 2026 |
+| Factoring fuel advances cost 1–5% per advance | FreightWaves, Altline |
+| Among U.S. small firms under financial strain: 36% took on debt, 24% paid late, about half used personal funds or reserves | Federal Reserve Small Business Credit Survey 2026 (all industries) |
+| In the 2026 spike: pickier about loads, sold or parked trucks, skipped home time, added surcharges where possible, left the industry | AP (Nov 2026), OPIS (Jun 2026) |
+| 66% of 500 owner-operators look for fuel-efficient routes | Truckstop/Censuswide 2023 |
+| Hedging is almost absent: smallest NYMEX ULSD contract is 42,000 gal (2.6 truck-years) with $14–28k margin; K-Ratio's small-carrier program collapsed in 2021; newest small-fleet offer is a buying group (Jul 2026), not a price cap | CME/Barchart; FreightWaves; LRG GPO |
+
+**What this means for the baselines.**
+- The typical trucker is the "no cover" case: little cash, so they absorb the spike and borrow. Our credit model costs that borrowing at 24% APR.
+- The 25-year savings reserve is a **best case** for a disciplined minority.
+- FuelGuard beats the typical case and ties the best case.
+- **To verify:** trucker interviews and a short survey (next step).
 
 ## Results (2001–2026, $269 a month)
 
@@ -54,7 +64,7 @@ advances), or draw down savings.
 |---|---|---|---|---|---|
 | No cover | 6.4% | 24.1% | $3,505 | $8,606 | $772 |
 | Savings, spent each year | 6.4% | 24.1% | $3,507 | $8,574 | $813 |
-| Savings reserve kept since 1996 | 1.9% | 7.2% | $4,030 | $2,827 | $115 |
+| Savings reserve kept since 1996 (best case) | 1.9% | 7.2% | $4,030 | $2,827 | $115 |
 | Kalshi as listed (monthly, renewed) | 6.1% | 21.7% | $3,295 | – | – |
 | **FuelGuard** | **1.9%** | **7.2%** | **$3,956** | **$3,431** | **$93** |
 | *Reference: on-time surcharge* | 0.3% | 1.2% | $4,505 | – | – |
@@ -185,3 +195,4 @@ cd ../src && python build_platform.py                     # 9. platform -> docs/
 - Futures: [CME NY Harbor ULSD](https://www.cmegroup.com/misc/iframes/activetrader/etrade/products/energy/ny-harbor-ulsd-ho.html), [Barchart HO](https://www.barchart.com/futures/quotes/HO*0/profile); [K-Ratio collapse, FreightWaves](https://www.freightwaves.com/news/abrupt-closure-of-k-ratios-fuel-hedging-program-stuns-trucking-companies)
 - Kalshi: [commodities volume hits $400M in 7 months](https://news.kalshi.com/p/kalshi-commodities-trading-volume-400-million); Bürgi, Deng & Whelan, "Makers and Takers," UCD WP25/19
 - EIA weekly retail and daily spot prices; Kalshi public API
+- Owner-operator evidence: [OOIDA 2024 Freight Rate Survey](https://www.ooida.com/wp-content/uploads/2025/01/2024-Freight-Rate-Survey-Final-Report.pdf), [OOIDA 2023 Freight Rate Survey](https://www.ooida.com/wp-content/uploads/2024/02/2023-Freight-Rate-Survey-FINAL.pdf), [OOIDA 2022 Owner-Operator Survey](https://www.ooida.com/wp-content/uploads/2022/05/2022-Owner-Operator-Survey.pdf), [Truckstop Q2 2026 carrier survey](https://truckstop.com/blog/owner-operator-freight-market-outlook-q2-2026/), [Truckstop/Censuswide 2023](https://truckstop.com/press-releases/truckstop-survey-reveals-high-job-satisfaction-by-owner-operators-despite-industry-challenges/), [Fed SBCS 2026](https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2026/2026-report-on-employer-firms/2026-report-on-employer-firms.pdf), [Fuel Purchasing Alliance](https://www.transportationindustrynews.com/article/923657526-fuel-purchasing-alliance-launches-to-bring-actively-managed-fuel-procurement-to-small-and-mid-sized-fleets-lrg-gpo)

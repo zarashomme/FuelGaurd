@@ -29,133 +29,171 @@
 
 \begin{document}
 
-{\Large\bfseries FuelGuard: Diesel-Price Protection for Owner-Operators, Paid Monthly, Built on Kalshi's New Yearly Diesel Contract}\\[3pt]
+{\Large\bfseries FuelGuard: Diesel-Price Protection for the Truckers Who Can't Get It Anywhere Else}\\[3pt]
+{\large Built on Kalshi's new yearly diesel contract, paid for in monthly instalments}\\[3pt]
 {\small FuelGuard team (ECE/COS 473, group 14) \quad|\quad December 2026 \quad|\quad \url{https://github.com/zarashomme/FuelGaurd}}
 
 \vspace{4pt}
 \noindent\colorbox{fgbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
-\textbf{The gap.} About half of owner-operators cannot add a fuel surcharge, and 44\% of small carriers could not last 30 days without payments. Futures need 2.6 years of one truck's fuel and \$14--28k of margin. So when diesel spikes, these truckers absorb it and borrow.\\[2pt]
-\textbf{FuelGuard} turns Kalshi's new yearly diesel contract into a product they can afford. It brings three new things:
-\nov{(1) Early}: buy the year's protection in January, before spikes are priced in.
-\nov{(2) At the pump}: payouts land on a fuel card that pays the part of every fill-up above a cap.
-\nov{(3) Monthly}: FuelGuard advances the \$3,060 premium, and the trucker repays \textbf{\$269 a month} (5\% of take-home), not a January lump worth 57\% of a month's pay.\\[2pt]
-\textbf{In money terms, on actual prices, January 2022 to November 2026:} the trucker paid \$15,859 and got \$20,472 back, covering 63\% of a \$32,536 rise in fuel costs. Months they could not cover fell from 11 to 5, and credit borrowed from \$5,535 to \$3,546. Saving the same \$269 a month instead left 8 such months; paying the same cover in one January lump left 8, with three times the borrowing. Over a 26-year replay, bad months fell from 6.4\% to 1.9\%.\\[2pt]
-\textbf{The catch:} calm years cost \$169 a month net, at most \$3,227 a year, and long spikes can empty the card. Operators with about 3 trucks and \$20--40k of cash should use futures instead.}}
+\textbf{The short version.} Diesel hit a record \$6.53 in 2026, and the truckers hurt most are one-truck owner-operators. They have no fuel surcharge, are too small for futures, and have little cash to ride it out. Today they absorb the spike and borrow. FuelGuard gives them something they could not buy before: a fixed \textbf{\$269 a month} that caps what they pay at the pump when diesel spikes. It works by buying Kalshi's yearly diesel contracts in January and fronting the cost, so the trucker never pays a lump sum. In a 26-year replay, months the trucker can't cover fell from 6.4\% to 1.9\%. On actual 2022--2026 prices they fell from 11 to 5, and borrowing fell by a third. A savings account only matches it after 25 years of saving. FuelGuard does it from year one.}}
 
-\head{1\quad The customer and the gap}
-A one-truck owner-operator sells loads on the spot market at a rate per mile and burns about 308 gallons of diesel a week, 16,000 a year. Only \textbf{52\% of OOIDA members surveyed could add a fuel surcharge} to their rates \cite{frs}, and spot rates take 3--4 weeks to catch up with the pump. Few have a cushion: \textbf{44\% of small carriers could not operate past 30 days} if payments stopped, and 51--79\% sell their invoices for cash (factoring) \cite{cw,tsq2}. Price protection is out of reach. The smallest diesel futures contract is 2.6 years of one truck's fuel, with \$14,000--28,000 of initial margin \cite{cme}, and a brokered hedging program for small fleets collapsed in 2021 \cite{kratio}. In 2026 diesel hit a record \$6.53 \cite{ap}, and 221 small trucking companies had filed for bankruptcy by late October \cite{tt}.
-
-\head{2\quad The product: what FuelGuard adds to Kalshi}
-Kalshi, a CFTC-regulated exchange, listed its first yearly diesel contract in September 2026. Each contract pays \$1 if the national average diesel price goes above its strike at any time in the year. The buyer pays upfront and can lose no more than that: \textbf{no margin calls}. On its own, bought as listed, it barely helps a trucker (Section~4). FuelGuard sits between Kalshi and the trucker (Figure~\ref{fig:pipe}, top) and changes three things.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[font=\footnotesize, >=Stealth,
-  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=8.5mm},
-  stp/.style={draw=ink2, rounded corners=2pt, align=center, inner sep=2pt, text width=18.5mm, minimum height=11mm, font=\scriptsize},
-  lab/.style={font=\scriptsize, align=center, text=ink2}]
-\node[box, fill=kal!12, text width=30mm] (k) {\textbf{Kalshi}\\yearly diesel contract\\(\$1 if diesel tops strike)};
-\node[box, fill=fg!14, text width=33mm, right=28mm of k] (f) {\textbf{FuelGuard}\\buys an 8-strike ladder\\and advances the premium};
-\node[box, fill=fg!14, text width=26mm, right=31mm of f] (t) {\textbf{Trucker}\\one truck,\\no surcharge};
-\draw[->, thick] ([yshift=2mm]f.west) -- node[above, lab]{\nov{(1)} January: \$3,060} ([yshift=2mm]k.east);
-\draw[<-, thick] ([yshift=-2mm]f.west) -- node[below, lab]{payouts as diesel\\tops each strike} ([yshift=-2mm]k.east);
-\draw[->, thick] ([yshift=2mm]t.west) -- node[above, lab]{\nov{(3)} \$269 a month} ([yshift=2mm]f.east);
-\draw[<-, thick] ([yshift=-2mm]t.west) -- node[below, lab]{\nov{(2)} fuel card pays\\fill-ups above the cap} ([yshift=-2mm]f.east);
-\node[anchor=west, font=\bfseries\footnotesize] at ($(k.north west)+(0,0.42)$) {The product};
-\begin{scope}[yshift=-24mm]
-\node[anchor=west, font=\bfseries\footnotesize] at (-1.62,0.95) {The analysis (sections)};
-\node[stp, fill=kal!8] (s1) at (-0.35,0) {\textbf{1 Market}\\real contract rules, Kalshi API (\S3)};
-\node[stp, right=1.6mm of s1] (s2) {\textbf{2 Price}\\January price model vs 1,222 quotes (\S3)};
-\node[stp, right=1.6mm of s2] (s3) {\textbf{3 Trucker}\\built from published costs (\S3)};
-\node[stp, right=1.6mm of s3] (s4) {\textbf{4 Two tests}\\actual 2022--26; replay 2001--26 (\S3)};
-\node[stp, right=1.6mm of s4] (s5) {\textbf{5 Benchmarks}\\what else the trucker could do (\S3)};
-\node[stp, fill=fg!10, right=1.6mm of s5] (s6) {\textbf{6 Scorecard}\\trucker metrics in dollars (\S4--6)};
-\node[stp, right=1.6mm of s6] (s7) {\textbf{7 Stress}\\robustness, risks (\S6--7)};
-\node[stp, fill=fg!10, right=1.6mm of s7] (s8) {\textbf{8 Deploy}\\2027 price, rollout (\S8)};
-\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7,s7/s8} \draw[->] (\a) -- (\b);
-\end{scope}
-\end{tikzpicture}
-\caption{Top: how money moves. Bottom: the analysis, in the order of this paper.}
-\label{fig:pipe}
-\end{figure}
-
-\begin{itemize}[leftmargin=1.4em]
-\item \nov{(1) Early: buy in January.} Each January FuelGuard buys 8 yearly strikes, \$0.20 apart, starting a set distance above January's price (re-picked each year from past years only). Kalshi listed the 2026 contract in September, by which point the year's spike was priced in: bought then, the same cover returned 32\textcent{} per dollar.
-\item \nov{(2) At the pump: a capped fuel card.} Payouts go onto a fuel card that pays the part of every fill-up above the cap, until the balance runs out. Anything left on 31 December is paid in cash. The money arrives in the months fuel is dear, not as one cheque at year end.
-\item \nov{(3) Monthly: instalments, not a lump.} Buying direct, a trucker would pay about \$3,060 in January, 57\% of a normal month's take-home, which turns January into a bad month every year. FuelGuard pays Kalshi and the trucker repays 12 instalments at 10\% APR: \textbf{\$269 a month}, \$14 of it interest. The ladder is sized so that this equals 5\% of take-home.
+\head{1\quad The problem: diesel is squeezing the smallest truckers}
+2026 has been brutal for small trucking companies. Diesel passed \$6 in September, a record \$6.53, and in November it was still about 56\% above where it was before the war \cite{ap}. The stories behind those numbers are hard to read:
+\begin{itemize}
+\item Kevin Otto, who runs 16 flatbeds in Minnesota, had never charged a fuel surcharge. In September he added one to every job, rising from 5\% to 12.5\%, and called it ``a five-alarm fire'' \cite{ap}.
+\item David McKinney sold two of his 17 trucks in September to save cash: ``For the past four months, we have survived. We have not profited any money'' \cite{ap}.
+\item 221 small trucking companies had filed for bankruptcy by late October \cite{tt}.
 \end{itemize}
+Those are small fleets. A one-truck owner-operator has even less room. They sell loads one at a time on the spot market, so when diesel jumps they pay the new price at the pump straight away. Rates take 3--4 weeks to catch up, and the cheque can take 30--90 days to arrive \cite{ap}. At 308 gallons a week, every \$1 rise in diesel costs our trucker about \$1,300 a month.
 
-\textbf{Each change fixes a failure of the one before} (Figure~\ref{fig:iter}). Buying in January but paying upfront is \emph{worse} than no cover (11.6\% bad months): the lump does the damage. Adding the card cuts spike-year bad months from 20.5\% to 8.4\%. Adding instalments takes all years to 1.9\%.
+\textbf{Why they need protection, and why they can't get it.} Bigger operators have three tools. Our customer has none of them:
+\begin{itemize}
+\item \emph{A fuel surcharge.} Only about half of OOIDA members surveyed could add one to their rates \cite{frs}.
+\item \emph{Futures.} The smallest diesel contract covers 2.6 years of one truck's fuel and needs \$14,000--28,000 of margin \cite{cme}. A brokered hedging program for small fleets collapsed in 2021 \cite{kratio}.
+\item \emph{Cash reserves.} 44\% of small carriers could not keep going past 30 days if payments stopped \cite{tsq2}.
+\end{itemize}
+So most absorb the spike and borrow, often by selling their invoices for cash: 51--79\% of carriers in Truckstop's surveys do this (factoring) \cite{cw,tsq2}. The disciplined few save. That is the gap FuelGuard is built for: about half of owner-operators, protected by nothing but their next load.
 
-\begin{figure}[H]
-\centering\includegraphics[width=0.76\linewidth]{figures/p1_iterations.pdf}
-\caption{Building FuelGuard one change at a time, 2001--2026 replay, \$269 a month for every version. A bad month is take-home 25\% or more below normal. Dotted line: no cover.}
-\label{fig:iter}
-\end{figure}
-
-\needspace{8\baselineskip}\head{3\quad How we evaluate it: the pipeline}
-\textbf{1 Market.} We replay the real contract rules (Table~\ref{tab:kalshi}). Our payout rule matches the outcome of all 16 real 2026 strikes. Kalshi's fuel markets are young and growing: traded diesel contracts rose from 0.6 million in September 2026 to 2.0 million in November, and Kalshi reports \$400 million a month in commodity volume \cite{kalshinews}.
+\head{2\quad A new kind of market makes this possible}
+Until recently there was no fuel hedge small enough for one truck. That is changing. Kalshi, a CFTC-regulated exchange for event contracts, now lists diesel contracts that pay \$1 if a stated price event happens. A buyer can purchase a handful of contracts, pays upfront, and can never owe more: \textbf{no margin calls and no minimum size}. In September 2026 Kalshi listed its first \emph{yearly} diesel contract (KXDIESELMAXY), which pays \$1 if the national average diesel price goes above its strike at any time in the year. The market is young but growing fast: traded diesel contracts rose from 0.6 million in September to 2.0 million in November (Table~\ref{tab:kalshi}).
 
 \begin{table}[H]
 \small\centering
 \begin{tabular}{@{}p{0.27\linewidth}p{0.37\linewidth}p{0.32\linewidth}@{}}
 \toprule
-\multicolumn{3}{@{}l}{\textbf{Kalshi fuel markets} (Kalshi API, to 5 Dec 2026)} \\
+Kalshi fuel market (Kalshi API, to 5 Dec 2026) & Listed & Size \\
 \midrule
 Diesel weekly / monthly & 2022 pilot (36 markets); relaunched Aug 2026 & 628 markets, 4.4M contracts \\
 Gasoline weekly, monthly, daily & from Oct 2023 (daily from Sep 2026) & 169M contracts \\
-Gasoline yearly high & listed 18 Sep 2023, 5 Jan 2024, 5 Nov 2024 (for 2025), 24 Mar 2026 & 2026 contract: 2.3M contracts \\
-\textbf{Diesel yearly high} (KXDIESELMAXY) & \textbf{listed 4 Sep 2026} & 16 strikes, 318,607 contracts \\
-\midrule
-Pays & \multicolumn{2}{L{0.69\linewidth}}{\$1 if the AAA daily national average diesel price goes above the strike at any time in the year} \\
-Strikes; settles; fee & \multicolumn{2}{L{0.69\linewidth}}{every \$0.20; 31 December; $0.07 \times$ contracts $\times P(1-P)$, rounded up to the cent} \\
-Depth (2026 contract) & \multicolumn{2}{L{0.69\linewidth}}{median 19,375 contracts traded per strike; open interest peaked at 121,000; median spread 3\textcent} \\
+Gasoline yearly high & 18 Sep 2023, 5 Jan 2024, 5 Nov 2024 (for 2025), 24 Mar 2026 & 2026 contract: 2.3M contracts \\
+\textbf{Diesel yearly high} & \textbf{4 Sep 2026} & 16 strikes, 318,607 contracts; median spread 3\textcent \\
 \bottomrule
 \end{tabular}
-\caption{The market FuelGuard builds on. Yearly gasoline contracts have been listed before the year began (Nov 2024 for 2025), so a December listing for diesel is plausible.}
+\caption{Kalshi's fuel markets. Strikes are \$0.20 apart, contracts settle on 31 December, and the fee is $0.07\times$ contracts $\times P(1-P)$. The 2025 gasoline contract was listed in November 2024, so a December listing for diesel is realistic.}
 \label{tab:kalshi}
 \end{table}
 
-\textbf{2 Price.} The one input we cannot observe is the January price, because the contract did not exist then. We use a fair-value model fitted on 2005--2021 only, plus the median markup of real Kalshi asks over the model, plus Kalshi's fee. Against 1,222 real quotes on this contract, the model correlates at 0.91, and real asks sit a median 0.9\textcent{} above it.
+\head{3\quad Building FuelGuard around what truckers need}
+On its own, Kalshi's contract doesn't fit a trucker. We built FuelGuard by trying the simplest option first and fixing whatever failed for the trucker (Figure~\ref{fig:iter}):
+\begin{itemize}
+\item \textbf{Buy Kalshi's contracts as listed: barely helps.} Weekly and monthly contracts reset before a spike's worst months. The yearly contract went on sale in September, after 2026's spike was already priced in.
+\item \textbf{Fix 1, buy early: worse at first.} Buying the yearly contract in January means protection is bought before spikes are priced in. But a trucker buying direct pays about \$3,060 at once, 57\% of a normal month's take-home. That lump makes every January a bad month, so this version does worse than no cover (11.6\% bad months).
+\item \textbf{Fix 2, pay out at the pump.} A cheque in December doesn't help in July. Payouts go onto a fuel card that pays the part of every fill-up above a cap. Bad months in spike years fall from 20.5\% to 8.4\%.
+\item \textbf{Fix 3, monthly instalments: the final product.} FuelGuard pays Kalshi in January, and the trucker repays \textbf{\$269 a month} over 12 months at 10\% APR (\$14 a month of interest). This is 5\% of a normal month's take-home and removes the lump sum entirely. Bad months fall to 1.9\%.
+\end{itemize}
 
-\textbf{3 Trucker.} 2,000 miles a week \cite{ooida} at 6.5 mpg, ATRI's 2025 non-fuel costs \cite{atri}, and a spot rate that reproduces ATBS's 2025 average owner-operator income of \$64,524 \cite{atbs}. 40\% of a fuel rise reaches their rates after four weeks (tested 0--60\%). A normal month of take-home is \$5,377; a \textbf{bad month} is 25\% or more below that.
+\begin{figure}[H]
+\centering\includegraphics[width=0.76\linewidth]{figures/p1_iterations.pdf}
+\caption{Each version of FuelGuard and the trucker problem it fixed. 2001--2026 replay, \$269 a month for every version. A bad month is take-home 25\% or more below normal. Dotted line: no cover.}
+\label{fig:iter}
+\end{figure}
 
-\textbf{4 Two tests.} \emph{Recent years}: actual EIA diesel prices \cite{data}, January 2022 to November 2026 (59 months, spikes in 2022 and 2026). \emph{Long run}: every year 2001--2026 replayed with its price path rescaled so January sits at \$3.66, the 2025 average. The moves are real; only the level changes. This run has 7 spike years (2004, 2005, 2007, 2008, 2021, 2022, 2026); 1996--2000 are used for training only.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=8.5mm},
+  lab/.style={font=\scriptsize, align=center, text=ink2}]
+\node[box, fill=kal!12, text width=30mm] (k) {\textbf{Kalshi}\\yearly diesel contract\\(\$1 if diesel tops strike)};
+\node[box, fill=fg!14, text width=33mm, right=28mm of k] (f) {\textbf{FuelGuard}\\buys an 8-strike ladder\\and fronts the premium};
+\node[box, fill=fg!14, text width=26mm, right=31mm of f] (t) {\textbf{Trucker}\\one truck,\\no surcharge};
+\draw[->, thick] ([yshift=2mm]f.west) -- node[above, lab]{January: about \$3,060} ([yshift=2mm]k.east);
+\draw[<-, thick] ([yshift=-2mm]f.west) -- node[below, lab]{payouts as diesel\\tops each strike} ([yshift=-2mm]k.east);
+\draw[->, thick] ([yshift=2mm]t.west) -- node[above, lab]{\nov{\$269 a month}} ([yshift=2mm]f.east);
+\draw[<-, thick] ([yshift=-2mm]t.west) -- node[below, lab]{fuel card pays\\fill-ups above the cap} ([yshift=-2mm]f.east);
+\end{tikzpicture}
+\caption{How money moves in the final product.}
+\label{fig:pipe}
+\end{figure}
 
-\textbf{5 Benchmarks.} Every option that costs money gets the same \$269 a month.
-\emph{No cover, with credit}: what most truckers do today; any month below 75\% of normal is borrowed at 24\% APR and repaid from months above 90\%.
-\emph{Saving the same \$269 a month}: the do-it-yourself alternative, both realistically (started in January 2022) and as a theoretical best case (a reserve built since 1996).
-\emph{Kalshi as listed}: weekly, monthly or yearly contracts bought by the trucker, with no FuelGuard.
-\emph{Futures and an on-time surcharge}: traditional tools our customer cannot use, shown to place FuelGuard against them (Section~5).
+\needspace{8\baselineskip}\head{4\quad How we evaluate it}
+\textbf{The trucker.} Every metric compares the same trucker in the same months, with FuelGuard and without it. They own one truck, are paid spot rates and have no fuel surcharge:
+\begin{itemize}
+\item about 2,000 miles a week at 6.5 mpg, or 308 gallons \cite{ooida};
+\item non-fuel costs from ATRI's 2026 update \cite{atri};
+\item a spot rate set so their 2025 net income matches ATBS's owner-operator average of \$64,524 \cite{atbs};
+\item 40\% of a fuel rise reaching their rates after four weeks.
+\end{itemize}
+Diesel is the EIA weekly national retail price \cite{data}. The outcome is monthly take-home: revenue minus fuel, other costs and the cost of cover, plus payouts. A normal month is their 2025 average, \$5,377, with diesel at \$3.66.
 
-\textbf{6 Scorecard.} We score the product on the questions a trucker would ask (Table~\ref{tab:metrics}). The headline, fixed before testing, is the share of bad months.
+\textbf{Two tests, reported separately.}
+\begin{itemize}
+\item \emph{Main evaluation, a 2001--2026 replay.} Each year's real weekly price path, rescaled so January sits at today's price. That gives 26 years, including 7 spike years (2004, 2005, 2007, 2008, 2021, 2022, 2026). Strikes are picked using only earlier years.
+\item \emph{Real-world check, actual prices from January 2022 to November 2026.} No rescaling, and two real spikes.
+\end{itemize}
+One input is modelled: the January price of the yearly contract, which did not exist until September 2026. We check the model against 1,222 real quotes on the contract (correlation 0.91; real asks a median 0.9\textcent{} above it). Our payout rule matches the outcome of all 16 real 2026 strikes.
+
+\textbf{Metrics.} The three primary metrics ask whether FuelGuard protects; the six secondary ones ask what that protection costs and how much comes back (Table~\ref{tab:metrics}).
 
 \begin{table}[H]
 \footnotesize\centering
-\begin{tabular}{@{}L{0.30\linewidth}L{0.36\linewidth}L{0.29\linewidth}@{}}
+\begin{tabular}{@{}L{0.20\linewidth}L{0.40\linewidth}L{0.35\linewidth}@{}}
 \toprule
-A trucker asks & Metric & FuelGuard, 2001--2026 replay \\
+Metric & Definition & What it means for the trucker \\
 \midrule
-What do I pay each month? & instalment; share of normal take-home & \$269; 5.0\% \\
-What is the most I can lose in a year? & premium paid with no payout & \$3,227 (9 of 26 years) \\
-How much of a fuel spike does it cover? & payouts $\div$ rise in fuel cost; spike years after cost & 82\%; 60\% \\
-How often does it pay? & years with any payout & 17 of 26; all 7 spike years \\
-\textbf{How often can't I cover a month?} & \textbf{bad-month rate (headline)} & \textbf{1.9\% (no cover 6.4\%)} \\
-How bad are the worst months? & worst month; average of worst 5\% & \$2,566; \$3,956 \\
-Will I have to borrow? & credit at 24\% APR; months in debt & \$3,431; 8 (no cover \$8,606; 36) \\
+\multicolumn{3}{@{}l}{\textbf{Primary: protection} (each against no cover)} \\
+\textbf{Bad-month rate} (headline) & share of months with take-home 25\%+ below normal & how often they face a month they can't cover \\
+Worst month & lowest monthly take-home & the month most likely to sink a one-truck business \\
+Worst-5\% average & mean of the lowest 5\% of months & the bad tail, not just one unusual month \\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Also reported:} load paid above fair value (\$36 a month); variance cut (10\%, low because payouts arrive in lumps).} \\
+\multicolumn{3}{@{}l}{\textbf{Secondary: cost and efficiency}} \\
+Premium & (Kalshi premium + fees + financing) $\div$ months & the monthly bill, and its share of take-home \\
+Load & (premium $-$ model fair value of the contracts) $\div$ months & what they pay above expected payouts \\
+Net cost & (premium $-$ payouts) $\div$ months; calm years and all years & the long-run price, as with any insurance \\
+Payback & payouts $\div$ extra fuel cost above January's price & how much of a fuel spike comes back \\
+Hedge effectiveness & 1 $-$ variance of take-home with cover $\div$ without & how much month-to-month swing it removes; it penalises lump payouts \\
+Protection per dollar & worst-month (and worst-5\%) gain $\div$ monthly premium & how much protection each dollar buys \\
 \bottomrule
 \end{tabular}
-\caption{The scorecard: product metrics, framed as a trucker's questions.}
+\caption{The evaluation metrics.}
 \label{tab:metrics}
 \end{table}
 
-\needspace{8\baselineskip}\head{4\quad Results: FuelGuard against what the trucker could do instead}
-\textbf{Recent years, actual prices} (Table~\ref{tab:recent}). Over 2022--2026, FuelGuard paid the trucker back \$1.29 for every \$1 they paid, because the window held two spikes. It cut months they could not cover from 11 to 5, and borrowing by a third. In 2022 its payouts were \$10,440 and bad months fell from 6 to 1; in 2026, \$10,032 and 5 to 2. The two other ways to spend \$269 a month do worse:
+\textbf{Benchmarks.} Every option that costs money gets the same \$269 a month.
 \begin{itemize}
-\item \emph{Saving it} from 2022 left 8 bad months: four years of saving were gone by September 2026.
-\item \emph{Paying FuelGuard's cover as a January lump} got slightly more back (\$21,600), but every January fell to \$1,700--2,900 of take-home, and borrowing was three times FuelGuard's. The instalments are what make the cover affordable.
+\item \emph{No cover}: what most owner-operators do today. It is the baseline for every difference.
+\item \emph{Savings}: the stronger baseline, what a trucker could do today on their own. They put the same \$269 aside each month and draw on it in spikes. We test it two ways: started at the beginning of the test (realistic), and a reserve built since 1996 (a best case).
+\item \emph{Kalshi as listed}: the weekly and monthly ladders, and the yearly contract bought in September, all bought by the trucker without FuelGuard.
+\item \emph{References our customer can't use}: a futures price lock and an on-time surcharge. They show where FuelGuard stands against traditional finance (Section~6).
+\end{itemize}
+
+\needspace{10\baselineskip}\head{5\quad Results: what FuelGuard gives a trucker}
+\textbf{Main evaluation: 26 years} (Table~\ref{tab:main}, Figure~\ref{fig:compare}). FuelGuard cut bad months from 6.4\% to 1.9\%, and in spike years from 24\% to 7\%. Its worst-5\% month was \$430 better than no cover (90\% interval \$206--556, from 4,000 resampled histories). It cost \$269 a month, \$36 of which is load. Over the full history the trucker came out about even (net cost $-$\$8 a month); in calm years the cover cost \$169 a month. When fuel rose, payouts returned 82\% of the extra fuel cost. The same \$269 spent on Kalshi's contracts as listed did little: bad months stayed at 6.1--6.4\%, and the yearly contract bought in September returned only 26\% of the extra fuel cost.
+
+\begin{table}[H]
+\footnotesize\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+2001--2026 replay & Bad & Worst & Worst & Load & Net cost/mo & Payback & Hedge & Protection per \$ \\
+\$269 a month each & months & month & 5\% & /mo & all; calm & & eff. & worst; worst 5\% \\
+\midrule
+No cover & 6.4\% & \$2,368 & \$3,505 & -- & -- & -- & -- & -- \\
+Savings since 1996 (best case) & 1.9\% & \$2,834 & \$4,030 & -- & $-$\$4; \$127 & 81\% & 0.32 & 1.73; 1.94 \\
+Kalshi weekly, as listed & 6.1\% & \$2,551 & \$3,508 & \$11 & \$36; \$52 & 69\% & 0.05 & 0.68; 0.01 \\
+Kalshi monthly, as listed & 6.1\% & \$2,659 & \$3,295 & \$33 & \$87; \$112 & 54\% & $-$0.02 & 1.08; $-$0.78 \\
+Kalshi yearly, bought Sept & 6.4\% & \$2,566 & \$3,427 & \$104 & \$183; \$261 & 26\% & 0.01 & 0.73; $-$0.29 \\
+\textbf{FuelGuard} & \textbf{1.9\%} & \textbf{\$2,566} & \textbf{\$3,956} & \textbf{\$36} & \textbf{$-$\$8; \$169} & \textbf{82\%} & \textbf{0.10} & \textbf{0.73; 1.68} \\
+\midrule
+\emph{Ref: futures lock, no margin calls} & 0.6\% & \$3,958 & \$4,429 & & & & & \\
+\emph{Ref: on-time surcharge} & 0.3\% & \$4,020 & \$4,505 & & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Main evaluation. For savings, ``net cost'' is money set aside minus money drawn: it is the trucker's own money, with no load.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.84\linewidth]{figures/p5_compare.pdf}
+\caption{The three primary metrics in both tests. Dotted line: no cover. Grey bars are tools our customer can't use.}
+\label{fig:compare}
+\end{figure}
+
+\textbf{FuelGuard against saving.} Savings is the honest competitor: a trucker could put \$269 aside every month on their own. A reserve kept since 1996 ties FuelGuard on bad months (0.0 points apart, 90\% interval $-$1.9 to +1.9), and does somewhat better in the very worst months. But that saver needs a 25-year head start the customer doesn't have, and back-to-back spikes still drain it: the reserve was empty in 2005 and again in 2026. A reserve started in a spike year gave 24.5\% bad months in spike years, and one started 5 years earlier 12.1\%. FuelGuard gave 7.2\%. Long-standing savings are something an established operator builds; FuelGuard gives a new or cash-poor trucker that protection now.
+
+\textbf{Real-world check: 2022--2026 at actual prices} (Table~\ref{tab:recent}). The trucker paid \$15,859 into FuelGuard and got \$20,472 back, covering 63\% of a \$32,536 rise in fuel costs. Bad months fell from 11 to 5, and borrowing from \$5,535 to \$3,546. In 2022 payouts were \$10,440, and bad months fell from 6 to 1; in 2026 payouts were \$10,032, and bad months fell from 5 to 2. Two comparisons make the case for the design:
+\begin{itemize}
+\item \emph{Saving from 2022} left 8 bad months. Four years of saving were gone by September 2026.
+\item \emph{The same cover paid as a January lump} got slightly more back, but every January fell to \$1,700--2,900 of take-home, and borrowing was three times FuelGuard's. For a small trucker, the instalments are what make protection usable.
 \end{itemize}
 
 \begin{table}[H]
@@ -165,41 +203,30 @@ Will I have to borrow? & credit at 24\% APR; months in debt & \$3,431; 8 (no cov
 Jan 2022 -- Nov 2026, actual prices & No cover & Save \$269/mo & Kalshi monthly & Same cover, & \textbf{FuelGuard} \\
  & & from 2022 & as listed & paid upfront & \\
 \midrule
+Bad months, of 59 & 11 & 8 & 11 & 8 & \textbf{5} \\
+Worst month; worst 5\% & \$2,634; \$3,018 & \$2,634; \$3,018 & \$2,690; \$2,914 & \$1,691; \$1,927 & \textbf{\$2,365; \$2,908} \\
 Trucker paid (or saved) & -- & \$15,945 & \$16,131 & \$16,126 & \textbf{\$15,859} \\
 Paid back (savings: own money drawn) & -- & \$15,945 & \$11,624 & \$21,600 & \textbf{\$20,472} \\
-Share of the \$32,536 fuel-cost rise covered & 0\% & 49\% & 36\% & 66\% & \textbf{63\%} \\
+Payback: share of \$32,536 fuel-cost rise & 0\% & 49\% & 36\% & 66\% & \textbf{63\%} \\
 Largest single payment & -- & \$310 & \$850 & \$3,227 & \textbf{\$269} \\
-Bad months, of 59 & 11 & 8 & 11 & 8 & \textbf{5} \\
-Worst month & \$2,634 & \$2,634 & \$2,690 & \$1,691 & \textbf{\$2,365} \\
-Credit borrowed; interest & \$5,535; \$588 & \$4,350; \$515 & \$8,097; \$1,393 & \$11,078; \$712 & \textbf{\$3,546; \$131} \\
-Months in debt & 24 & 22 & 30 & 30 & \textbf{11} \\
+Borrowed at 24\% APR; months in debt & \$5,535; 24 & \$4,350; 22 & \$8,097; 30 & \$11,078; 30 & \textbf{\$3,546; 11} \\
 \bottomrule
 \end{tabular}
-\caption{Recent years in the trucker's money. ``Same cover, paid upfront'' is FuelGuard without the instalments.}
+\caption{Real-world check. ``Same cover, paid upfront'' is FuelGuard without the instalments.}
 \label{tab:recent}
 \end{table}
 
-\textbf{The long run} (Figure~\ref{fig:compare}). Over 26 replayed years FuelGuard cut bad months from 6.4\% to 1.9\%, and in spike years from 24\% to 7\%. Its worst-5\% month was \$430 better than no cover (90\% interval \$206--556, from 4,000 resampled histories). Credit borrowed fell from \$8,606 to \$3,431, and interest from \$772 to \$93. Kalshi's contracts bought as listed barely helped: weekly and monthly contracts reset before a spike's worst months, and the yearly contract bought in September is priced after the spike has begun.
+\textbf{Where it falls short.} FuelGuard makes bad months much rarer, but it does not raise the floor in a long spike. In 2021 and 2026 the card ran dry before prices peaked. On actual prices its worst month (September 2026, \$2,365) was \$269 below no cover's: the instalment, with nothing left on the card. That is why FuelGuard's protection per dollar on the single worst month is low, and it is the first thing we would fix (Section~8).
 
-\begin{figure}[H]
-\centering\includegraphics[width=0.84\linewidth]{figures/p5_compare.pdf}
-\caption{The three protection metrics, \$269 a month for every paid option. Dotted line: no cover. Grey bars are tools our customer cannot use (Section~5).}
-\label{fig:compare}
-\end{figure}
-
-\textbf{Against the best possible saver.} Only a reserve built for 25 years matched FuelGuard (1.9\% bad months each; the difference is 0.0 points, 90\% interval $-$1.9 to +1.9). That reserve is theoretical. It needs a head start the customer does not have: one started in a spike year gave 24.5\% bad months in spike years, and one started 5 years earlier 12.1\%, against FuelGuard's 7.2\%. Back-to-back spikes also drain it; it was empty in 2005 and again in 2026. FuelGuard gives the same protection from its first year.
-
-\textbf{Where it falls short.} FuelGuard makes bad months rarer but does not lift the worst month of a long spike. In 2021 and 2026 the card ran dry before prices peaked. On actual prices, its worst month (September 2026, \$2,365) was \$269 below no cover's: the instalment, with the card empty.
-
-\needspace{10\baselineskip}\head{5\quad Against traditional finance: who should use futures instead}
+\needspace{10\baselineskip}\head{6\quad Bigger operators: where futures win}
 \begin{minipage}[t]{0.40\linewidth}
 \vspace{0pt}\includegraphics[width=\linewidth]{figures/p3_futures.pdf}
-\captionof{figure}{A futures price lock beats FuelGuard only with cash on hand for margin calls.}
+\captionof{figure}{A futures lock beats FuelGuard only with cash on hand for margin calls.}
 \label{fig:fut}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.57\linewidth}
 \vspace{2pt}\small
-Futures are the standard hedge, and we include them to show where FuelGuard stands against traditional finance, not because our customer can use them. A price lock sized exactly to one truck needs about \textbf{\$5,000 of spare cash} for margin calls to match FuelGuard, and \$10,000 to reach 0.6\% bad months. With no cash buffer it gives 10.3\%, worse than no cover. That size does not exist anyway: one contract is 2.6 years of one truck's fuel. On one truck it gives 10--11\% bad months even with the full margin in hand.
+Futures are the traditional hedge. We include them as a reference point, not because our customer can use them. A price lock sized exactly to one truck needs about \textbf{\$5,000 of spare cash} for margin calls to match FuelGuard, and \$10,000 to reach 0.6\% bad months. Without that cash it does worse than no cover (10.3\%). And that exact size doesn't exist: one real contract is 2.6 years of one truck's fuel, which gives 10--11\% bad months even with the full margin in hand.
 
 \vspace{3pt}
 \footnotesize
@@ -207,119 +234,62 @@ Futures are the standard hedge, and we include them to show where FuelGuard stan
 \toprule
 Operator & Best tool \\
 \midrule
-1 truck, little spare cash (most owner-operators) & \textbf{FuelGuard}: no margin, no minimum size, known worst case \\
-1 truck, \$5--10k spare & FuelGuard: a right-sized lock would do better, but none exists \\
-About 3+ trucks, \$20--40k liquid & \textbf{Futures}: one contract hedges 87\% of their fuel; 0.6\% bad months with no premium \\
+1 truck, little spare cash (most owner-operators) & \textbf{FuelGuard}: no margin, no minimum size, worst case known upfront \\
+About 3+ trucks, \$20--40k of cash & \textbf{Futures}: one contract hedges 87\% of their fuel, with no premium \\
 \bottomrule
 \end{tabular}
 \end{minipage}
 
-\needspace{10\baselineskip}\head{6\quad Product scorecard and risks}
-\begin{table}[H]
-\footnotesize\centering
-\begin{tabular}{@{}L{0.27\linewidth}L{0.69\linewidth}@{}}
-\toprule
-\multicolumn{2}{@{}l}{\textbf{For the trucker} (2001--2026 replay)} \\
-\midrule
-Cost & \$269 a month, fixed (incl.\ \$14 interest); nothing upfront \\
-Spike year / calm year & average payout \$9,040 (net +\$5,854) / \$1,203 (net $-$\$2,023, i.e.\ \$169 a month) \\
-Back per \$1, all years & \$1.03 (modelled prices; expect less in a calm decade such as 2013--2020) \\
-\midrule
-\multicolumn{2}{@{}l}{\textbf{For FuelGuard the business, and for the market}} \\
-\midrule
-Capital and income per trucker & about \$3,060 advanced each January; \$168 a year of interest at 10\% APR \\
-Credit risk & payouts alone repay the advance in 9 of 26 years; otherwise it relies on the instalments \\
-Counterparty & Kalshi is fully collateralised and CFTC-regulated, unlike the brokered program that failed in 2021 \\
-Capacity today & about 900 contracts per strike per trucker: 2--5 truckers at 10--25\% of 2026 volume \\
-\bottomrule
-\end{tabular}
-\caption{The numbers we would put in front of a trucker or a partner.}
-\label{tab:term}
-\end{table}
-
-\begin{figure}[H]
-\centering\includegraphics[width=0.70\linewidth]{figures/p4_term.pdf}
-\caption{What the trucker paid and what Kalshi paid back, each replayed year. Spike years shaded.}
-\label{fig:term}
-\end{figure}
+\needspace{8\baselineskip}\head{7\quad Does it hold up?}
+FuelGuard beats no cover in every check in Table~\ref{tab:robust}. Each of the three fixes matters: take any one away and most of the gain disappears. Dropping any single spike year leaves FuelGuard at 1.0--2.0\% bad months (no cover 4.7--6.4\%). In 98.5--100\% of resampled histories it beats every as-listed Kalshi strategy.
 
 \begin{table}[H]
 \footnotesize\centering
-\begin{tabular}{@{}L{0.14\linewidth}L{0.42\linewidth}L{0.40\linewidth}@{}}
+\begin{tabular}{@{}L{0.42\linewidth}rr@{}}
 \toprule
-Risk & What happens & Response \\
+Bad months, 2001--2026 replay & No cover & \textbf{FuelGuard} \\
 \midrule
-Listing date & no 2027 contract yet; bought when listed in September, it barely helps (6.4\% bad months) & ask Kalshi to list each December, as it has for gasoline \\
-Long spikes & card empties; the worst month is not lifted & offer a larger card or wider ladder at a higher instalment \\
-Calm years & \$169 a month net cost; \$3,227 at most & known in advance; the trade-off stated upfront \\
-Contract price & 30\% dearer: bad months stay 1.9\%, mild bad months (15\% below normal) rise from 19\% to 26\% & record real January asks; long-shot strikes tend to be overpriced \cite{bdw} \\
-Region & contract tracks the national price; a California trucker's worst month is worse & sell first where pump prices track the national average \\
-Repayment & trucker stops paying instalments & take unpaid instalments from the card balance; partner with factors who see invoices \\
-Capacity & 2--5 truckers today & grows with the market: diesel volume tripled from Sep to Nov 2026 \\
+Base case (5\% budget, national pump, 308 gal/week) & 6.4\% & \textbf{1.9\%} \\
+Budget 3 / 4 / 6 / 7 / 8\% of take-home & 6.4\% & \textbf{1.9 / 1.3 / 1.3 / 0.6 / 0.6\%} \\
+Pump region: California / Gulf Coast / East Coast & 4.8 / 8.7 / 5.5\% & \textbf{1.9 / 2.6 / 1.3\%} \\
+Truck size: 200 / 400 gal a week & 6.4\% & \textbf{1.9\%} \\
+Payment: one January lump, not instalments & 6.4\% & 8.7\% \\
+Payout delivery: cash when contracts pay, not the card & 6.4\% & 4.8\% \\
+Purchase timing: only once a spike has started & 6.4\% & 7.4\% \\
+Contract prices 20\% cheaper / 30\% dearer than modelled & 6.4\% & \textbf{1.0 / 1.9\%} \\
+Rate pass-through 0\% / 60\% (base 40\%) & 13.8 / 2.6\% & \textbf{1.9 / 1.3\%} \\
+Tuned on 1996--2010, tested on 2011--2026 & 7.3\% & \textbf{4.2\%} \\
 \bottomrule
 \end{tabular}
-\caption{Risks, stated plainly.}
-\label{tab:risk}
-\end{table}
-
-\needspace{8\baselineskip}\head{7\quad Robustness}
-FuelGuard beats no cover in every check in Table~\ref{tab:robust}. The three novelties each matter: paying upfront, taking payouts as lump sums, or buying once a spike has started each undo most of the gain. Dropping any one spike year leaves FuelGuard at 1.0--2.0\% bad months (no cover 4.7--6.4\%). In 98.5--100\% of resampled histories it beats every as-listed Kalshi strategy.
-
-\begin{table}[H]
-\footnotesize\centering
-\begin{tabular}{@{}L{0.40\linewidth}rrr@{}}
-\toprule
-Bad months (25\% bar), 2001--2026 replay & No cover & Reserve since 1996 & \textbf{FuelGuard} \\
-\midrule
-Base case (5\% budget, national pump, 308 gal/week) & 6.4\% & 1.9\% & \textbf{1.9\%} \\
-Budget 3 / 4 / 6 / 7 / 8\% of take-home & 6.4\% & -- & \textbf{1.9 / 1.3 / 1.3 / 0.6 / 0.6\%} \\
-Truck 200 / 400 gal a week & 6.4\% & -- & \textbf{1.9\%} \\
-Pump: California / Gulf Coast / East Coast & 4.8 / 8.7 / 5.5\% & -- & \textbf{1.9 / 2.6 / 1.3\%} \\
-Without (3): premium paid upfront in January & 6.4\% & -- & 8.7\% \\
-Without (2): payouts as lump sums, no card & 6.4\% & -- & 4.8\% \\
-Without (1): bought only once a spike has started & 6.4\% & -- & 7.4\% \\
-Contract prices 20\% cheaper / 30\% dearer & 6.4\% & 1.9\% & \textbf{1.0 / 1.9\%} \\
-None of a fuel rise reaches rates (base 40\%) / 60\% does & 13.8 / 2.6\% & 9.3 / 0.0\% & \textbf{1.9 / 1.3\%} \\
-Past years shifted by dollars instead of scaled & 4.2\% & 0.0\% & \textbf{1.3\%} \\
-Tuned once on 1996--2010, tested on 2011--2026 & 7.3\% & 1.0\% & \textbf{4.2\%} \\
-\bottomrule
-\end{tabular}
-\caption{Robustness. The worst month moves unevenly with budget (\$2,566--3,678), because strikes come in 20\textcent{} steps.}
+\caption{Robustness. California's worst month gets worse with FuelGuard (\$1,546 to \$1,277), because the contract follows the national price, not California's.}
 \label{tab:robust}
 \end{table}
 
-\needspace{10\baselineskip}\head{8\quad Deployment: 2027 and the rollout}
-\textbf{Pricing 2027 today.} On 30 November 2026 diesel was \$5.47, and its volatility was 31\% a year, three times its 1996--2026 median. At the model's prices, \$269 a month buys strikes from \$6.00 to \$7.40, 882 contracts each, at asks of 56\textcent{} down to 34\textcent{}. The advance is \$3,057; the most the card can pay is \$7,056; the expected payout at fair value is \$2,829. Protection is dear when volatility is high: at the model's 95th-percentile price six months out (\$8.85), fuel would cost \$4,500 a month more, and the card would cover about two months of that.
-
-\textbf{Rollout.}
+\needspace{10\baselineskip}\head{8\quad Where FuelGuard goes next, and what it means for truckers}
+\textbf{2027 is the real test.} High prices aren't going away: EIA expects diesel to average \$5.03 in 2027 \cite{ap}, and at the end of November it was \$5.47, with volatility three times its 1996--2026 median. At our model's prices, \$269 a month would buy strikes from \$6.00 to \$7.40, 882 contracts each. FuelGuard would front \$3,057, and the card could pay out up to \$7,056. Protection is expensive when markets are this nervous. At a 95th-percentile price six months out (\$8.85), fuel would cost \$4,500 a month more, and the card would cover about two months of that. Our next steps:
 \begin{enumerate}[leftmargin=1.4em]
-\item \emph{December--January}: if Kalshi lists the 2027 contract, record its real January asks against our model, the one input we could not observe, and paper-trade the full product: instalments, card payments and settlement.
-\item \emph{Pilot}: 2--5 owner-operators, the most today's market can carry, through a fuel-card or factoring partner that already lends to them and already puts money at the pump. About \$15,000 of advances in total.
-\item \emph{Scale with the market}: each tenfold rise in strike volume serves about ten times as many truckers. Talking to owner-operators about price and trust comes first: our survey evidence cannot replace it.
+\item \emph{Test forward in 2027.} If Kalshi lists the 2027 contract by January, record its real January prices against our model, the one input we could not observe. Then run the whole product on paper through the year: instalments, card payments and settlement.
+\item \emph{Fix the long-spike gap.} Offer a bigger card or a wider ladder for a higher instalment, and test whether it raises the worst month without giving up the bad-month gains.
+\item \emph{Pilot with 2--5 truckers.} That is all today's market can carry (about 900 contracts per strike per trucker). Go through a fuel-card or factoring company: they already lend to these truckers and already put money at the pump. That means about \$15,000 of advances, earning \$168 a year in interest per trucker. In 9 of 26 years the payouts alone would have repaid the advance.
+\item \emph{Talk to truckers.} Ask about price, trust and whether \$269 is the right number. Our survey evidence can't replace that conversation.
+\item \emph{Grow with the market.} Each tenfold rise in strike volume serves about ten times as many truckers. Diesel volume on Kalshi tripled between September and November 2026. If Kalshi lists each year's contract in December, as it already did for 2025 gasoline, FuelGuard can scale with it.
 \end{enumerate}
 
-\head{9\quad Conclusion: what FuelGuard means in the real world}
-For an owner-operator with no surcharge and no cash cushion, a diesel spike today means debt, parked trucks or leaving the business. FuelGuard offers something they could not buy before: price protection for \textbf{\$269 a month}, with no margin calls, no minimum size and a worst case known in advance (\$3,227 a year). On actual 2022--2026 prices it paid back \$1.29 per \$1 and covered 63\% of the rise in fuel costs. It cut uncoverable months from 11 to 5 and borrowing by a third. Over 26 years it gave the protection of a 25-year savings reserve from the first year.
-
-The innovation is in the packaging, not the contract. Kalshi's diesel contract bought as listed barely helps. Bought in January, paid in instalments, and spent at the pump, it works. The instalments are the difference between a product a trucker can afford and one that makes every January a bad month.
-
-Two things still stand between this and real truckers. Kalshi needs to list each year's contract in December and grow deep enough to serve more than a handful of them. FuelGuard needs a larger card for long spikes, where it makes bad months rarer but does not lift the worst one. For operators large enough to post margin, futures remain the better tool. FuelGuard is for everyone below that line: about half of the owner-operators in the U.S.
+\textbf{What this means for truckers.} Hedging fuel has always been a big-company tool. It needed volume, margin and a long-standing balance sheet. Event-contract markets like Kalshi change that: protection can now be bought in small pieces, paid upfront, with no margin calls. Still, Kalshi's contracts bought as listed barely help a trucker, and the lump-sum cost puts them out of reach. FuelGuard's three fixes close the gap: buy in January, pay at the pump, and spread the cost into \$269 a month. The result is protection that an owner-operator with one truck, no surcharge and no savings can actually use this year. In our tests it cut the months they can't cover by about 70\%, cut what they had to borrow, and matched a 25-year savings habit from the first year. It won't save them from every month of a long spike, and calm years cost \$169 a month. But for the roughly half of owner-operators protected today by nothing but their next load, FuelGuard turns a new market into something they can count on.
 
 \vspace{-8pt}
 \renewcommand{\refname}{\large References}
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{-1.5pt}\setlength{\parsep}{0pt}
-\bibitem{ap} M.~Anderson, ``Small US trucking firms are scrambling to survive mounting diesel costs,'' AP via Anchorage Daily News, Nov.~2026.
+\bibitem{ap} M.~Anderson, ``Small US trucking firms are scrambling to survive mounting diesel costs,'' AP via Anchorage Daily News, Nov.~24, 2026.
 \bibitem{tt} ``Small trucking companies file 221 bankruptcies in 2026,'' Transport Topics; Claims Journal, Oct.~30, 2026.
-\bibitem{atri} American Transportation Research Institute, \emph{An Analysis of the Operational Costs of Trucking: 2026 Update}, Jul.~2026.
-\bibitem{ooida} OOIDA Foundation, owner-operator facts (${\sim}$101--109k miles/yr).
-\bibitem{atbs} ATBS, owner-operator net income 2025 (\$64,524). DAT van spot rates, 2025. UMTRI SWT-2016-12 (6.5 mpg median).
 \bibitem{frs} OOIDA Foundation, \emph{2024 Freight Rate Survey} (Jan.~2025, 1,023 responses) and \emph{2023 Freight Rate Survey} (Feb.~2024, Q23: 149 responses).
-\bibitem{tsq2} Truckstop \& Bloomberg Intelligence, Q2 2026 Carrier Survey (644 carriers), Aug.~2026.
-\bibitem{cw} Truckstop/Censuswide survey of 500 U.S. owner-operators, Mar.~2023.
 \bibitem{cme} CME Group, NY Harbor ULSD (HO) contract specifications; margins via Barchart and E*TRADE, Oct.~2026.
 \bibitem{kratio} C.~Hawes, ``Abrupt closure of K-Ratio's fuel hedging program stuns trucking companies,'' FreightWaves, 2021.
-\bibitem{kalshinews} Kalshi, ``Kalshi commodities volume hits \$400M in 7 months,'' Sep.~2026; Reuters via BOE Report, Sep.~8, 2026.
-\bibitem{bdw} Bürgi, Deng \& Whelan, ``Makers and Takers: The Economics of the Kalshi Prediction Market,'' UCD WP25/19.
+\bibitem{tsq2} Truckstop \& Bloomberg Intelligence, Q2 2026 Carrier Survey (644 carriers), Aug.~2026.
+\bibitem{cw} Truckstop/Censuswide survey of 500 U.S. owner-operators, Mar.~2023.
+\bibitem{ooida} OOIDA Foundation, owner-operator facts (${\sim}$101--109k miles/yr).
+\bibitem{atri} American Transportation Research Institute, \emph{An Analysis of the Operational Costs of Trucking: 2026 Update}, Jul.~2026.
+\bibitem{atbs} ATBS, owner-operator net income 2025 (\$64,524). DAT van spot rates, 2025. UMTRI SWT-2016-12 (6.5 mpg median).
 \bibitem{data} EIA weekly retail and daily spot prices; Kalshi public API (markets, settlements, daily quotes).
 \end{thebibliography}
 \end{document}

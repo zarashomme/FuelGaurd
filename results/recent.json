@@ -1,0 +1,325 @@
+{
+ "through": "2026-11-30",
+ "normal_month": 5377,
+ "strike_start": {
+  "2022": 0.5,
+  "2023": 0.5,
+  "2024": 0.5,
+  "2025": 0.5,
+  "2026": 0.5
+ },
+ "total": {
+  "none": {
+   "bad25": 0.1864,
+   "bad_months": 11,
+   "months": 59,
+   "worst": 2634,
+   "worst5": 3018,
+   "paid": 0.0,
+   "payout": 0.0,
+   "fuel_rise": 32536,
+   "borrowed": 5535,
+   "interest": 588,
+   "months_in_debt": 24,
+   "peak_debt": 3248,
+   "largest_payment": 0.0
+  },
+  "monthly": {
+   "bad25": 0.1864,
+   "bad_months": 11,
+   "months": 59,
+   "worst": 2690,
+   "worst5": 2914,
+   "paid": 16131,
+   "payout": 11624,
+   "fuel_rise": 32536,
+   "borrowed": 8097,
+   "interest": 1393,
+   "months_in_debt": 30,
+   "peak_debt": 4100,
+   "largest_payment": 850
+  },
+  "upfront": {
+   "bad25": 0.1356,
+   "bad_months": 8,
+   "months": 59,
+   "worst": 1691,
+   "worst5": 1927,
+   "paid": 16126,
+   "payout": 21600,
+   "fuel_rise": 32536,
+   "borrowed": 11078,
+   "interest": 712,
+   "months_in_debt": 30,
+   "peak_debt": 2341,
+   "largest_payment": 3227
+  },
+  "fuelguard": {
+   "bad25": 0.0847,
+   "bad_months": 5,
+   "months": 59,
+   "worst": 2365,
+   "worst5": 2908,
+   "paid": 15859,
+   "payout": 20472,
+   "fuel_rise": 32536,
+   "borrowed": 3546,
+   "interest": 131,
+   "months_in_debt": 11,
+   "peak_debt": 2984,
+   "largest_payment": 269
+  },
+  "reserve_2022": {
+   "bad25": 0.1356,
+   "bad_months": 8,
+   "months": 59,
+   "worst": 2634,
+   "worst5": 3018,
+   "paid": 15945,
+   "payout": 15945,
+   "fuel_rise": 32536,
+   "borrowed": 4350,
+   "interest": 515,
+   "months_in_debt": 22,
+   "peak_debt": 2431,
+   "largest_payment": 310
+  }
+ },
+ "by_year": {
+  "2022": {
+   "none": {
+    "bad_months": 6,
+    "worst": 3343,
+    "paid": 0.0,
+    "payout": 0.0,
+    "fuel_rise": 13665,
+    "january": 6102,
+    "borrowed": 2034
+   },
+   "monthly": {
+    "bad_months": 7,
+    "worst": 3025,
+    "paid": 3226,
+    "payout": 1707,
+    "fuel_rise": 13665,
+    "january": 6346,
+    "borrowed": 4032
+   },
+   "upfront": {
+    "bad_months": 2,
+    "worst": 2877,
+    "paid": 3225,
+    "payout": 11016,
+    "fuel_rise": 13665,
+    "january": 2877,
+    "borrowed": 1370
+   },
+   "fuelguard": {
+    "bad_months": 1,
+    "worst": 3550,
+    "paid": 3225,
+    "payout": 10440,
+    "fuel_rise": 13665,
+    "january": 5833,
+    "borrowed": 483
+   },
+   "reserve_2022": {
+    "bad_months": 6,
+    "worst": 3343,
+    "paid": 3226,
+    "payout": 3226,
+    "fuel_rise": 13665,
+    "january": 5864,
+    "borrowed": 1995
+   }
+  },
+  "2023": {
+   "none": {
+    "bad_months": 0,
+    "worst": 4211,
+    "paid": 0.0,
+    "payout": 0.0,
+    "fuel_rise": 185,
+    "january": 5438,
+    "borrowed": 0.0
+   },
+   "monthly": {
+    "bad_months": 0,
+    "worst": 4192,
+    "paid": 3226,
+    "payout": 2584,
+    "fuel_rise": 185,
+    "january": 5111,
+    "borrowed": 0.0
+   },
+   "upfront": {
+    "bad_months": 1,
+    "worst": 2211,
+    "paid": 3227,
+    "payout": 0.0,
+    "fuel_rise": 185,
+    "january": 2211,
+    "borrowed": 1822
+   },
+   "fuelguard": {
+    "bad_months": 2,
+    "worst": 3942,
+    "paid": 3226,
+    "payout": 0.0,
+    "fuel_rise": 185,
+    "january": 5169,
+    "borrowed": 171
+   },
+   "reserve_2022": {
+    "bad_months": 0,
+    "worst": 4042,
+    "paid": 3226,
+    "payout": 185,
+    "fuel_rise": 185,
+    "january": 5139,
+    "borrowed": 0.0
+   }
+  },
+  "2024": {
+   "none": {
+    "bad_months": 0,
+    "worst": 4593,
+    "paid": 0.0,
+    "payout": 0.0,
+    "fuel_rise": 721,
+    "january": 6097,
+    "borrowed": 0.0
+   },
+   "monthly": {
+    "bad_months": 0,
+    "worst": 4379,
+    "paid": 3226,
+    "payout": 641,
+    "fuel_rise": 721,
+    "january": 5740,
+    "borrowed": 0.0
+   },
+   "upfront": {
+    "bad_months": 1,
+    "worst": 2873,
+    "paid": 3224,
+    "payout": 0.0,
+    "fuel_rise": 721,
+    "january": 2873,
+    "borrowed": 1160
+   },
+   "fuelguard": {
+    "bad_months": 0,
+    "worst": 4324,
+    "paid": 3226,
+    "payout": 0.0,
+    "fuel_rise": 721,
+    "january": 5828,
+    "borrowed": 0.0
+   },
+   "reserve_2022": {
+    "bad_months": 0,
+    "worst": 4565,
+    "paid": 3288,
+    "payout": 721,
+    "fuel_rise": 721,
+    "january": 6057,
+    "borrowed": 0.0
+   }
+  },
+  "2025": {
+   "none": {
+    "bad_months": 0,
+    "worst": 4782,
+    "paid": 0.0,
+    "payout": 0.0,
+    "fuel_rise": 1456,
+    "january": 4917,
+    "borrowed": 0.0
+   },
+   "monthly": {
+    "bad_months": 0,
+    "worst": 4586,
+    "paid": 3226,
+    "payout": 3155,
+    "fuel_rise": 1456,
+    "january": 4716,
+    "borrowed": 0.0
+   },
+   "upfront": {
+    "bad_months": 1,
+    "worst": 1691,
+    "paid": 3226,
+    "payout": 0.0,
+    "fuel_rise": 1456,
+    "january": 1691,
+    "borrowed": 2341
+   },
+   "fuelguard": {
+    "bad_months": 0,
+    "worst": 4513,
+    "paid": 3226,
+    "payout": 0.0,
+    "fuel_rise": 1456,
+    "january": 4648,
+    "borrowed": 0.0
+   },
+   "reserve_2022": {
+    "bad_months": 0,
+    "worst": 4798,
+    "paid": 3226,
+    "payout": 1456,
+    "fuel_rise": 1456,
+    "january": 4953,
+    "borrowed": 0.0
+   }
+  },
+  "2026": {
+   "none": {
+    "bad_months": 5,
+    "worst": 2634,
+    "paid": 0.0,
+    "payout": 0.0,
+    "fuel_rise": 16508,
+    "january": 5102,
+    "borrowed": 3502
+   },
+   "monthly": {
+    "bad_months": 4,
+    "worst": 2690,
+    "paid": 3226,
+    "payout": 3537,
+    "fuel_rise": 16508,
+    "january": 5288,
+    "borrowed": 4065
+   },
+   "upfront": {
+    "bad_months": 3,
+    "worst": 1878,
+    "paid": 3224,
+    "payout": 10584,
+    "fuel_rise": 16508,
+    "january": 1878,
+    "borrowed": 4385
+   },
+   "fuelguard": {
+    "bad_months": 2,
+    "worst": 2365,
+    "paid": 2956,
+    "payout": 10032,
+    "fuel_rise": 16508,
+    "january": 4834,
+    "borrowed": 2892
+   },
+   "reserve_2022": {
+    "bad_months": 2,
+    "worst": 2634,
+    "paid": 2978,
+    "payout": 10356,
+    "fuel_rise": 16508,
+    "january": 4925,
+    "borrowed": 2355
+   }
+  }
+ }
+}

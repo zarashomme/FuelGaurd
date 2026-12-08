@@ -27,9 +27,10 @@ def save(fig, name):
 
 
 # p1: the iteration pipeline, one change at a time, same $269 a month
-labels = ["No cover", "v0 Weekly contracts, as listed", "v0 Monthly contracts, as listed",
-          "v1 Yearly contract, bought Sept (as listed)", "v2 Yearly, bought Jan, paid upfront",
-          "v3 + capped fuel card", "v4 + strike start tuned (walk-forward)", "v5 + monthly instalments = FuelGuard"]
+labels = ["No cover", "Kalshi weekly, as listed", "Kalshi monthly, as listed",
+          "Kalshi yearly, bought Sept (as listed)", "(1) Early: yearly bought Jan, paid upfront",
+          "(2) + At the pump: capped fuel card", "     + strike start tuned (no hindsight)",
+          "(3) + Monthly instalments = FuelGuard"]
 st = P["iterations"]["steps"]
 vals_all = [P["iterations"]["none"]["all"]["bad25"]] + [s["all"]["bad25"] for s in st]
 vals_sp = [P["iterations"]["none"]["spike"]["bad25"]] + [s["spike"]["bad25"] for s in st]
